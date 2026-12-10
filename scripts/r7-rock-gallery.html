@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>R7 Rock Geometry Review</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/":"/node_modules/three/"}}</script>
+<style>body{margin:0;background:#252d2f}canvas{display:block;margin:12px}</style>
+<canvas id="variants" width="1500" height="1244"></canvas>
+<canvas id="inspection" width="1500" height="395"></canvas>
+<script type="module">
+import * as T from 'three';
+import {makeR7Rock,r7RockRecipe,R7_ROCK_COUNT} from '/src/r7-rock-kit.js';
+
+const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+scene.background=new T.Color('#bfc9c9');
+renderer.setPixelRatio(1);renderer.setSize(360,290);renderer.outputColorSpace=T.SRGBColorSpace;
+const eye=new T.PerspectiveCamera(34,360/290,.01,30);
+const key=new T.DirectionalLight('#fff2d8',2.75);key.position.set(3,4,2);scene.add(key);
+const fill=new T.HemisphereLight('#d6e8ef','#616e57',1.22);scene.add(fill);
+const rim=new T.DirectionalLight('#e5efff',1.13);rim.position.set(-2,1.8,-3);scene.add(rim);
+const mat=new T.MeshStandardMaterial({color:'#7f8985',roughness:.94,metalness:0});
+const m=new T.Mesh(new T.BufferGeometry(),mat);scene.add(m);
+const cellshade=['#babebd','#bec5c4'];
+const draw=(g,xyz)=>{m.geometry=g;eye.position.set(...xyz);eye.lookAt(0,.10,0);renderer.render(scene,eye);};
+const width=150,height=117,start=74;
+const ctx=document.querySelector('#variants').getContext('2d',{willReadFrequently:true});
+const inspect=document.querySelector('#inspection').getContext('2d');
+const title=(c,w,h,t,sub)=>{
+ c.fillStyle='#223033';c.fillRect(0,0,w,h);
+ c.fillStyle='#edf4f3';c.font='bold 27px system-ui';c.fillText(t,18,31);
+ c.fillStyle='#b6cbcd';c.font='14px system-ui';c.fillText(sub,19,54);
+};
+title(ctx,1500,1244,'R7  •  100 Rock Shapes','Fixed-camera clay render  |  geometry only  |  500 triangles per near mesh  |  seed shown below each tile');
+title(inspect,1500,395,'Clay Inspection  •  Rock 074','Same mesh shown from three angles and against the 80-triangle far geometry.');
+const rows=[],seen=new Set();
+for(let i=0;i<R7_ROCK_COUNT;i++){
+ const row=r7RockRecipe(i),g=makeR7Rock(i);rows.push(row);
+ draw(g,[2.9,2.05,3.8]);
+ const x=(i%10)*width,y=start+Math.floor(i/10)*height;
+ ctx.fillStyle=cellshade[i%2];ctx.fillRect(x,y,width-1,height-1);
+ ctx.drawImage(renderer.domElement,x+1,y+1,148,96);
+ // Hash rendered pixels before printing the label, so the labels cannot create false distinctness.
+ let a=2166136261;for(const n of ctx.getImageData(x+1,y+1,148,96).data){a=Math.imul(a^n,16777619);}
+ seen.add(a);
+ ctx.fillStyle='#182123';ctx.font='10px monospace';ctx.fillText(String(i).padStart(2,'0')+' '+row.family+' '+row.seed,x+5,y+111);
+ g.dispose();
+}
+for(const [i,[name,xyz,lod]] of [['Front',[0,1.7,4.1],0],['Orbit',[3.4,1.1,-2.7],0],['High',[.3,4.1,1.9],0],['Far mesh',[0,1.7,4.1],1]].entries()){
+ const g=makeR7Rock(74,lod);draw(g,xyz);
+ const x=i*375;inspect.drawImage(renderer.domElement,x+5,70,365,292);
+ inspect.fillStyle='#edf4f3';inspect.font='16px system-ui';inspect.fillText(name,x+9,383);
+ g.dispose();
+}
+window.rockReport={tiles:rows.length,uniqueTilePixels:seen.size,inspectionViews:4,rows};
+</script>

@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "areas": [
+    {
+      "id": "hymirs-hall",
+      "spruce": 34,
+      "rock": 17,
+      "totem": 17,
+      "mountain": 17,
+      "keyboardMoveAndReturn": true
+    },
+    {
+      "id": "giant-highlands",
+      "spruce": 33,
+      "rock": 17,
+      "totem": 17,
+      "mountain": 17,
+      "keyboardMoveAndReturn": true
+    },
+    {
+      "id": "pursuit-pass",
+      "spruce": 33,
+      "rock": 17,
+      "totem": 17,
+      "mountain": 17,
+      "keyboardMoveAndReturn": true
+    },
+    {
+      "id": "broken-crossings",
+      "spruce": 0,
+      "rock": 17,
+      "totem": 17,
+      "mountain": 17,
+      "keyboardMoveAndReturn": true
+    },
+    {
+      "id": "serpent-coast",
+      "spruce": 0,
+      "rock": 16,
+      "totem": 16,
+      "mountain": 16,
+      "keyboardMoveAndReturn": true
+    },
+    {
+      "id": "escape-ridge",
+      "spruce": 0,
+      "rock": 16,
+      "totem": 16,
+      "mountain": 16,
+      "keyboardMoveAndReturn": true
+    }
+  ],
+  "arena": true,
+  "errors": []
+}

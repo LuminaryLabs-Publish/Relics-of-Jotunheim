@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mountExpedition } from './expedition.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { createGameEngine, setFighterAsset } from './engine.js';
 import { createPlayerMotion } from './movement/player-motion.js';
@@ -68,7 +69,17 @@ relicCore.castShadow=true;relic.add(relicCore);
 const relicHalo=new THREE.Mesh(new THREE.TorusGeometry(.4,.035,8,32),mat('#d4b568'));
 relic.add(relicHalo);relic.visible=false;
 let combat=createCombatState(),strikeFlash=0,receivedFlash=0;
-const motion=createPlayerMotion(engine);
+const params=new URL(location.href).searchParams;
+const expeditionIndex=params.has('expedition')?Number(params.get('expedition')):-1;
+let expedition=null;
+if(Number.isInteger(expeditionIndex)&&expeditionIndex>=0&&expeditionIndex<6){
+ const response=await fetch(import.meta.env.BASE_URL+'expedition/content.json');
+ if(!response.ok)throw new Error('Prebuilt expedition data unavailable');
+ const data=await response.json();expedition=await mountExpedition({scene,host,data,chapter:expeditionIndex,renderer,hemi,sun});
+ for(const item of [floor,ring,stones,dummy,foe,relic])item.visible=false;
+ camera.far=235;camera.updateProjectionMatrix();
+}
+const motion=expedition?createPlayerMotion(engine,{sample:expedition.sample,boundaryRadius:91}):createPlayerMotion(engine);
 const controller=createPlayerActionController();
 let controllerResult={blocking:false,intent:{sprint:false}};
 let state=motion.getState(),character=null,mixer=null,headLook=null,articulated=null;
@@ -209,16 +220,25 @@ function collisionCameraDistance(){
  wishVec.set(wish.x,wish.y,wish.z);rayDirection.copy(wishVec).sub(focusVec);
  const length=rayDirection.length();if(length<.001)return cameraState.distance;
  cameraRay.set(focusVec,rayDirection.multiplyScalar(1/length));cameraRay.near=.1;cameraRay.far=length;
- const hits=cameraRay.intersectObjects([stones,dummy],true);
+ const hits=cameraRay.intersectObjects(expedition?[expedition.terrain]:[stones,dummy],true);
  return hits.length?Math.max(cameraState.minDistance,hits[0].distance-cameraState.collisionPadding):cameraState.distance;
 }
+const cameraCapture=params.get('capture')==='r7'&&expedition;
+if(cameraCapture)globalThis.r7WorldShot=({eye,look})=>{
+ const y=expedition.sample(eye[0],eye[2]).groundHeight+eye[1];
+ const ty=expedition.sample(look[0],look[2]).groundHeight+look[1];
+ camera.position.set(eye[0],y,eye[2]);camera.lookAt(look[0],ty,look[2]);
+ renderer.render(scene,camera);
+};
 function frame(){
  requestAnimationFrame(frame);
  const dt=clamp(clock.getDelta(),0,.1),now=performance.now()/1000;
  if(pressed.has('r')){reset();}
  if(pressed.has('v')){cameraState.yaw=state.heading;pressed.delete('v');}
+ expedition?.update(state,dt,pressed,keys);
+ if(pressed.has('g'))pressed.delete('g');
  if(pressed.has('e')){
-  if(claimRelic(combat,Math.hypot(state.x-relic.position.x,state.z-relic.position.z)))relic.visible=false;
+  if(!expedition&&claimRelic(combat,Math.hypot(state.x-relic.position.x,state.z-relic.position.z)))relic.visible=false;
   pressed.delete('e');
  }
  const crouch=keys.has('c'),sprint=keys.has('shift')&&!crouch;
@@ -231,7 +251,7 @@ function frame(){
    dodgePressed:pressed.has('alt'),attackPressed:pressed.has('f')},stepDt,
    {motion:state,combatResult:combat.result});
   state=motion.tick(controllerResult.intent,stepDt);
-  if(controllerResult.strike){
+  if(!expedition&&controllerResult.strike){
    const dx=foe.position.x-state.x,dz=foe.position.z-state.z;
    const range=Math.hypot(dx,dz);
    const forwardX=-Math.sin(state.heading),forwardZ=-Math.cos(state.heading);
@@ -247,7 +267,7 @@ function frame(){
  // A readable, bounded opponent: approach the player, face them, then strike.
  const dx=state.x-foe.position.x,dz=state.z-foe.position.z;
  const gap=Math.hypot(dx,dz);
- if(combat.result==='active'){
+ if(!expedition&&combat.result==='active'){
   if(gap>1.55&&gap<30){
    const speed=Math.min((gap-1.55)/Math.max(dt,.0001),1.35);
    foe.position.x+=dx/gap*speed*dt;
@@ -263,7 +283,7 @@ function frame(){
  enemyHealthFill.position.x=-(1-combat.enemyHealth/100)*.58;
  enemyHealthBack.quaternion.copy(camera.quaternion);
  enemyHealthFill.quaternion.copy(camera.quaternion);
- foe.visible=combat.enemyHealth>0;
+ foe.visible=!expedition&&combat.enemyHealth>0;
  if(combat.result==='victory'){
   relic.position.set(foe.position.x,1.0+Math.sin(now*2)*.15,foe.position.z);
   relic.rotation.y+=dt*1.2;relic.visible=true;
@@ -273,7 +293,7 @@ function frame(){
   combat.result==='defeat'?'DEFEAT — R to retry':
   'Health '+combat.playerHealth+' / 100 · Rival '+combat.enemyHealth+' / 100'+
   (receivedFlash>0?' · HIT!':strikeFlash>0?' · STRIKE!':'');
- if(combatStatus.textContent!==combatLabel)combatStatus.textContent=combatLabel;
+ if(!expedition&&combatStatus.textContent!==combatLabel)combatStatus.textContent=combatLabel;
  const staminaLabel='Stamina '+Math.ceil(controller.getState().stamina)+' / '+controller.getState().maxStamina;
  if(staminaStatus.textContent!==staminaLabel)staminaStatus.textContent=staminaLabel;
  // If <1/60s elapsed, keep jump/dodge edges queued until simulation advances.
@@ -303,7 +323,12 @@ function frame(){
    ' · Grounded: '+state.grounded+' · Head: '+(headLook?'tracked':'camera only');
   if(status.textContent!==label)status.textContent=label;
  }
- renderer.render(scene,camera);
+ if(!cameraCapture)renderer.render(scene,camera);
+}
+if(expedition){
+ combatStatus.hidden=true;
+ const nodes=[...host.querySelectorAll('div')];
+ for(const el of nodes)if(el.childElementCount===0&&el.textContent.includes('F strike'))el.textContent='WASD move · Shift sprint · Space jump · Alt dodge · R return to camp';
 }
 frame();
 addEventListener('resize',()=>{

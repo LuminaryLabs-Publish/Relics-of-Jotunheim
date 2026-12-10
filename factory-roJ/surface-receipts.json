@@ -1,0 +1,128 @@
+[
+  {
+    "region": "hymirs-hall",
+    "plants": 1380,
+    "types": [
+      {
+        "type": "tundra-fescue",
+        "count": 757
+      },
+      {
+        "type": "ice-sedge",
+        "count": 376
+      },
+      {
+        "type": "bronze-rush",
+        "count": 247
+      }
+    ],
+    "fingerprint": "e708fb151bbe2b687093c1efd0910373aad3b3fe154f9dbbe6c2200f7cd9c45b",
+    "rootToleranceMeters": 0.0002,
+    "clearanceBeyondTrailMeters": 0.64
+  },
+  {
+    "region": "giant-highlands",
+    "plants": 1380,
+    "types": [
+      {
+        "type": "tundra-fescue",
+        "count": 730
+      },
+      {
+        "type": "ice-sedge",
+        "count": 378
+      },
+      {
+        "type": "bronze-rush",
+        "count": 272
+      }
+    ],
+    "fingerprint": "4249b2623a193c9fbd51e57e1d96216997fee297818b64efe0edee5cce0e3709",
+    "rootToleranceMeters": 0.0002,
+    "clearanceBeyondTrailMeters": 0.64
+  },
+  {
+    "region": "pursuit-pass",
+    "plants": 1380,
+    "types": [
+      {
+        "type": "tundra-fescue",
+        "count": 731
+      },
+      {
+        "type": "ice-sedge",
+        "count": 414
+      },
+      {
+        "type": "bronze-rush",
+        "count": 235
+      }
+    ],
+    "fingerprint": "38d09ee242f96ae0833f55d8efb4c10a57086d2517a259d381a149d521a6ddd5",
+    "rootToleranceMeters": 0.0002,
+    "clearanceBeyondTrailMeters": 0.64
+  },
+  {
+    "region": "broken-crossings",
+    "plants": 1380,
+    "types": [
+      {
+        "type": "tundra-fescue",
+        "count": 712
+      },
+      {
+        "type": "ice-sedge",
+        "count": 407
+      },
+      {
+        "type": "bronze-rush",
+        "count": 261
+      }
+    ],
+    "fingerprint": "d6268f60192656a5526131572447cd5209a743b38741588229c0deb73f0b98a5",
+    "rootToleranceMeters": 0.0002,
+    "clearanceBeyondTrailMeters": 0.64
+  },
+  {
+    "region": "serpent-coast",
+    "plants": 1380,
+    "types": [
+      {
+        "type": "tundra-fescue",
+        "count": 731
+      },
+      {
+        "type": "ice-sedge",
+        "count": 378
+      },
+      {
+        "type": "bronze-rush",
+        "count": 271
+      }
+    ],
+    "fingerprint": "45553ad7978dabbf1f5791950285afb2379c734feb25f27391282a378d1ad382",
+    "rootToleranceMeters": 0.0002,
+    "clearanceBeyondTrailMeters": 0.64
+  },
+  {
+    "region": "escape-ridge",
+    "plants": 1380,
+    "types": [
+      {
+        "type": "tundra-fescue",
+        "count": 750
+      },
+      {
+        "type": "ice-sedge",
+        "count": 362
+      },
+      {
+        "type": "bronze-rush",
+        "count": 268
+      }
+    ],
+    "fingerprint": "461a201cee693129770baaa22dbe66b8a90bf05e2a87a77b6a4fba92a45104b3",
+    "rootToleranceMeters": 0.0002,
+    "clearanceBeyondTrailMeters": 0.64
+  }
+]

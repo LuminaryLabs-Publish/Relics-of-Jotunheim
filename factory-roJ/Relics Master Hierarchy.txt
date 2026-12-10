@@ -1,0 +1,316 @@
+Relics of Jotunheim [game]
+  |- World [domain]
+    |- Terrain [entity]
+      |- Landform [assembly]
+        |- Mountain [subassembly]
+          |- Cliff [component]
+            |- Rock face [construction]
+              |- Fracture network [interface-group]
+                |- crack anchors → bend deformation [atomic-edge] — anchors remain on deformed surface
+                |- cliff bedrock → terrain support [atomic-edge] — coincident boundary
+    |- Mountain [entity]
+      |- Profile [assembly]
+        |- Mass [subassembly]
+          |- Ridge [component]
+            |- Peak [construction]
+              |- Rock strata [interface-group]
+                |- ridge path → rock shells [atomic-edge] — height ordered across silhouette
+                |- snowline → material bands [atomic-edge] — no inverted boundaries
+    |- Cliff [entity]
+      |- Escarpment [assembly]
+        |- Rock face [subassembly]
+          |- Surface patch [component]
+            |- Crease [construction]
+              |- Edge cap [interface-group]
+                |- edge loop → cap mesh [atomic-edge] — connected seam
+                |- outward orientation → normals [atomic-edge] — no inverted triangles
+    |- Rock face [entity]
+      |- Facade [assembly]
+        |- Strata [subassembly]
+          |- Fracture [component]
+            |- Crack strip [construction]
+              |- Crack lip [interface-group]
+                |- crack spline → lip sweep [atomic-edge] — width bounded by adjacent faces
+                |- lip faces → edge filler [atomic-edge] — no open gaps
+    |- Crack [entity]
+      |- Fracture path [assembly]
+        |- Branch [subassembly]
+          |- Segment [component]
+            |- Bend [construction]
+              |- Edge filler [interface-group]
+                |- fracture anchors → strip tessellator [atomic-edge] — fixed endpoints
+                |- bend curvature → widening [atomic-edge] — no crossed sides
+    |- Bridge [entity]
+      |- Span [assembly]
+        |- Deck [subassembly]
+          |- Board course [component]
+            |- Plank end [construction]
+              |- Join shoe [interface-group]
+                |- deck seat → adjacent support [atomic-edge] — continuous playable contact
+                |- rail segment → player boundary [atomic-edge] — no off-bridge bleed
+    |- Ruin [entity]
+      |- Structure [assembly]
+        |- Wall course [subassembly]
+          |- Stone [component]
+            |- Beveled face [construction]
+              |- Joint [interface-group]
+                |- row height → joints [atomic-edge] — preserve locked arch opening
+                |- block material → weathering [atomic-edge] — consistent mineral palette
+    |- Trees [entity]
+      |- Plant [assembly]
+        |- Trunk [subassembly]
+          |- Bough [component]
+            |- Twig [construction]
+              |- Bud socket [interface-group]
+                |- branch origin → crown mesh [atomic-edge] — parent endpoint retained
+                |- canopy radius → clearance map [atomic-edge] — do not occlude route
+    |- Trail [entity]
+      |- Route [assembly]
+        |- Segment [subassembly]
+          |- Ribbon [component]
+            |- Cross section [construction]
+              |- Shoulder [interface-group]
+                |- route centerline → trail mesh [atomic-edge] — width and curvature bounded
+                |- trail spline → landmark placement [atomic-edge] — no blocked start
+    |- Landmark [entity]
+      |- Silhouette [assembly]
+        |- Plinth [subassembly]
+          |- Marker [component]
+            |- Rune recess [construction]
+              |- Inlay seam [interface-group]
+                |- base footprint → terrain sample [atomic-edge] — contact at plinth
+                |- marker edge → sightline [atomic-edge] — readable from approach
+    |- Trail cairn [entity]
+      |- Wayfinding set [assembly]
+        |- Path marker [subassembly]
+          |- Stone plinth [component]
+            |- Beacon inset [construction]
+              |- Threshold cue [interface-group]
+                |- trail sample → cairn pose [atomic-edge] — outside traversable width
+                |- beacon color → player view [atomic-edge] — legible against terrain
+  |- Progression [domain]
+    |- Expedition [entity]
+      |- Chapter [assembly]
+        |- Route [subassembly]
+          |- Objective site [component]
+            |- Reward slot [construction]
+              |- Exit socket [interface-group]
+                |- site completion → chapter progress [atomic-edge] — count once
+                |- chapter progress → unlock gate [atomic-edge] — requires distinct sites
+    |- Relic shrine [entity]
+      |- Socket [assembly]
+        |- Pedestal [subassembly]
+          |- Relic mount [component]
+            |- Recognition ring [construction]
+              |- Claim region [interface-group]
+                |- claim region → event bus [atomic-edge] — emit only on deliberate input
+                |- reward record → inventory [atomic-edge] — ownership saved once
+  |- Interaction [domain]
+    |- Gate [entity]
+      |- Door set [assembly]
+        |- Leaf [subassembly]
+          |- Hinge [component]
+            |- Pivot [construction]
+              |- Pin seat [interface-group]
+                |- lock state → hinge authoring [atomic-edge] — gate state reflected in scene
+                |- open state → traversal [atomic-edge] — connected exit
+    |- Lift [entity]
+      |- Platform [assembly]
+        |- Car [subassembly]
+          |- Rail [component]
+            |- Guide shoe [construction]
+              |- Contact pad [interface-group]
+                |- travel trajectory → carrier [atomic-edge] — player supported throughout
+                |- stop index → door [atomic-edge] — access only at aligned stop
+    |- Trap [entity]
+      |- Emitter [assembly]
+        |- Trigger [subassembly]
+          |- Signal [component]
+            |- Timing field [construction]
+              |- Reset latch [interface-group]
+                |- telegraph event → visible cue [atomic-edge] — precedes hazard
+                |- trigger clear → latch [atomic-edge] — reset state unambiguous
+  |- Movement [domain]
+    |- Rover substitute: fighter [entity]
+      |- Controller [assembly]
+        |- Ground motion [subassembly]
+          |- Contact state [component]
+            |- Support sample [construction]
+              |- Terrain query [interface-group]
+                |- terrain triangle → native motion [atomic-edge] — same rendered height
+                |- motion state → rig [atomic-edge] — pose follows corrected frame
+    |- Jump [entity]
+      |- Action [assembly]
+        |- Takeoff [subassembly]
+          |- Buffer [component]
+            |- Ground history [construction]
+              |- Eligibility record [interface-group]
+                |- contact age → takeoff [atomic-edge] — bounded grace
+                |- impulse → animation [atomic-edge] — launch on same action edge
+    |- Recovery [entity]
+      |- Failure [assembly]
+        |- Respawn [subassembly]
+          |- Checkpoint [component]
+            |- Spawn volume [construction]
+              |- Clearance sample [interface-group]
+                |- saved checkpoint → respawn [atomic-edge] — restore stable identity
+                |- swept entry → collision [atomic-edge] — reject obstructed pose
+  |- Combat [domain]
+    |- Rival [entity]
+      |- Encounter [assembly]
+        |- Approach [subassembly]
+          |- Path intent [component]
+            |- Attack phase [construction]
+              |- Contact window [interface-group]
+                |- facing → strike phase [atomic-edge] — hit only aligned
+                |- incoming strike → guard [atomic-edge] — mitigate on matching window
+    |- Weapon [entity]
+      |- Attack [assembly]
+        |- Swing [subassembly]
+          |- Sweep [component]
+            |- Contact segment [construction]
+              |- Impact pose [interface-group]
+                |- attack phase → sweep [atomic-edge] — active only in window
+                |- impact point → feedback [atomic-edge] — preserve world position
+  |- Characters [domain]
+    |- Fighter [entity]
+      |- Skeleton [assembly]
+        |- Limb [subassembly]
+          |- Joint pair [component]
+            |- Weight zone [construction]
+              |- Joint limit [interface-group]
+                |- skin weights → deformation [atomic-edge] — sum to one
+                |- joint pose → footplant [atomic-edge] — stable support cue
+    |- Mantle [entity]
+      |- Costume [assembly]
+        |- Cape panel [subassembly]
+          |- Hem [component]
+            |- Cloth point [construction]
+              |- Attachment [interface-group]
+                |- shoulder socket → cloth root [atomic-edge] — fixed ownership
+                |- cloth shape → camera [atomic-edge] — no full rival occlusion
+  |- Magic [domain]
+    |- Spell [entity]
+      |- Recipe [assembly]
+        |- Family [subassembly]
+          |- Motion curve [component]
+            |- Emission layer [construction]
+              |- Particle band [interface-group]
+                |- seed → shape parameters [atomic-edge] — stable regeneration
+                |- recipe → renderer [atomic-edge] — bounded budget
+    |- Impact [entity]
+      |- Event [assembly]
+        |- Response [subassembly]
+          |- Surface mark [component]
+            |- Ring strip [construction]
+              |- Fade curve [interface-group]
+                |- hit point → decal [atomic-edge] — centered contact
+                |- lifetime → cleanup [atomic-edge] — instance pool reusable
+    |- Frost [entity]
+      |- Field [assembly]
+        |- Shard fan [subassembly]
+          |- Shard [component]
+            |- Tip ring [construction]
+              |- Facet cap [interface-group]
+                |- seed → shard angle [atomic-edge] — stable and varied
+                |- filigree → brightness [atomic-edge] — legible against snow
+    |- Runes [entity]
+      |- Pattern [assembly]
+        |- Inscription [subassembly]
+          |- Glyph [component]
+            |- Stroke [construction]
+              |- Glow edge [interface-group]
+                |- glyph geometry → emissive pass [atomic-edge] — retain silhouette
+                |- duration → cleanup [atomic-edge] — no stale opacity
+  |- Presentation [domain]
+    |- Camera [entity]
+      |- Orbit [assembly]
+        |- Chase arm [subassembly]
+          |- Collision probe [component]
+            |- Hit result [construction]
+              |- Clamp [interface-group]
+                |- nearest obstruction → orbit length [atomic-edge] — no wall crossing
+                |- camera heading → controls [atomic-edge] — consistent mapping
+    |- Sky [entity]
+      |- Weather [assembly]
+        |- Cloud layer [subassembly]
+          |- Fog field [component]
+            |- Altitude sample [construction]
+              |- Blend zone [interface-group]
+                |- weather seed → cloud placement [atomic-edge] — stable variation
+                |- fog field → depth [atomic-edge] — landmark contrast retained
+    |- Audio [entity]
+      |- Spatial feedback [assembly]
+        |- Emitter [subassembly]
+          |- Sample [component]
+            |- Envelope [construction]
+              |- Release tail [interface-group]
+                |- contact event → emitter [atomic-edge] — world coordinates preserved
+                |- cooldown → playback [atomic-edge] — no events repeated
+    |- HUD [entity]
+      |- Prompt [assembly]
+        |- Slot [subassembly]
+          |- Status [component]
+            |- Progress reading [construction]
+              |- Display token [interface-group]
+                |- objective state → prompt [atomic-edge] — current input
+                |- saved count → slots [atomic-edge] — no stale progress
+    |- Regional lighting [entity]
+      |- Exposure profile [assembly]
+        |- Sun and fill [subassembly]
+          |- Directional pair [component]
+            |- Shadow volume [construction]
+              |- Beacon pool [interface-group]
+                |- occlusion → key shadow [atomic-edge] — contacts remain readable
+                |- local cue → fog [atomic-edge] — shrine remains identifiable
+  |- Persistence [domain]
+    |- Save [entity]
+      |- State bundle [assembly]
+        |- Profile [subassembly]
+          |- Change set [component]
+            |- Schema version [construction]
+              |- Checksum [interface-group]
+                |- event ledger → save file [atomic-edge] — checked revision
+                |- save file → runtime [atomic-edge] — incompatible versions rejected
+    |- Restart [entity]
+      |- Session [assembly]
+        |- Reset scope [subassembly]
+          |- Combat [component]
+            |- Relic slot [construction]
+              |- Spawn frame [interface-group]
+                |- restart signal → combat reset [atomic-edge] — prior defeat cleared
+                |- restore flag → preferences [atomic-edge] — user controls preserved
+  |- Factory [domain]
+    |- Mesh kit [entity]
+      |- Geometry [assembly]
+        |- Primitive generator [subassembly]
+          |- Source document [component]
+            |- Vertex tuple [construction]
+              |- Normal sample [interface-group]
+                |- indexed triangles → rendering [atomic-edge] — valid winding
+                |- geometry bytes → publisher [atomic-edge] — digest matches
+    |- Assembly [entity]
+      |- Composer [assembly]
+        |- Layout [subassembly]
+          |- Instances [component]
+            |- Transform record [construction]
+              |- Socket pair [interface-group]
+                |- kit output → parent layout [atomic-edge] — fit constraints retained
+                |- resolved instance → authoring [atomic-edge] — stable identity
+  |- Verification [domain]
+    |- Render proof [entity]
+      |- Run [assembly]
+        |- Viewport [subassembly]
+          |- Camera pose [component]
+            |- Frame sample [construction]
+              |- Encoded capture [interface-group]
+                |- source hash → frame receipt [atomic-edge] — exact version
+                |- recorded stream → review [atomic-edge] — decoded duration
+    |- Playthrough [entity]
+      |- Scenario [assembly]
+        |- Controls [subassembly]
+          |- Action edge [component]
+            |- State probe [construction]
+              |- Receipt [interface-group]
+                |- player input → outcome [atomic-edge] — no debug bypass
+                |- retry action → spawn [atomic-edge] — repeatable

@@ -1,0 +1,78 @@
+{
+  "pass": true,
+  "counts": {
+    "spruce": 100,
+    "rock": 100,
+    "totem": 100,
+    "mountain": 100
+  },
+  "checks": [
+    {
+      "region": "hymirs-hall",
+      "counts": {
+        "spruce": 34,
+        "rock": 17,
+        "totem": 17,
+        "mountain": 17
+      },
+      "minGroundMargin": 1.2328707928717628
+    },
+    {
+      "region": "giant-highlands",
+      "counts": {
+        "spruce": 33,
+        "rock": 17,
+        "totem": 17,
+        "mountain": 17
+      },
+      "minGroundMargin": 1.2267764433014405
+    },
+    {
+      "region": "pursuit-pass",
+      "counts": {
+        "spruce": 33,
+        "rock": 17,
+        "totem": 17,
+        "mountain": 17
+      },
+      "minGroundMargin": 0.9736805473536048
+    },
+    {
+      "region": "broken-crossings",
+      "counts": {
+        "spruce": 0,
+        "rock": 17,
+        "totem": 17,
+        "mountain": 17
+      },
+      "minGroundMargin": 0.8122882916272031
+    },
+    {
+      "region": "serpent-coast",
+      "counts": {
+        "spruce": 0,
+        "rock": 16,
+        "totem": 16,
+        "mountain": 16
+      },
+      "minGroundMargin": 2.0706841643620355
+    },
+    {
+      "region": "escape-ridge",
+      "counts": {
+        "spruce": 0,
+        "rock": 16,
+        "totem": 16,
+        "mountain": 16
+      },
+      "minGroundMargin": 1.1101881103771747
+    }
+  ],
+  "negativeControls": [
+    "trail",
+    "shrine",
+    "occupied footprint",
+    "floating footing"
+  ],
+  "windIncluded": true
+}

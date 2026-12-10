@@ -1,0 +1,158 @@
+[
+  {
+    "file": "Spruce-3083-LOD0.glb",
+    "seed": 3083,
+    "lod": 0,
+    "H": 3.6352836054423827,
+    "stage": 11,
+    "stats": {
+      "branches": 36,
+      "needles": 3949,
+      "omitted": 10,
+      "patches": 8,
+      "growthTips": 648,
+      "trunkWelds": 36,
+      "twigWelds": 432,
+      "barkPBR": true,
+      "wind": true,
+      "damped": true,
+      "maxRadius": 1.5367340193290784,
+      "yMin": -0.14,
+      "triangles": {
+        "bark": 18024,
+        "needles": 7898,
+        "snow": 216
+      }
+    }
+  },
+  {
+    "file": "Spruce-3083-LOD1.glb",
+    "seed": 3083,
+    "lod": 1,
+    "H": 3.6352836054423827,
+    "stage": 11,
+    "stats": {
+      "branches": 21,
+      "needles": 654,
+      "omitted": 1,
+      "patches": 2,
+      "growthTips": 42,
+      "trunkWelds": 21,
+      "twigWelds": 126,
+      "barkPBR": true,
+      "wind": true,
+      "damped": true,
+      "maxRadius": 1.3018835008947767,
+      "yMin": -0.14,
+      "triangles": {
+        "bark": 6182,
+        "needles": 1308,
+        "snow": 36
+      }
+    }
+  },
+  {
+    "file": "Spruce-8317-LOD0.glb",
+    "seed": 8317,
+    "lod": 0,
+    "H": 3.6475168489851058,
+    "stage": 11,
+    "stats": {
+      "branches": 41,
+      "needles": 4489,
+      "omitted": 5,
+      "patches": 18,
+      "growthTips": 738,
+      "trunkWelds": 41,
+      "twigWelds": 492,
+      "barkPBR": true,
+      "wind": true,
+      "damped": true,
+      "maxRadius": 1.4666944909008488,
+      "yMin": -0.14,
+      "triangles": {
+        "bark": 20394,
+        "needles": 8978,
+        "snow": 486
+      }
+    }
+  },
+  {
+    "file": "Spruce-8317-LOD1.glb",
+    "seed": 8317,
+    "lod": 1,
+    "H": 3.6475168489851058,
+    "stage": 11,
+    "stats": {
+      "branches": 20,
+      "needles": 624,
+      "omitted": 2,
+      "patches": 8,
+      "growthTips": 40,
+      "trunkWelds": 20,
+      "twigWelds": 120,
+      "barkPBR": true,
+      "wind": true,
+      "damped": true,
+      "maxRadius": 1.6087633171650932,
+      "yMin": -0.14,
+      "triangles": {
+        "bark": 5912,
+        "needles": 1248,
+        "snow": 144
+      }
+    }
+  },
+  {
+    "file": "Spruce-4149-LOD0.glb",
+    "seed": 4149,
+    "lod": 0,
+    "H": 3.812929886989296,
+    "stage": 11,
+    "stats": {
+      "branches": 40,
+      "needles": 4381,
+      "omitted": 6,
+      "patches": 100,
+      "growthTips": 720,
+      "trunkWelds": 40,
+      "twigWelds": 480,
+      "barkPBR": true,
+      "wind": true,
+      "damped": true,
+      "maxRadius": 1.5454586472539016,
+      "yMin": -0.14,
+      "triangles": {
+        "bark": 19920,
+        "needles": 8762,
+        "snow": 2700
+      }
+    }
+  },
+  {
+    "file": "Spruce-4149-LOD1.glb",
+    "seed": 4149,
+    "lod": 1,
+    "H": 3.812929886989296,
+    "stage": 11,
+    "stats": {
+      "branches": 20,
+      "needles": 624,
+      "omitted": 2,
+      "patches": 38,
+      "growthTips": 40,
+      "trunkWelds": 20,
+      "twigWelds": 120,
+      "barkPBR": true,
+      "wind": true,
+      "damped": true,
+      "maxRadius": 1.5284542766626414,
+      "yMin": -0.14,
+      "triangles": {
+        "bark": 5912,
+        "needles": 1248,
+        "snow": 684
+      }
+    }
+  }
+]

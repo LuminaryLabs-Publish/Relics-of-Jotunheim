@@ -76,3 +76,9 @@ A separate editable **NexusEngine Authoring** edition is provided by `scripts/au
 Run `npm run author:anatomical` using the pinned engine dependencies. It writes a new GLB and canonical receipts under `artifacts/roj-anatomical/`, without replacing existing fighter GLBs. **The native export and a real WebGL anatomy/playback review remain unverified until that command runs successfully.** Static geometry construction checks cover manifold winding, normalized skin weights, and physically bounded proportions. Do not describe the authored GLB as generated or the anatomy as artist-approved until those checks pass.
 
 The main-game articulated model remains the safe immediate visual preview; integrate the new authored GLB into the asset fallback chain only after an independently reviewed export. ROJ-0017 parallel modeling work and all existing animation assets remain preserved.
+
+## Procedural kit review
+
+Open `/spruce-review.html` for R6’s seed and slider controls, five cameras, and the clickable 100-seed render grid. See [the per-kit render gate](docs/KIT-RENDER-GATE.md) for the required review outputs and the distinction between review variants and shipped GLBs.
+
+R7 adds 400 environment variants and separates model, PBR, and world placement. See [R7 Environment Factory](docs/R7-ENVIRONMENT-FACTORY.md).

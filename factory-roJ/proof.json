@@ -1,0 +1,20 @@
+{
+  "source": "d9fc36f7d7620bdfdabebf57a31d1f5505dbb282",
+  "seed": 90121,
+  "domains": 11,
+  "entityDefinitions": 38,
+  "atomicEdges": 76,
+  "domainDepth": 7,
+  "belowEntity": 6,
+  "scaledFixture": {
+    "props": 24,
+    "sites": 2
+  },
+  "regions": 6,
+  "props": 576,
+  "sites": 36,
+  "vfx": 1024,
+  "targetMinutes": 360,
+  "verifiedPlaytimeMinutes": null,
+  "contentSha256": "efcaa39d4438f4d0aeffc936f6753a9db3ca7f789df1fe7eb09c0a27754c5ee8"
+}

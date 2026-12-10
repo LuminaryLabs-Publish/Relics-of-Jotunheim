@@ -1,0 +1,38 @@
+World|Terrain|Landform|Mountain|Cliff|Rock face|Fracture network|crack anchors > bend deformation : anchors remain on deformed surface; cliff bedrock > terrain support : coincident boundary
+World|Mountain|Profile|Mass|Ridge|Peak|Rock strata|ridge path > rock shells : height ordered across silhouette; snowline > material bands : no inverted boundaries
+World|Cliff|Escarpment|Rock face|Surface patch|Crease|Edge cap|edge loop > cap mesh : connected seam; outward orientation > normals : no inverted triangles
+World|Rock face|Facade|Strata|Fracture|Crack strip|Crack lip|crack spline > lip sweep : width bounded by adjacent faces; lip faces > edge filler : no open gaps
+World|Crack|Fracture path|Branch|Segment|Bend|Edge filler|fracture anchors > strip tessellator : fixed endpoints; bend curvature > widening : no crossed sides
+World|Bridge|Span|Deck|Board course|Plank end|Join shoe|deck seat > adjacent support : continuous playable contact; rail segment > player boundary : no off-bridge bleed
+World|Ruin|Structure|Wall course|Stone|Beveled face|Joint|row height > joints : preserve locked arch opening; block material > weathering : consistent mineral palette
+World|Trees|Plant|Trunk|Bough|Twig|Bud socket|branch origin > crown mesh : parent endpoint retained; canopy radius > clearance map : do not occlude route
+World|Trail|Route|Segment|Ribbon|Cross section|Shoulder|route centerline > trail mesh : width and curvature bounded; trail spline > landmark placement : no blocked start
+World|Landmark|Silhouette|Plinth|Marker|Rune recess|Inlay seam|base footprint > terrain sample : contact at plinth; marker edge > sightline : readable from approach
+Progression|Expedition|Chapter|Route|Objective site|Reward slot|Exit socket|site completion > chapter progress : count once; chapter progress > unlock gate : requires distinct sites
+Progression|Relic shrine|Socket|Pedestal|Relic mount|Recognition ring|Claim region|claim region > event bus : emit only on deliberate input; reward record > inventory : ownership saved once
+Interaction|Gate|Door set|Leaf|Hinge|Pivot|Pin seat|lock state > hinge authoring : gate state reflected in scene; open state > traversal : connected exit
+Interaction|Lift|Platform|Car|Rail|Guide shoe|Contact pad|travel trajectory > carrier : player supported throughout; stop index > door : access only at aligned stop
+Interaction|Trap|Emitter|Trigger|Signal|Timing field|Reset latch|telegraph event > visible cue : precedes hazard; trigger clear > latch : reset state unambiguous
+Movement|Rover substitute: fighter|Controller|Ground motion|Contact state|Support sample|Terrain query|terrain triangle > native motion : same rendered height; motion state > rig : pose follows corrected frame
+Movement|Jump|Action|Takeoff|Buffer|Ground history|Eligibility record|contact age > takeoff : bounded grace; impulse > animation : launch on same action edge
+Movement|Recovery|Failure|Respawn|Checkpoint|Spawn volume|Clearance sample|saved checkpoint > respawn : restore stable identity; swept entry > collision : reject obstructed pose
+Combat|Rival|Encounter|Approach|Path intent|Attack phase|Contact window|facing > strike phase : hit only aligned; incoming strike > guard : mitigate on matching window
+Combat|Weapon|Attack|Swing|Sweep|Contact segment|Impact pose|attack phase > sweep : active only in window; impact point > feedback : preserve world position
+Characters|Fighter|Skeleton|Limb|Joint pair|Weight zone|Joint limit|skin weights > deformation : sum to one; joint pose > footplant : stable support cue
+Characters|Mantle|Costume|Cape panel|Hem|Cloth point|Attachment|shoulder socket > cloth root : fixed ownership; cloth shape > camera : no full rival occlusion
+Magic|Spell|Recipe|Family|Motion curve|Emission layer|Particle band|seed > shape parameters : stable regeneration; recipe > renderer : bounded budget
+Magic|Impact|Event|Response|Surface mark|Ring strip|Fade curve|hit point > decal : centered contact; lifetime > cleanup : instance pool reusable
+Magic|Frost|Field|Shard fan|Shard|Tip ring|Facet cap|seed > shard angle : stable and varied; filigree > brightness : legible against snow
+Magic|Runes|Pattern|Inscription|Glyph|Stroke|Glow edge|glyph geometry > emissive pass : retain silhouette; duration > cleanup : no stale opacity
+Presentation|Camera|Orbit|Chase arm|Collision probe|Hit result|Clamp|nearest obstruction > orbit length : no wall crossing; camera heading > controls : consistent mapping
+Presentation|Sky|Weather|Cloud layer|Fog field|Altitude sample|Blend zone|weather seed > cloud placement : stable variation; fog field > depth : landmark contrast retained
+Presentation|Audio|Spatial feedback|Emitter|Sample|Envelope|Release tail|contact event > emitter : world coordinates preserved; cooldown > playback : no events repeated
+Presentation|HUD|Prompt|Slot|Status|Progress reading|Display token|objective state > prompt : current input; saved count > slots : no stale progress
+Persistence|Save|State bundle|Profile|Change set|Schema version|Checksum|event ledger > save file : checked revision; save file > runtime : incompatible versions rejected
+Persistence|Restart|Session|Reset scope|Combat|Relic slot|Spawn frame|restart signal > combat reset : prior defeat cleared; restore flag > preferences : user controls preserved
+Factory|Mesh kit|Geometry|Primitive generator|Source document|Vertex tuple|Normal sample|indexed triangles > rendering : valid winding; geometry bytes > publisher : digest matches
+Factory|Assembly|Composer|Layout|Instances|Transform record|Socket pair|kit output > parent layout : fit constraints retained; resolved instance > authoring : stable identity
+Verification|Render proof|Run|Viewport|Camera pose|Frame sample|Encoded capture|source hash > frame receipt : exact version; recorded stream > review : decoded duration
+Verification|Playthrough|Scenario|Controls|Action edge|State probe|Receipt|player input > outcome : no debug bypass; retry action > spawn : repeatable
+World|Trail cairn|Wayfinding set|Path marker|Stone plinth|Beacon inset|Threshold cue|trail sample > cairn pose : outside traversable width; beacon color > player view : legible against terrain
+Presentation|Regional lighting|Exposure profile|Sun and fill|Directional pair|Shadow volume|Beacon pool|occlusion > key shadow : contacts remain readable; local cue > fog : shrine remains identifiable

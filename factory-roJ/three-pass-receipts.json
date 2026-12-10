@@ -1,0 +1,218 @@
+[
+  {
+    "kit": "Terrain",
+    "pass": 1,
+    "outcome": "Introduce broad secondary relief with fixed camp datum",
+    "outputSha": "f4e0360f9d44add1a81ca5d4e719deb02bb5f0b9057809019687d9d845ccefef",
+    "tests": [
+      "mesh topology retained; contact height at origin is exact",
+      "all vertex normals are finite, unit length, upward-facing",
+      "at least one height differs across refinement"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Rune sites",
+    "pass": 1,
+    "outcome": "Name and standardize the shrine interactions",
+    "outputSha": "f167a888e7d6ad3388124d9059160c76d3e45460fb031a59fc0dd7226465338d",
+    "tests": [
+      "stable ids, physical positions and quantities",
+      "entry rune stays a simple claim; secondary rune gates activate as specified",
+      "styles range within valid palette"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Routes",
+    "pass": 1,
+    "outcome": "Build a separate support-aligned trail per shrine",
+    "outputSha": "e6d8a649646232f60874a300e08b344fc56dd698c1ca6dbfc0017f849c414ad4",
+    "tests": [
+      "separate trail for every rune; starts at camp and ends at site",
+      "every route sample follows terrain and remains within a walkable grade",
+      "markers consume valid route samples"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Props",
+    "pass": 1,
+    "outcome": "Enforce footprint separation and protect camp and paths",
+    "outputSha": "e206435d6c6aa91832e99095265c357487ed5749f5775339cd8c2fee1e31a88e",
+    "tests": [
+      "requested counts and stable ids",
+      "footprints stay out of trails, camp, shrine approaches and each other",
+      "regional overrides preserve supported shapes"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Relic VFX",
+    "pass": 1,
+    "outcome": "Expose bounded radius and lifespan as numeric recipe fields",
+    "outputSha": "6a59b99aaec113a7a55b13da70d30fa4064ee8a28ad326a0a4326e8c3efb977b",
+    "tests": [
+      "all 1,024 parameter tuples vary without aliases",
+      "bounded particle count, radius and duration",
+      "afterglow policy follows pass"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Lighting",
+    "pass": 1,
+    "outcome": "Set six distinct sun, sky, ground and fog profiles",
+    "outputSha": "d89976b1bba738603046d7b5d11926927d403514b2058192539149a1bfa10d6b",
+    "tests": [
+      "six distinct regional profiles; hue and lights legal",
+      "fog and shadow bounds stay ordered",
+      "rim, local beacon and tone mapping activate only in their planned passes"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Terrain",
+    "pass": 2,
+    "outcome": "Add directional regional landforms",
+    "outputSha": "421428471385429a2f8975a0035059f3231013969a697bd7027ec502d0143cea",
+    "tests": [
+      "mesh topology retained; contact height at origin is exact",
+      "all vertex normals are finite, unit length, upward-facing",
+      "at least one height differs across refinement"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Rune sites",
+    "pass": 2,
+    "outcome": "Introduce hold-to-attune and local cast-to-resonate checks",
+    "outputSha": "b20866955e022f3ceca6a1b960a0cae0f108af817de6929d5a094c8278756f4b",
+    "tests": [
+      "stable ids, physical positions and quantities",
+      "entry rune stays a simple claim; secondary rune gates activate as specified",
+      "styles range within valid palette"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Routes",
+    "pass": 2,
+    "outcome": "Sample a denser, regional curved centerline",
+    "outputSha": "b145db3781c89067a8737cd93eca4628a08ff56975846f02e250806b54a473e2",
+    "tests": [
+      "separate trail for every rune; starts at camp and ends at site",
+      "every route sample follows terrain and remains within a walkable grade",
+      "markers consume valid route samples"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Props",
+    "pass": 2,
+    "outcome": "Use region-eligible types and seeded style groups",
+    "outputSha": "21929a603e2faa2efa4b6dcb8722823b81d113b6f631387ee54e9e5e81e7731f",
+    "tests": [
+      "requested counts and stable ids",
+      "footprints stay out of trails, camp, shrine approaches and each other",
+      "regional overrides preserve supported shapes"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Relic VFX",
+    "pass": 2,
+    "outcome": "Let particle density and vertical lift vary by recipe",
+    "outputSha": "dd1449a7b5476ebe11d23de232d12810d2a15fbffa04b7b5547282b5f2051eeb",
+    "tests": [
+      "all 1,024 parameter tuples vary without aliases",
+      "bounded particle count, radius and duration",
+      "afterglow policy follows pass"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Lighting",
+    "pass": 2,
+    "outcome": "Add cool/warm rims and local shrine lights",
+    "outputSha": "55cee957665aeb2a733f230117206e90ce2644c5b982c3da868110bbdfa8c5e6",
+    "tests": [
+      "six distinct regional profiles; hue and lights legal",
+      "fog and shadow bounds stay ordered",
+      "rim, local beacon and tone mapping activate only in their planned passes"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Terrain",
+    "pass": 3,
+    "outcome": "Shape the far perimeter and attach slope-sensitive surface tint",
+    "outputSha": "b122bb8f0f3ac4f13268ebd4c472fb3bde1823b44730f73e6a4082526b763113",
+    "tests": [
+      "mesh topology retained; contact height at origin is exact",
+      "all vertex normals are finite, unit length, upward-facing",
+      "at least one height differs across refinement"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Rune sites",
+    "pass": 3,
+    "outcome": "Attach three marker silhouettes and a regional color code",
+    "outputSha": "4758a736f9d345c76c0f8f5351ac57b66b0f822fc686f4acb4a6f83eacecc84b",
+    "tests": [
+      "stable ids, physical positions and quantities",
+      "entry rune stays a simple claim; secondary rune gates activate as specified",
+      "styles range within valid palette"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Routes",
+    "pass": 3,
+    "outcome": "Vary route widths and place guide cairns from verified samples",
+    "outputSha": "e823f49a541fbe0b229b3ee6d397db9c483208a1f32f1e13f6c2fd19edccc5ef",
+    "tests": [
+      "separate trail for every rune; starts at camp and ends at site",
+      "every route sample follows terrain and remains within a walkable grade",
+      "markers consume valid route samples"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Props",
+    "pass": 3,
+    "outcome": "Attach snow/shale/frost cues from the actual placement terrain",
+    "outputSha": "4a19986af582fc311dafa4e14f2a154240dce9d0a099a2a796e481934bd646e1",
+    "tests": [
+      "requested counts and stable ids",
+      "footprints stay out of trails, camp, shrine approaches and each other",
+      "regional overrides preserve supported shapes"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Relic VFX",
+    "pass": 3,
+    "outcome": "Add a fading ground afterglow, preserving the independent shape library",
+    "outputSha": "29d4fa3c5ada39253e38a13142cd8d8ed2902f5b06f81882d639f792e50f776a",
+    "tests": [
+      "all 1,024 parameter tuples vary without aliases",
+      "bounded particle count, radius and duration",
+      "afterglow policy follows pass"
+    ],
+    "passStatus": true
+  },
+  {
+    "kit": "Lighting",
+    "pass": 3,
+    "outcome": "Balance tone mapping, shadow coverage and distance haze",
+    "outputSha": "6e4b1f86c78a0e4cca693909ce89806dbeb3b2bed7b771fa4e1ff9d843aadc4a",
+    "tests": [
+      "six distinct regional profiles; hue and lights legal",
+      "fog and shadow bounds stay ordered",
+      "rim, local beacon and tone mapping activate only in their planned passes"
+    ],
+    "passStatus": true
+  }
+]

@@ -1,0 +1,2646 @@
+{
+  "baseline": "Existing arena prototype",
+  "officialDesign": {
+    "id": "hymirs-pursuit",
+    "title": "Hymir's Pursuit",
+    "status": "design-only",
+    "playerGoal": "last-surviving-fighter",
+    "playerPower": "no-inherent-supernatural-powers",
+    "relicTypeLimit": 2,
+    "world": {
+      "exterior": [
+        "hymirs-hall",
+        "giant-highlands",
+        "pursuit-pass",
+        "broken-crossings",
+        "serpent-coast",
+        "escape-ridge"
+      ],
+      "interior": "jormungandr",
+      "hazards": [
+        "giants",
+        "sea",
+        "world-serpent"
+      ]
+    },
+    "prototype": {
+      "players": 4,
+      "platform": "quest-target-unverified"
+    }
+  },
+  "assemblyPolicy": "Flat entity index for browsing, deep object contracts. Many-to-many edges; do not mistreat level count as quality.",
+  "stats": {
+    "source": "d9fc36f7d7620bdfdabebf57a31d1f5505dbb282",
+    "seed": 90121,
+    "domains": 11,
+    "entityDefinitions": 38,
+    "atomicEdges": 76,
+    "domainDepth": 7,
+    "belowEntity": 6,
+    "scaledFixture": {
+      "props": 24,
+      "sites": 2
+    },
+    "regions": 6,
+    "props": 576,
+    "sites": 36,
+    "vfx": 1024,
+    "targetMinutes": 360,
+    "verifiedPlaytimeMinutes": null,
+    "contentSha256": "efcaa39d4438f4d0aeffc936f6753a9db3ca7f789df1fe7eb09c0a27754c5ee8"
+  },
+  "entities": [
+    "entity/terrain",
+    "entity/mountain",
+    "entity/cliff",
+    "entity/rock-face",
+    "entity/crack",
+    "entity/bridge",
+    "entity/ruin",
+    "entity/trees",
+    "entity/trail",
+    "entity/landmark",
+    "entity/expedition",
+    "entity/relic-shrine",
+    "entity/gate",
+    "entity/lift",
+    "entity/trap",
+    "entity/rover-substitute-fighter",
+    "entity/jump",
+    "entity/recovery",
+    "entity/rival",
+    "entity/weapon",
+    "entity/fighter",
+    "entity/mantle",
+    "entity/spell",
+    "entity/impact",
+    "entity/frost",
+    "entity/runes",
+    "entity/camera",
+    "entity/sky",
+    "entity/audio",
+    "entity/hud",
+    "entity/save",
+    "entity/restart",
+    "entity/mesh-kit",
+    "entity/assembly",
+    "entity/render-proof",
+    "entity/playthrough",
+    "entity/trail-cairn",
+    "entity/regional-lighting"
+  ],
+  "graph": {
+    "name": "Relics of Jotunheim",
+    "kind": "game",
+    "outcome": "A fighter explores Jotunheim, recovers relics and survives the pursuit.",
+    "children": [
+      {
+        "name": "World",
+        "kind": "domain",
+        "outcome": "Deliver verified world to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Terrain",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Landform",
+                "kind": "assembly",
+                "outcome": "Compose landform with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Mountain",
+                    "kind": "subassembly",
+                    "outcome": "Establish the mountain shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Cliff",
+                        "kind": "component",
+                        "outcome": "Own the cliff data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Rock face",
+                            "kind": "construction",
+                            "outcome": "Define how rock face is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Fracture network",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at fracture network.",
+                                "children": [
+                                  {
+                                    "name": "crack anchors → bend deformation",
+                                    "kind": "atomic-edge",
+                                    "outcome": "anchors remain on deformed surface",
+                                    "children": [],
+                                    "id": "edge/1",
+                                    "from": "crack anchors",
+                                    "to": "bend deformation",
+                                    "acceptance": "anchors remain on deformed surface",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "cliff bedrock → terrain support",
+                                    "kind": "atomic-edge",
+                                    "outcome": "coincident boundary",
+                                    "children": [],
+                                    "id": "edge/2",
+                                    "from": "cliff bedrock",
+                                    "to": "terrain support",
+                                    "acceptance": "coincident boundary",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/terrain"
+          },
+          {
+            "name": "Mountain",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Profile",
+                "kind": "assembly",
+                "outcome": "Compose profile with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Mass",
+                    "kind": "subassembly",
+                    "outcome": "Establish the mass shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Ridge",
+                        "kind": "component",
+                        "outcome": "Own the ridge data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Peak",
+                            "kind": "construction",
+                            "outcome": "Define how peak is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Rock strata",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at rock strata.",
+                                "children": [
+                                  {
+                                    "name": "ridge path → rock shells",
+                                    "kind": "atomic-edge",
+                                    "outcome": "height ordered across silhouette",
+                                    "children": [],
+                                    "id": "edge/3",
+                                    "from": "ridge path",
+                                    "to": "rock shells",
+                                    "acceptance": "height ordered across silhouette",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "snowline → material bands",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no inverted boundaries",
+                                    "children": [],
+                                    "id": "edge/4",
+                                    "from": "snowline",
+                                    "to": "material bands",
+                                    "acceptance": "no inverted boundaries",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/mountain"
+          },
+          {
+            "name": "Cliff",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Escarpment",
+                "kind": "assembly",
+                "outcome": "Compose escarpment with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Rock face",
+                    "kind": "subassembly",
+                    "outcome": "Establish the rock face shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Surface patch",
+                        "kind": "component",
+                        "outcome": "Own the surface patch data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Crease",
+                            "kind": "construction",
+                            "outcome": "Define how crease is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Edge cap",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at edge cap.",
+                                "children": [
+                                  {
+                                    "name": "edge loop → cap mesh",
+                                    "kind": "atomic-edge",
+                                    "outcome": "connected seam",
+                                    "children": [],
+                                    "id": "edge/5",
+                                    "from": "edge loop",
+                                    "to": "cap mesh",
+                                    "acceptance": "connected seam",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "outward orientation → normals",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no inverted triangles",
+                                    "children": [],
+                                    "id": "edge/6",
+                                    "from": "outward orientation",
+                                    "to": "normals",
+                                    "acceptance": "no inverted triangles",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/cliff"
+          },
+          {
+            "name": "Rock face",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Facade",
+                "kind": "assembly",
+                "outcome": "Compose facade with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Strata",
+                    "kind": "subassembly",
+                    "outcome": "Establish the strata shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Fracture",
+                        "kind": "component",
+                        "outcome": "Own the fracture data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Crack strip",
+                            "kind": "construction",
+                            "outcome": "Define how crack strip is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Crack lip",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at crack lip.",
+                                "children": [
+                                  {
+                                    "name": "crack spline → lip sweep",
+                                    "kind": "atomic-edge",
+                                    "outcome": "width bounded by adjacent faces",
+                                    "children": [],
+                                    "id": "edge/7",
+                                    "from": "crack spline",
+                                    "to": "lip sweep",
+                                    "acceptance": "width bounded by adjacent faces",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "lip faces → edge filler",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no open gaps",
+                                    "children": [],
+                                    "id": "edge/8",
+                                    "from": "lip faces",
+                                    "to": "edge filler",
+                                    "acceptance": "no open gaps",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/rock-face"
+          },
+          {
+            "name": "Crack",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Fracture path",
+                "kind": "assembly",
+                "outcome": "Compose fracture path with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Branch",
+                    "kind": "subassembly",
+                    "outcome": "Establish the branch shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Segment",
+                        "kind": "component",
+                        "outcome": "Own the segment data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Bend",
+                            "kind": "construction",
+                            "outcome": "Define how bend is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Edge filler",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at edge filler.",
+                                "children": [
+                                  {
+                                    "name": "fracture anchors → strip tessellator",
+                                    "kind": "atomic-edge",
+                                    "outcome": "fixed endpoints",
+                                    "children": [],
+                                    "id": "edge/9",
+                                    "from": "fracture anchors",
+                                    "to": "strip tessellator",
+                                    "acceptance": "fixed endpoints",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "bend curvature → widening",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no crossed sides",
+                                    "children": [],
+                                    "id": "edge/10",
+                                    "from": "bend curvature",
+                                    "to": "widening",
+                                    "acceptance": "no crossed sides",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/crack"
+          },
+          {
+            "name": "Bridge",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Span",
+                "kind": "assembly",
+                "outcome": "Compose span with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Deck",
+                    "kind": "subassembly",
+                    "outcome": "Establish the deck shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Board course",
+                        "kind": "component",
+                        "outcome": "Own the board course data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Plank end",
+                            "kind": "construction",
+                            "outcome": "Define how plank end is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Join shoe",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at join shoe.",
+                                "children": [
+                                  {
+                                    "name": "deck seat → adjacent support",
+                                    "kind": "atomic-edge",
+                                    "outcome": "continuous playable contact",
+                                    "children": [],
+                                    "id": "edge/11",
+                                    "from": "deck seat",
+                                    "to": "adjacent support",
+                                    "acceptance": "continuous playable contact",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "rail segment → player boundary",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no off-bridge bleed",
+                                    "children": [],
+                                    "id": "edge/12",
+                                    "from": "rail segment",
+                                    "to": "player boundary",
+                                    "acceptance": "no off-bridge bleed",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/bridge"
+          },
+          {
+            "name": "Ruin",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Structure",
+                "kind": "assembly",
+                "outcome": "Compose structure with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Wall course",
+                    "kind": "subassembly",
+                    "outcome": "Establish the wall course shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Stone",
+                        "kind": "component",
+                        "outcome": "Own the stone data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Beveled face",
+                            "kind": "construction",
+                            "outcome": "Define how beveled face is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Joint",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at joint.",
+                                "children": [
+                                  {
+                                    "name": "row height → joints",
+                                    "kind": "atomic-edge",
+                                    "outcome": "preserve locked arch opening",
+                                    "children": [],
+                                    "id": "edge/13",
+                                    "from": "row height",
+                                    "to": "joints",
+                                    "acceptance": "preserve locked arch opening",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "block material → weathering",
+                                    "kind": "atomic-edge",
+                                    "outcome": "consistent mineral palette",
+                                    "children": [],
+                                    "id": "edge/14",
+                                    "from": "block material",
+                                    "to": "weathering",
+                                    "acceptance": "consistent mineral palette",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/ruin"
+          },
+          {
+            "name": "Trees",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Plant",
+                "kind": "assembly",
+                "outcome": "Compose plant with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Trunk",
+                    "kind": "subassembly",
+                    "outcome": "Establish the trunk shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Bough",
+                        "kind": "component",
+                        "outcome": "Own the bough data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Twig",
+                            "kind": "construction",
+                            "outcome": "Define how twig is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Bud socket",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at bud socket.",
+                                "children": [
+                                  {
+                                    "name": "branch origin → crown mesh",
+                                    "kind": "atomic-edge",
+                                    "outcome": "parent endpoint retained",
+                                    "children": [],
+                                    "id": "edge/15",
+                                    "from": "branch origin",
+                                    "to": "crown mesh",
+                                    "acceptance": "parent endpoint retained",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "canopy radius → clearance map",
+                                    "kind": "atomic-edge",
+                                    "outcome": "do not occlude route",
+                                    "children": [],
+                                    "id": "edge/16",
+                                    "from": "canopy radius",
+                                    "to": "clearance map",
+                                    "acceptance": "do not occlude route",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/trees"
+          },
+          {
+            "name": "Trail",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Route",
+                "kind": "assembly",
+                "outcome": "Compose route with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Segment",
+                    "kind": "subassembly",
+                    "outcome": "Establish the segment shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Ribbon",
+                        "kind": "component",
+                        "outcome": "Own the ribbon data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Cross section",
+                            "kind": "construction",
+                            "outcome": "Define how cross section is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Shoulder",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at shoulder.",
+                                "children": [
+                                  {
+                                    "name": "route centerline → trail mesh",
+                                    "kind": "atomic-edge",
+                                    "outcome": "width and curvature bounded",
+                                    "children": [],
+                                    "id": "edge/17",
+                                    "from": "route centerline",
+                                    "to": "trail mesh",
+                                    "acceptance": "width and curvature bounded",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "trail spline → landmark placement",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no blocked start",
+                                    "children": [],
+                                    "id": "edge/18",
+                                    "from": "trail spline",
+                                    "to": "landmark placement",
+                                    "acceptance": "no blocked start",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/trail"
+          },
+          {
+            "name": "Landmark",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Silhouette",
+                "kind": "assembly",
+                "outcome": "Compose silhouette with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Plinth",
+                    "kind": "subassembly",
+                    "outcome": "Establish the plinth shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Marker",
+                        "kind": "component",
+                        "outcome": "Own the marker data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Rune recess",
+                            "kind": "construction",
+                            "outcome": "Define how rune recess is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Inlay seam",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at inlay seam.",
+                                "children": [
+                                  {
+                                    "name": "base footprint → terrain sample",
+                                    "kind": "atomic-edge",
+                                    "outcome": "contact at plinth",
+                                    "children": [],
+                                    "id": "edge/19",
+                                    "from": "base footprint",
+                                    "to": "terrain sample",
+                                    "acceptance": "contact at plinth",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "marker edge → sightline",
+                                    "kind": "atomic-edge",
+                                    "outcome": "readable from approach",
+                                    "children": [],
+                                    "id": "edge/20",
+                                    "from": "marker edge",
+                                    "to": "sightline",
+                                    "acceptance": "readable from approach",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/landmark"
+          },
+          {
+            "name": "Trail cairn",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Wayfinding set",
+                "kind": "assembly",
+                "outcome": "Compose wayfinding set with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Path marker",
+                    "kind": "subassembly",
+                    "outcome": "Establish the path marker shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Stone plinth",
+                        "kind": "component",
+                        "outcome": "Own the stone plinth data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Beacon inset",
+                            "kind": "construction",
+                            "outcome": "Define how beacon inset is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Threshold cue",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at threshold cue.",
+                                "children": [
+                                  {
+                                    "name": "trail sample → cairn pose",
+                                    "kind": "atomic-edge",
+                                    "outcome": "outside traversable width",
+                                    "children": [],
+                                    "id": "edge/73",
+                                    "from": "trail sample",
+                                    "to": "cairn pose",
+                                    "acceptance": "outside traversable width",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "beacon color → player view",
+                                    "kind": "atomic-edge",
+                                    "outcome": "legible against terrain",
+                                    "children": [],
+                                    "id": "edge/74",
+                                    "from": "beacon color",
+                                    "to": "player view",
+                                    "acceptance": "legible against terrain",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/trail-cairn"
+          }
+        ]
+      },
+      {
+        "name": "Progression",
+        "kind": "domain",
+        "outcome": "Deliver verified progression to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Expedition",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Chapter",
+                "kind": "assembly",
+                "outcome": "Compose chapter with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Route",
+                    "kind": "subassembly",
+                    "outcome": "Establish the route shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Objective site",
+                        "kind": "component",
+                        "outcome": "Own the objective site data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Reward slot",
+                            "kind": "construction",
+                            "outcome": "Define how reward slot is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Exit socket",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at exit socket.",
+                                "children": [
+                                  {
+                                    "name": "site completion → chapter progress",
+                                    "kind": "atomic-edge",
+                                    "outcome": "count once",
+                                    "children": [],
+                                    "id": "edge/21",
+                                    "from": "site completion",
+                                    "to": "chapter progress",
+                                    "acceptance": "count once",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "chapter progress → unlock gate",
+                                    "kind": "atomic-edge",
+                                    "outcome": "requires distinct sites",
+                                    "children": [],
+                                    "id": "edge/22",
+                                    "from": "chapter progress",
+                                    "to": "unlock gate",
+                                    "acceptance": "requires distinct sites",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/expedition"
+          },
+          {
+            "name": "Relic shrine",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Socket",
+                "kind": "assembly",
+                "outcome": "Compose socket with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Pedestal",
+                    "kind": "subassembly",
+                    "outcome": "Establish the pedestal shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Relic mount",
+                        "kind": "component",
+                        "outcome": "Own the relic mount data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Recognition ring",
+                            "kind": "construction",
+                            "outcome": "Define how recognition ring is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Claim region",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at claim region.",
+                                "children": [
+                                  {
+                                    "name": "claim region → event bus",
+                                    "kind": "atomic-edge",
+                                    "outcome": "emit only on deliberate input",
+                                    "children": [],
+                                    "id": "edge/23",
+                                    "from": "claim region",
+                                    "to": "event bus",
+                                    "acceptance": "emit only on deliberate input",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "reward record → inventory",
+                                    "kind": "atomic-edge",
+                                    "outcome": "ownership saved once",
+                                    "children": [],
+                                    "id": "edge/24",
+                                    "from": "reward record",
+                                    "to": "inventory",
+                                    "acceptance": "ownership saved once",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/relic-shrine"
+          }
+        ]
+      },
+      {
+        "name": "Interaction",
+        "kind": "domain",
+        "outcome": "Deliver verified interaction to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Gate",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Door set",
+                "kind": "assembly",
+                "outcome": "Compose door set with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Leaf",
+                    "kind": "subassembly",
+                    "outcome": "Establish the leaf shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Hinge",
+                        "kind": "component",
+                        "outcome": "Own the hinge data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Pivot",
+                            "kind": "construction",
+                            "outcome": "Define how pivot is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Pin seat",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at pin seat.",
+                                "children": [
+                                  {
+                                    "name": "lock state → hinge authoring",
+                                    "kind": "atomic-edge",
+                                    "outcome": "gate state reflected in scene",
+                                    "children": [],
+                                    "id": "edge/25",
+                                    "from": "lock state",
+                                    "to": "hinge authoring",
+                                    "acceptance": "gate state reflected in scene",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "open state → traversal",
+                                    "kind": "atomic-edge",
+                                    "outcome": "connected exit",
+                                    "children": [],
+                                    "id": "edge/26",
+                                    "from": "open state",
+                                    "to": "traversal",
+                                    "acceptance": "connected exit",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/gate"
+          },
+          {
+            "name": "Lift",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Platform",
+                "kind": "assembly",
+                "outcome": "Compose platform with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Car",
+                    "kind": "subassembly",
+                    "outcome": "Establish the car shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Rail",
+                        "kind": "component",
+                        "outcome": "Own the rail data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Guide shoe",
+                            "kind": "construction",
+                            "outcome": "Define how guide shoe is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Contact pad",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at contact pad.",
+                                "children": [
+                                  {
+                                    "name": "travel trajectory → carrier",
+                                    "kind": "atomic-edge",
+                                    "outcome": "player supported throughout",
+                                    "children": [],
+                                    "id": "edge/27",
+                                    "from": "travel trajectory",
+                                    "to": "carrier",
+                                    "acceptance": "player supported throughout",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "stop index → door",
+                                    "kind": "atomic-edge",
+                                    "outcome": "access only at aligned stop",
+                                    "children": [],
+                                    "id": "edge/28",
+                                    "from": "stop index",
+                                    "to": "door",
+                                    "acceptance": "access only at aligned stop",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/lift"
+          },
+          {
+            "name": "Trap",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Emitter",
+                "kind": "assembly",
+                "outcome": "Compose emitter with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Trigger",
+                    "kind": "subassembly",
+                    "outcome": "Establish the trigger shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Signal",
+                        "kind": "component",
+                        "outcome": "Own the signal data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Timing field",
+                            "kind": "construction",
+                            "outcome": "Define how timing field is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Reset latch",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at reset latch.",
+                                "children": [
+                                  {
+                                    "name": "telegraph event → visible cue",
+                                    "kind": "atomic-edge",
+                                    "outcome": "precedes hazard",
+                                    "children": [],
+                                    "id": "edge/29",
+                                    "from": "telegraph event",
+                                    "to": "visible cue",
+                                    "acceptance": "precedes hazard",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "trigger clear → latch",
+                                    "kind": "atomic-edge",
+                                    "outcome": "reset state unambiguous",
+                                    "children": [],
+                                    "id": "edge/30",
+                                    "from": "trigger clear",
+                                    "to": "latch",
+                                    "acceptance": "reset state unambiguous",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/trap"
+          }
+        ]
+      },
+      {
+        "name": "Movement",
+        "kind": "domain",
+        "outcome": "Deliver verified movement to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Rover substitute: fighter",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Controller",
+                "kind": "assembly",
+                "outcome": "Compose controller with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Ground motion",
+                    "kind": "subassembly",
+                    "outcome": "Establish the ground motion shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Contact state",
+                        "kind": "component",
+                        "outcome": "Own the contact state data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Support sample",
+                            "kind": "construction",
+                            "outcome": "Define how support sample is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Terrain query",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at terrain query.",
+                                "children": [
+                                  {
+                                    "name": "terrain triangle → native motion",
+                                    "kind": "atomic-edge",
+                                    "outcome": "same rendered height",
+                                    "children": [],
+                                    "id": "edge/31",
+                                    "from": "terrain triangle",
+                                    "to": "native motion",
+                                    "acceptance": "same rendered height",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "motion state → rig",
+                                    "kind": "atomic-edge",
+                                    "outcome": "pose follows corrected frame",
+                                    "children": [],
+                                    "id": "edge/32",
+                                    "from": "motion state",
+                                    "to": "rig",
+                                    "acceptance": "pose follows corrected frame",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/rover-substitute-fighter"
+          },
+          {
+            "name": "Jump",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Action",
+                "kind": "assembly",
+                "outcome": "Compose action with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Takeoff",
+                    "kind": "subassembly",
+                    "outcome": "Establish the takeoff shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Buffer",
+                        "kind": "component",
+                        "outcome": "Own the buffer data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Ground history",
+                            "kind": "construction",
+                            "outcome": "Define how ground history is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Eligibility record",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at eligibility record.",
+                                "children": [
+                                  {
+                                    "name": "contact age → takeoff",
+                                    "kind": "atomic-edge",
+                                    "outcome": "bounded grace",
+                                    "children": [],
+                                    "id": "edge/33",
+                                    "from": "contact age",
+                                    "to": "takeoff",
+                                    "acceptance": "bounded grace",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "impulse → animation",
+                                    "kind": "atomic-edge",
+                                    "outcome": "launch on same action edge",
+                                    "children": [],
+                                    "id": "edge/34",
+                                    "from": "impulse",
+                                    "to": "animation",
+                                    "acceptance": "launch on same action edge",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/jump"
+          },
+          {
+            "name": "Recovery",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Failure",
+                "kind": "assembly",
+                "outcome": "Compose failure with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Respawn",
+                    "kind": "subassembly",
+                    "outcome": "Establish the respawn shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Checkpoint",
+                        "kind": "component",
+                        "outcome": "Own the checkpoint data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Spawn volume",
+                            "kind": "construction",
+                            "outcome": "Define how spawn volume is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Clearance sample",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at clearance sample.",
+                                "children": [
+                                  {
+                                    "name": "saved checkpoint → respawn",
+                                    "kind": "atomic-edge",
+                                    "outcome": "restore stable identity",
+                                    "children": [],
+                                    "id": "edge/35",
+                                    "from": "saved checkpoint",
+                                    "to": "respawn",
+                                    "acceptance": "restore stable identity",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "swept entry → collision",
+                                    "kind": "atomic-edge",
+                                    "outcome": "reject obstructed pose",
+                                    "children": [],
+                                    "id": "edge/36",
+                                    "from": "swept entry",
+                                    "to": "collision",
+                                    "acceptance": "reject obstructed pose",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/recovery"
+          }
+        ]
+      },
+      {
+        "name": "Combat",
+        "kind": "domain",
+        "outcome": "Deliver verified combat to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Rival",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Encounter",
+                "kind": "assembly",
+                "outcome": "Compose encounter with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Approach",
+                    "kind": "subassembly",
+                    "outcome": "Establish the approach shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Path intent",
+                        "kind": "component",
+                        "outcome": "Own the path intent data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Attack phase",
+                            "kind": "construction",
+                            "outcome": "Define how attack phase is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Contact window",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at contact window.",
+                                "children": [
+                                  {
+                                    "name": "facing → strike phase",
+                                    "kind": "atomic-edge",
+                                    "outcome": "hit only aligned",
+                                    "children": [],
+                                    "id": "edge/37",
+                                    "from": "facing",
+                                    "to": "strike phase",
+                                    "acceptance": "hit only aligned",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "incoming strike → guard",
+                                    "kind": "atomic-edge",
+                                    "outcome": "mitigate on matching window",
+                                    "children": [],
+                                    "id": "edge/38",
+                                    "from": "incoming strike",
+                                    "to": "guard",
+                                    "acceptance": "mitigate on matching window",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/rival"
+          },
+          {
+            "name": "Weapon",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Attack",
+                "kind": "assembly",
+                "outcome": "Compose attack with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Swing",
+                    "kind": "subassembly",
+                    "outcome": "Establish the swing shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Sweep",
+                        "kind": "component",
+                        "outcome": "Own the sweep data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Contact segment",
+                            "kind": "construction",
+                            "outcome": "Define how contact segment is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Impact pose",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at impact pose.",
+                                "children": [
+                                  {
+                                    "name": "attack phase → sweep",
+                                    "kind": "atomic-edge",
+                                    "outcome": "active only in window",
+                                    "children": [],
+                                    "id": "edge/39",
+                                    "from": "attack phase",
+                                    "to": "sweep",
+                                    "acceptance": "active only in window",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "impact point → feedback",
+                                    "kind": "atomic-edge",
+                                    "outcome": "preserve world position",
+                                    "children": [],
+                                    "id": "edge/40",
+                                    "from": "impact point",
+                                    "to": "feedback",
+                                    "acceptance": "preserve world position",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/weapon"
+          }
+        ]
+      },
+      {
+        "name": "Characters",
+        "kind": "domain",
+        "outcome": "Deliver verified characters to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Fighter",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Skeleton",
+                "kind": "assembly",
+                "outcome": "Compose skeleton with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Limb",
+                    "kind": "subassembly",
+                    "outcome": "Establish the limb shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Joint pair",
+                        "kind": "component",
+                        "outcome": "Own the joint pair data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Weight zone",
+                            "kind": "construction",
+                            "outcome": "Define how weight zone is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Joint limit",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at joint limit.",
+                                "children": [
+                                  {
+                                    "name": "skin weights → deformation",
+                                    "kind": "atomic-edge",
+                                    "outcome": "sum to one",
+                                    "children": [],
+                                    "id": "edge/41",
+                                    "from": "skin weights",
+                                    "to": "deformation",
+                                    "acceptance": "sum to one",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "joint pose → footplant",
+                                    "kind": "atomic-edge",
+                                    "outcome": "stable support cue",
+                                    "children": [],
+                                    "id": "edge/42",
+                                    "from": "joint pose",
+                                    "to": "footplant",
+                                    "acceptance": "stable support cue",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/fighter"
+          },
+          {
+            "name": "Mantle",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Costume",
+                "kind": "assembly",
+                "outcome": "Compose costume with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Cape panel",
+                    "kind": "subassembly",
+                    "outcome": "Establish the cape panel shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Hem",
+                        "kind": "component",
+                        "outcome": "Own the hem data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Cloth point",
+                            "kind": "construction",
+                            "outcome": "Define how cloth point is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Attachment",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at attachment.",
+                                "children": [
+                                  {
+                                    "name": "shoulder socket → cloth root",
+                                    "kind": "atomic-edge",
+                                    "outcome": "fixed ownership",
+                                    "children": [],
+                                    "id": "edge/43",
+                                    "from": "shoulder socket",
+                                    "to": "cloth root",
+                                    "acceptance": "fixed ownership",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "cloth shape → camera",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no full rival occlusion",
+                                    "children": [],
+                                    "id": "edge/44",
+                                    "from": "cloth shape",
+                                    "to": "camera",
+                                    "acceptance": "no full rival occlusion",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/mantle"
+          }
+        ]
+      },
+      {
+        "name": "Magic",
+        "kind": "domain",
+        "outcome": "Deliver verified magic to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Spell",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Recipe",
+                "kind": "assembly",
+                "outcome": "Compose recipe with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Family",
+                    "kind": "subassembly",
+                    "outcome": "Establish the family shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Motion curve",
+                        "kind": "component",
+                        "outcome": "Own the motion curve data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Emission layer",
+                            "kind": "construction",
+                            "outcome": "Define how emission layer is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Particle band",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at particle band.",
+                                "children": [
+                                  {
+                                    "name": "seed → shape parameters",
+                                    "kind": "atomic-edge",
+                                    "outcome": "stable regeneration",
+                                    "children": [],
+                                    "id": "edge/45",
+                                    "from": "seed",
+                                    "to": "shape parameters",
+                                    "acceptance": "stable regeneration",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "recipe → renderer",
+                                    "kind": "atomic-edge",
+                                    "outcome": "bounded budget",
+                                    "children": [],
+                                    "id": "edge/46",
+                                    "from": "recipe",
+                                    "to": "renderer",
+                                    "acceptance": "bounded budget",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/spell"
+          },
+          {
+            "name": "Impact",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Event",
+                "kind": "assembly",
+                "outcome": "Compose event with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Response",
+                    "kind": "subassembly",
+                    "outcome": "Establish the response shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Surface mark",
+                        "kind": "component",
+                        "outcome": "Own the surface mark data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Ring strip",
+                            "kind": "construction",
+                            "outcome": "Define how ring strip is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Fade curve",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at fade curve.",
+                                "children": [
+                                  {
+                                    "name": "hit point → decal",
+                                    "kind": "atomic-edge",
+                                    "outcome": "centered contact",
+                                    "children": [],
+                                    "id": "edge/47",
+                                    "from": "hit point",
+                                    "to": "decal",
+                                    "acceptance": "centered contact",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "lifetime → cleanup",
+                                    "kind": "atomic-edge",
+                                    "outcome": "instance pool reusable",
+                                    "children": [],
+                                    "id": "edge/48",
+                                    "from": "lifetime",
+                                    "to": "cleanup",
+                                    "acceptance": "instance pool reusable",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/impact"
+          },
+          {
+            "name": "Frost",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Field",
+                "kind": "assembly",
+                "outcome": "Compose field with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Shard fan",
+                    "kind": "subassembly",
+                    "outcome": "Establish the shard fan shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Shard",
+                        "kind": "component",
+                        "outcome": "Own the shard data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Tip ring",
+                            "kind": "construction",
+                            "outcome": "Define how tip ring is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Facet cap",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at facet cap.",
+                                "children": [
+                                  {
+                                    "name": "seed → shard angle",
+                                    "kind": "atomic-edge",
+                                    "outcome": "stable and varied",
+                                    "children": [],
+                                    "id": "edge/49",
+                                    "from": "seed",
+                                    "to": "shard angle",
+                                    "acceptance": "stable and varied",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "filigree → brightness",
+                                    "kind": "atomic-edge",
+                                    "outcome": "legible against snow",
+                                    "children": [],
+                                    "id": "edge/50",
+                                    "from": "filigree",
+                                    "to": "brightness",
+                                    "acceptance": "legible against snow",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/frost"
+          },
+          {
+            "name": "Runes",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Pattern",
+                "kind": "assembly",
+                "outcome": "Compose pattern with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Inscription",
+                    "kind": "subassembly",
+                    "outcome": "Establish the inscription shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Glyph",
+                        "kind": "component",
+                        "outcome": "Own the glyph data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Stroke",
+                            "kind": "construction",
+                            "outcome": "Define how stroke is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Glow edge",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at glow edge.",
+                                "children": [
+                                  {
+                                    "name": "glyph geometry → emissive pass",
+                                    "kind": "atomic-edge",
+                                    "outcome": "retain silhouette",
+                                    "children": [],
+                                    "id": "edge/51",
+                                    "from": "glyph geometry",
+                                    "to": "emissive pass",
+                                    "acceptance": "retain silhouette",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "duration → cleanup",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no stale opacity",
+                                    "children": [],
+                                    "id": "edge/52",
+                                    "from": "duration",
+                                    "to": "cleanup",
+                                    "acceptance": "no stale opacity",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/runes"
+          }
+        ]
+      },
+      {
+        "name": "Presentation",
+        "kind": "domain",
+        "outcome": "Deliver verified presentation to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Camera",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Orbit",
+                "kind": "assembly",
+                "outcome": "Compose orbit with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Chase arm",
+                    "kind": "subassembly",
+                    "outcome": "Establish the chase arm shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Collision probe",
+                        "kind": "component",
+                        "outcome": "Own the collision probe data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Hit result",
+                            "kind": "construction",
+                            "outcome": "Define how hit result is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Clamp",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at clamp.",
+                                "children": [
+                                  {
+                                    "name": "nearest obstruction → orbit length",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no wall crossing",
+                                    "children": [],
+                                    "id": "edge/53",
+                                    "from": "nearest obstruction",
+                                    "to": "orbit length",
+                                    "acceptance": "no wall crossing",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "camera heading → controls",
+                                    "kind": "atomic-edge",
+                                    "outcome": "consistent mapping",
+                                    "children": [],
+                                    "id": "edge/54",
+                                    "from": "camera heading",
+                                    "to": "controls",
+                                    "acceptance": "consistent mapping",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/camera"
+          },
+          {
+            "name": "Sky",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Weather",
+                "kind": "assembly",
+                "outcome": "Compose weather with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Cloud layer",
+                    "kind": "subassembly",
+                    "outcome": "Establish the cloud layer shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Fog field",
+                        "kind": "component",
+                        "outcome": "Own the fog field data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Altitude sample",
+                            "kind": "construction",
+                            "outcome": "Define how altitude sample is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Blend zone",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at blend zone.",
+                                "children": [
+                                  {
+                                    "name": "weather seed → cloud placement",
+                                    "kind": "atomic-edge",
+                                    "outcome": "stable variation",
+                                    "children": [],
+                                    "id": "edge/55",
+                                    "from": "weather seed",
+                                    "to": "cloud placement",
+                                    "acceptance": "stable variation",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "fog field → depth",
+                                    "kind": "atomic-edge",
+                                    "outcome": "landmark contrast retained",
+                                    "children": [],
+                                    "id": "edge/56",
+                                    "from": "fog field",
+                                    "to": "depth",
+                                    "acceptance": "landmark contrast retained",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/sky"
+          },
+          {
+            "name": "Audio",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Spatial feedback",
+                "kind": "assembly",
+                "outcome": "Compose spatial feedback with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Emitter",
+                    "kind": "subassembly",
+                    "outcome": "Establish the emitter shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Sample",
+                        "kind": "component",
+                        "outcome": "Own the sample data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Envelope",
+                            "kind": "construction",
+                            "outcome": "Define how envelope is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Release tail",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at release tail.",
+                                "children": [
+                                  {
+                                    "name": "contact event → emitter",
+                                    "kind": "atomic-edge",
+                                    "outcome": "world coordinates preserved",
+                                    "children": [],
+                                    "id": "edge/57",
+                                    "from": "contact event",
+                                    "to": "emitter",
+                                    "acceptance": "world coordinates preserved",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "cooldown → playback",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no events repeated",
+                                    "children": [],
+                                    "id": "edge/58",
+                                    "from": "cooldown",
+                                    "to": "playback",
+                                    "acceptance": "no events repeated",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/audio"
+          },
+          {
+            "name": "HUD",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Prompt",
+                "kind": "assembly",
+                "outcome": "Compose prompt with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Slot",
+                    "kind": "subassembly",
+                    "outcome": "Establish the slot shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Status",
+                        "kind": "component",
+                        "outcome": "Own the status data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Progress reading",
+                            "kind": "construction",
+                            "outcome": "Define how progress reading is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Display token",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at display token.",
+                                "children": [
+                                  {
+                                    "name": "objective state → prompt",
+                                    "kind": "atomic-edge",
+                                    "outcome": "current input",
+                                    "children": [],
+                                    "id": "edge/59",
+                                    "from": "objective state",
+                                    "to": "prompt",
+                                    "acceptance": "current input",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "saved count → slots",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no stale progress",
+                                    "children": [],
+                                    "id": "edge/60",
+                                    "from": "saved count",
+                                    "to": "slots",
+                                    "acceptance": "no stale progress",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/hud"
+          },
+          {
+            "name": "Regional lighting",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Exposure profile",
+                "kind": "assembly",
+                "outcome": "Compose exposure profile with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Sun and fill",
+                    "kind": "subassembly",
+                    "outcome": "Establish the sun and fill shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Directional pair",
+                        "kind": "component",
+                        "outcome": "Own the directional pair data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Shadow volume",
+                            "kind": "construction",
+                            "outcome": "Define how shadow volume is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Beacon pool",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at beacon pool.",
+                                "children": [
+                                  {
+                                    "name": "occlusion → key shadow",
+                                    "kind": "atomic-edge",
+                                    "outcome": "contacts remain readable",
+                                    "children": [],
+                                    "id": "edge/75",
+                                    "from": "occlusion",
+                                    "to": "key shadow",
+                                    "acceptance": "contacts remain readable",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "local cue → fog",
+                                    "kind": "atomic-edge",
+                                    "outcome": "shrine remains identifiable",
+                                    "children": [],
+                                    "id": "edge/76",
+                                    "from": "local cue",
+                                    "to": "fog",
+                                    "acceptance": "shrine remains identifiable",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/regional-lighting"
+          }
+        ]
+      },
+      {
+        "name": "Persistence",
+        "kind": "domain",
+        "outcome": "Deliver verified persistence to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Save",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "State bundle",
+                "kind": "assembly",
+                "outcome": "Compose state bundle with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Profile",
+                    "kind": "subassembly",
+                    "outcome": "Establish the profile shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Change set",
+                        "kind": "component",
+                        "outcome": "Own the change set data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Schema version",
+                            "kind": "construction",
+                            "outcome": "Define how schema version is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Checksum",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at checksum.",
+                                "children": [
+                                  {
+                                    "name": "event ledger → save file",
+                                    "kind": "atomic-edge",
+                                    "outcome": "checked revision",
+                                    "children": [],
+                                    "id": "edge/61",
+                                    "from": "event ledger",
+                                    "to": "save file",
+                                    "acceptance": "checked revision",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "save file → runtime",
+                                    "kind": "atomic-edge",
+                                    "outcome": "incompatible versions rejected",
+                                    "children": [],
+                                    "id": "edge/62",
+                                    "from": "save file",
+                                    "to": "runtime",
+                                    "acceptance": "incompatible versions rejected",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/save"
+          },
+          {
+            "name": "Restart",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Session",
+                "kind": "assembly",
+                "outcome": "Compose session with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Reset scope",
+                    "kind": "subassembly",
+                    "outcome": "Establish the reset scope shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Combat",
+                        "kind": "component",
+                        "outcome": "Own the combat data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Relic slot",
+                            "kind": "construction",
+                            "outcome": "Define how relic slot is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Spawn frame",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at spawn frame.",
+                                "children": [
+                                  {
+                                    "name": "restart signal → combat reset",
+                                    "kind": "atomic-edge",
+                                    "outcome": "prior defeat cleared",
+                                    "children": [],
+                                    "id": "edge/63",
+                                    "from": "restart signal",
+                                    "to": "combat reset",
+                                    "acceptance": "prior defeat cleared",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "restore flag → preferences",
+                                    "kind": "atomic-edge",
+                                    "outcome": "user controls preserved",
+                                    "children": [],
+                                    "id": "edge/64",
+                                    "from": "restore flag",
+                                    "to": "preferences",
+                                    "acceptance": "user controls preserved",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/restart"
+          }
+        ]
+      },
+      {
+        "name": "Factory",
+        "kind": "domain",
+        "outcome": "Deliver verified factory to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Mesh kit",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Geometry",
+                "kind": "assembly",
+                "outcome": "Compose geometry with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Primitive generator",
+                    "kind": "subassembly",
+                    "outcome": "Establish the primitive generator shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Source document",
+                        "kind": "component",
+                        "outcome": "Own the source document data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Vertex tuple",
+                            "kind": "construction",
+                            "outcome": "Define how vertex tuple is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Normal sample",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at normal sample.",
+                                "children": [
+                                  {
+                                    "name": "indexed triangles → rendering",
+                                    "kind": "atomic-edge",
+                                    "outcome": "valid winding",
+                                    "children": [],
+                                    "id": "edge/65",
+                                    "from": "indexed triangles",
+                                    "to": "rendering",
+                                    "acceptance": "valid winding",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "geometry bytes → publisher",
+                                    "kind": "atomic-edge",
+                                    "outcome": "digest matches",
+                                    "children": [],
+                                    "id": "edge/66",
+                                    "from": "geometry bytes",
+                                    "to": "publisher",
+                                    "acceptance": "digest matches",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/mesh-kit"
+          },
+          {
+            "name": "Assembly",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Composer",
+                "kind": "assembly",
+                "outcome": "Compose composer with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Layout",
+                    "kind": "subassembly",
+                    "outcome": "Establish the layout shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Instances",
+                        "kind": "component",
+                        "outcome": "Own the instances data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Transform record",
+                            "kind": "construction",
+                            "outcome": "Define how transform record is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Socket pair",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at socket pair.",
+                                "children": [
+                                  {
+                                    "name": "kit output → parent layout",
+                                    "kind": "atomic-edge",
+                                    "outcome": "fit constraints retained",
+                                    "children": [],
+                                    "id": "edge/67",
+                                    "from": "kit output",
+                                    "to": "parent layout",
+                                    "acceptance": "fit constraints retained",
+                                    "buildMode": "factory-candidate"
+                                  },
+                                  {
+                                    "name": "resolved instance → authoring",
+                                    "kind": "atomic-edge",
+                                    "outcome": "stable identity",
+                                    "children": [],
+                                    "id": "edge/68",
+                                    "from": "resolved instance",
+                                    "to": "authoring",
+                                    "acceptance": "stable identity",
+                                    "buildMode": "factory-candidate"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/assembly"
+          }
+        ]
+      },
+      {
+        "name": "Verification",
+        "kind": "domain",
+        "outcome": "Deliver verified verification to the game without duplicating another domain’s ownership.",
+        "children": [
+          {
+            "name": "Render proof",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Run",
+                "kind": "assembly",
+                "outcome": "Compose run with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Viewport",
+                    "kind": "subassembly",
+                    "outcome": "Establish the viewport shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Camera pose",
+                        "kind": "component",
+                        "outcome": "Own the camera pose data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "Frame sample",
+                            "kind": "construction",
+                            "outcome": "Define how frame sample is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Encoded capture",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at encoded capture.",
+                                "children": [
+                                  {
+                                    "name": "source hash → frame receipt",
+                                    "kind": "atomic-edge",
+                                    "outcome": "exact version",
+                                    "children": [],
+                                    "id": "edge/69",
+                                    "from": "source hash",
+                                    "to": "frame receipt",
+                                    "acceptance": "exact version",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "recorded stream → review",
+                                    "kind": "atomic-edge",
+                                    "outcome": "decoded duration",
+                                    "children": [],
+                                    "id": "edge/70",
+                                    "from": "recorded stream",
+                                    "to": "review",
+                                    "acceptance": "decoded duration",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/render-proof"
+          },
+          {
+            "name": "Playthrough",
+            "kind": "entity",
+            "outcome": "Deliver its own editable definition, runtime role and interface checks.",
+            "children": [
+              {
+                "name": "Scenario",
+                "kind": "assembly",
+                "outcome": "Compose scenario with compatible child parts.",
+                "children": [
+                  {
+                    "name": "Controls",
+                    "kind": "subassembly",
+                    "outcome": "Establish the controls shape or behavior independently.",
+                    "children": [
+                      {
+                        "name": "Action edge",
+                        "kind": "component",
+                        "outcome": "Own the action edge data instead of hiding it in the parent.",
+                        "children": [
+                          {
+                            "name": "State probe",
+                            "kind": "construction",
+                            "outcome": "Define how state probe is made and can safely vary.",
+                            "children": [
+                              {
+                                "name": "Receipt",
+                                "kind": "interface-group",
+                                "outcome": "Expose the distinct contracts used at receipt.",
+                                "children": [
+                                  {
+                                    "name": "player input → outcome",
+                                    "kind": "atomic-edge",
+                                    "outcome": "no debug bypass",
+                                    "children": [],
+                                    "id": "edge/71",
+                                    "from": "player input",
+                                    "to": "outcome",
+                                    "acceptance": "no debug bypass",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  },
+                                  {
+                                    "name": "retry action → spawn",
+                                    "kind": "atomic-edge",
+                                    "outcome": "repeatable",
+                                    "children": [],
+                                    "id": "edge/72",
+                                    "from": "retry action",
+                                    "to": "spawn",
+                                    "acceptance": "repeatable",
+                                    "buildMode": "hand-authored-or-data-consumer"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "entity/playthrough"
+          }
+        ]
+      }
+    ]
+  }
+}
