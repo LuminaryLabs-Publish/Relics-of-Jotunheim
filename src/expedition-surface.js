@@ -48,18 +48,21 @@ export function buildTrailMask(region){
  const a=c.width/2, circle=g.createRadialGradient(a,a,.15*k,a,a,2.7*k);
  circle.addColorStop(0,'#f4f4f4');circle.addColorStop(.62,'#bfbfbf');circle.addColorStop(1,'#000');
  g.fillStyle=circle;g.fillRect(a-3*k,a-3*k,6*k,6*k);
- const t=new T.CanvasTexture(c);t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.colorSpace=T.NoColorSpace;return t;
+ const t=new T.CanvasTexture(c);t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=4;t.colorSpace=T.NoColorSpace;
+ t.userData.r11TrailPhase=[...String(region.id??region.label??'trail')].reduce((h,c)=>Math.imul(h^c.codePointAt(0),16777619),2166136261)>>>0;
+ return t;
 }
 export function surfaceMaterial({kind,color,vertexColors=false,trail=null,lim=96}){
  const isGround=kind==='ground';
  const material=new T.MeshStandardMaterial({color,vertexColors,roughness:.88,metalness:0});
  material.name='Expedition '+kind+' PBR';
  const grain=grainTexture(kind);
- material.customProgramCacheKey=()=>isGround?'roj-pbr-terrain-v4':'roj-pbr-stone-v4';
+ material.customProgramCacheKey=()=>isGround?'roj-pbr-terrain-r11':'roj-pbr-stone-v4';
  material.userData={roughness:true,proceduralNormal:true,occlusion:true,metalness:0,triplanar:!isGround,trailMask:isGround};
  material.onBeforeCompile=(s)=>{
   s.uniforms.rojGrain={value:grain};if(isGround){
    s.uniforms.rojTrail={value:trail};s.uniforms.rojLimit={value:lim};
+   s.uniforms.rojWearPhase={value:(trail?.userData?.r11TrailPhase??0)%127*.193};
   }
   s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
      varying vec3 rojP; varying vec3 rojN; varying vec3 rojL;
@@ -74,7 +77,7 @@ export function surfaceMaterial({kind,color,vertexColors=false,trail=null,lim=96
   `);
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
     uniform sampler2D rojGrain; varying vec3 rojP; varying vec3 rojN; varying vec3 rojL;
-    ${isGround?'uniform sampler2D rojTrail; uniform float rojLimit;':''}
+    ${isGround?'uniform sampler2D rojTrail; uniform float rojLimit; uniform float rojWearPhase;':''}
     vec4 sampleRoj() {
       ${isGround?`return texture2D(rojGrain,rojP.xz*.57,.35);`:`
       vec3 p=rojL*vec3(1.24,1.87,1.31);
@@ -95,7 +98,14 @@ export function surfaceMaterial({kind,color,vertexColors=false,trail=null,lim=96
     float track=texture2D(rojTrail,vec2(.5+rojP.x/(2.*rojLimit),.5-rojP.z/(2.*rojLimit))).r;
     track=smoothstep(.06,.94,track+(rojPacked.r-.52)*.26);
     diffuseColor.rgb*=.87+.24*rojPacked.r;
-    vec3 dirt=vec3(.205,.159,.116)*(.79+.45*rojPacked.r);
+    // Recognition of the tread never changes; micro/material contrast is seed-continuous.
+    float r11Gravel=texture2D(rojGrain,rojP.xz*.29+vec2(rojWearPhase,-rojWearPhase)).r;
+    float r11Stain=texture2D(rojGrain,rojP.zx*.052+vec2(.3,rojWearPhase)).b;
+    float r11Shoulder=smoothstep(.18,.55,track)*(1.-smoothstep(.53,.91,track));
+    float r11Packed=smoothstep(.55,.87,track)*smoothstep(.32,.76,r11Gravel);
+    vec3 dirt=vec3(.205,.159,.116)*(.73+.38*rojPacked.r+.19*r11Gravel);
+    dirt=mix(dirt,vec3(.26,.207,.153),r11Shoulder*r11Gravel*.37);
+    dirt=mix(dirt,vec3(.158,.124,.095),r11Packed*(.29+.28*r11Stain));
     diffuseColor.rgb=mix(diffuseColor.rgb,dirt,track*.83);
     `:`
     float contact=smoothstep(-.94,-.35,rojL.y);

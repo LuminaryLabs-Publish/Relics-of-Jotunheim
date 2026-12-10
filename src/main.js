@@ -1,3 +1,6 @@
+import {createR11Sky} from './r11-sky-kit.js';
+import {pickR11Pass} from './r11-render-profile.js';
+import {createExpeditionVolume} from './r9-volume-kit.js';
 import * as THREE from 'three';
 import { mountExpedition } from './expedition.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -20,7 +23,7 @@ scene.fog=new THREE.Fog('#667d86',26,90);
 const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,150);
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 const hemi=new THREE.HemisphereLight(0xdde8ff,0x42403c,2.0);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffe8c5,2.6);sun.position.set(-9,16,8);
@@ -71,15 +74,22 @@ relic.add(relicHalo);relic.visible=false;
 let combat=createCombatState(),strikeFlash=0,receivedFlash=0;
 const params=new URL(location.href).searchParams;
 const expeditionIndex=params.has('expedition')?Number(params.get('expedition')):-1;
-let expedition=null;
+let expedition=null,volume=null,sky=null,captureTime=null;
+const renderPass=params.get('legacy')==='1'?0:pickR11Pass(params.get('r11Pass'));
+const renderTier=params.get('volume')??'balanced';
 if(Number.isInteger(expeditionIndex)&&expeditionIndex>=0&&expeditionIndex<6){
  const response=await fetch(import.meta.env.BASE_URL+'expedition/content.json');
  if(!response.ok)throw new Error('Prebuilt expedition data unavailable');
- const data=await response.json();expedition=await mountExpedition({scene,host,data,chapter:expeditionIndex,renderer,hemi,sun});
+ const data=await response.json();expedition=await mountExpedition({scene,host,data,chapter:expeditionIndex,renderer,hemi,sun,renderPass,renderTier,worldPass:Math.min(10,Math.max(1,Math.trunc(Number(params.get('worldPass'))||10)))});
  for(const item of [floor,ring,stones,dummy,foe,relic])item.visible=false;
- camera.far=235;camera.updateProjectionMatrix();
+ camera.far=255;camera.updateProjectionMatrix();
+ if(renderPass)sky=createR11Sky(scene,sun,expeditionIndex,renderPass);
+ renderer.info.autoReset=false;
+ if(renderTier!=='off'){
+  volume=await createExpeditionVolume(renderer,sun,expeditionIndex,{quality:renderTier,pass:params.get('lightPass')??10,r11Pass:renderPass,base:import.meta.env.BASE_URL});
+ }
 }
-const motion=expedition?createPlayerMotion(engine,{sample:expedition.sample,boundaryRadius:91}):createPlayerMotion(engine);
+const motion=expedition?createPlayerMotion(engine,{sample:expedition.sample,boundaryRadius:0,travelFactor:expedition.travel}):createPlayerMotion(engine);
 const controller=createPlayerActionController();
 let controllerResult={blocking:false,intent:{sprint:false}};
 let state=motion.getState(),character=null,mixer=null,headLook=null,articulated=null;
@@ -220,22 +230,44 @@ function collisionCameraDistance(){
  wishVec.set(wish.x,wish.y,wish.z);rayDirection.copy(wishVec).sub(focusVec);
  const length=rayDirection.length();if(length<.001)return cameraState.distance;
  cameraRay.set(focusVec,rayDirection.multiplyScalar(1/length));cameraRay.near=.1;cameraRay.far=length;
- const hits=cameraRay.intersectObjects(expedition?[expedition.terrain]:[stones,dummy],true);
+ const hits=cameraRay.intersectObjects(expedition?expedition.cameraMeshes():[stones,dummy],true);
  return hits.length?Math.max(cameraState.minDistance,hits[0].distance-cameraState.collisionPadding):cameraState.distance;
 }
-const cameraCapture=params.get('capture')==='r7'&&expedition;
-if(cameraCapture)globalThis.r7WorldShot=({eye,look})=>{
+const cameraCapture=['r7','r8','r9','r11'].includes(params.get('capture'))&&expedition;
+if(cameraCapture&&params.get('capture')!=='r7'){renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;}
+let lastCapturePatch, fixedCaptureView=false;
+if(cameraCapture)globalThis.r7WorldShot=({eye,look,delta=.016,time=null})=>{
+ captureTime=Number.isFinite(time)?time:null;
+ fixedCaptureView=['r9','r11'].includes(params.get('capture'))?{x:eye[0],z:eye[2]}:false;
  const y=expedition.sample(eye[0],eye[2]).groundHeight+eye[1];
  const ty=expedition.sample(look[0],look[2]).groundHeight+look[1];
  camera.position.set(eye[0],y,eye[2]);camera.lookAt(look[0],ty,look[2]);
- renderer.render(scene,camera);
+ expedition.thicket.view(eye[0],eye[2]);
+ expedition.worldStream?.update(eye[0],eye[2],{eager:true,delta});
+ if(['r9','r11'].includes(params.get('capture'))){
+  const patch=[Math.floor(eye[0]/48),Math.floor(eye[2]/48)].join(':');
+  if(patch!==lastCapturePatch){renderer.shadowMap.needsUpdate=true;lastCapturePatch=patch;}
+ }
+ renderGame();
 };
+function renderGame(){
+ const time=captureTime??performance.now()/1000;
+ if(expedition)renderer.info.reset();
+ sky?.update(camera,time);
+ if(volume)volume.render(scene,camera,time);else renderer.render(scene,camera);
+ if(expedition){
+  expedition.hud.dataset.volume=JSON.stringify(volume?.stats()??{enabled:false});
+  expedition.hud.dataset.renderPass=JSON.stringify({renderPass,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,sky:sky?.stats()??null,foliage:expedition.thicket.stats(),world:expedition.worldStream.stats()});
+ }
+}
 function frame(){
  requestAnimationFrame(frame);
+ if(cameraCapture&&fixedCaptureView&&keys.size===0&&!pressed.size){clock.getDelta();return;}
  const dt=clamp(clock.getDelta(),0,.1),now=performance.now()/1000;
  if(pressed.has('r')){reset();}
  if(pressed.has('v')){cameraState.yaw=state.heading;pressed.delete('v');}
- expedition?.update(state,dt,pressed,keys);
+ if(fixedCaptureView&&keys.size)fixedCaptureView=false;
+ expedition?.update(state,dt,pressed,keys,fixedCaptureView||null);
  if(pressed.has('g'))pressed.delete('g');
  if(pressed.has('e')){
   if(!expedition&&claimRelic(combat,Math.hypot(state.x-relic.position.x,state.z-relic.position.z)))relic.visible=false;
@@ -323,7 +355,7 @@ function frame(){
    ' · Grounded: '+state.grounded+' · Head: '+(headLook?'tracked':'camera only');
   if(status.textContent!==label)status.textContent=label;
  }
- if(!cameraCapture)renderer.render(scene,camera);
+ if(!cameraCapture)renderGame();
 }
 if(expedition){
  combatStatus.hidden=true;

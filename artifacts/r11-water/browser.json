@@ -1,0 +1,112 @@
+{
+  "seamDifference": 0,
+  "driver": "WebKit WebGL",
+  "cases": [
+    {
+      "pass": 1,
+      "quality": "low",
+      "bands": 1,
+      "changedChannels": 209122,
+      "drawCalls": 3
+    },
+    {
+      "pass": 1,
+      "quality": "balanced",
+      "bands": 1,
+      "changedChannels": 209122,
+      "drawCalls": 3
+    },
+    {
+      "pass": 1,
+      "quality": "high",
+      "bands": 1,
+      "changedChannels": 209122,
+      "drawCalls": 3
+    },
+    {
+      "pass": 2,
+      "quality": "low",
+      "bands": 2,
+      "changedChannels": 220449,
+      "drawCalls": 3
+    },
+    {
+      "pass": 2,
+      "quality": "balanced",
+      "bands": 2,
+      "changedChannels": 220449,
+      "drawCalls": 3
+    },
+    {
+      "pass": 2,
+      "quality": "high",
+      "bands": 2,
+      "changedChannels": 220449,
+      "drawCalls": 3
+    },
+    {
+      "pass": 3,
+      "quality": "low",
+      "bands": 2,
+      "changedChannels": 242545,
+      "drawCalls": 3
+    },
+    {
+      "pass": 3,
+      "quality": "balanced",
+      "bands": 3,
+      "changedChannels": 263707,
+      "drawCalls": 3
+    },
+    {
+      "pass": 3,
+      "quality": "high",
+      "bands": 3,
+      "changedChannels": 263707,
+      "drawCalls": 3
+    },
+    {
+      "pass": 4,
+      "quality": "low",
+      "bands": 2,
+      "changedChannels": 242545,
+      "drawCalls": 3
+    },
+    {
+      "pass": 4,
+      "quality": "balanced",
+      "bands": 4,
+      "changedChannels": 282518,
+      "drawCalls": 3
+    },
+    {
+      "pass": 4,
+      "quality": "high",
+      "bands": 4,
+      "changedChannels": 282518,
+      "drawCalls": 3
+    },
+    {
+      "pass": 5,
+      "quality": "low",
+      "bands": 2,
+      "changedChannels": 261999,
+      "drawCalls": 3
+    },
+    {
+      "pass": 5,
+      "quality": "balanced",
+      "bands": 4,
+      "changedChannels": 298133,
+      "drawCalls": 3
+    },
+    {
+      "pass": 5,
+      "quality": "high",
+      "bands": 5,
+      "changedChannels": 303331,
+      "drawCalls": 3
+    }
+  ],
+  "depthFadeDifference": 475965
+}

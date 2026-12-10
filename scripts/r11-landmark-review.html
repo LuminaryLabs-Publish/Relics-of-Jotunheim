@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>R11 Landmark Recipe Review</title><style>
+:root{color-scheme:dark;font:16px/1.4 system-ui;background:#141d24;color:#dce8e7}body{margin:12px}h1{margin:0 0 6px}p{margin:0 0 8px;color:#a9bcba}button{padding:7px 12px;margin:0 5px 10px 0}canvas{display:block;max-width:none}
+</style><body><h1>Relics of Jotunheim — landmark kit</h1><p id="label">300 in-world placements, original through final treatment</p><div id="controls"></div><canvas id="sheet"></canvas><script type="module">
+import * as T from 'three';
+import {applyR11Landmark,r11LandmarkRecipe} from '../src/r11-landmark-kit.js';
+import {makeR7Rock} from '../src/r7-rock-kit.js';
+import {makeR7Totem} from '../src/r7-totem-kit.js';
+import {makeR7Mountain} from '../src/r7-mountain-kit.js';
+const q=new URLSearchParams(location.search),all=await fetch('../expedition/r7-placements.json').then(r=>r.json());
+const kinds=['rock','totem','mountain'],kind=kinds.includes(q.get('kind'))?q.get('kind'):'rock';
+const rows=Object.entries(all.regions).flatMap(([region,list])=>list[kind].map(row=>({region,row})));
+const label=document.querySelector('#label'),out=document.querySelector('#sheet'),ctx=out.getContext('2d');
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;
+const scene=new T.Scene(); scene.background=new T.Color('#22353e');
+const light=new T.DirectionalLight('#ffe2be',2.65);light.position.set(-4,6,3);scene.add(light,new T.HemisphereLight('#b5d6ed','#554334',1.9));
+const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.88});
+const mesh=new T.Mesh(new T.BufferGeometry(),material);scene.add(mesh);
+const mat=new T.MeshStandardMaterial({color:'#55686a',roughness:1});const floor=new T.Mesh(new T.PlaneGeometry(32,32),mat);floor.rotation.x=-Math.PI/2;scene.add(floor);
+const camera=new T.PerspectiveCamera(33,1,.04,65);
+const guard=(kind,i,lod,opts)=>kind==='rock'?makeR7Rock(i,lod):kind==='totem'?makeR7Totem(i,{lod}):makeR7Mountain(i,{lod,controls:opts});
+let epoch=0;
+function tile(row,p,width,height,angle=.7,grey=false){
+ const spec=r11LandmarkRecipe(kind,row.row,row.region,p);
+ const local=applyR11Landmark(guard(kind,row.row.variant,globalThis.forceFar?1:0,kind==='mountain'&&p>=4?spec:undefined),spec);
+ mesh.geometry.dispose();mesh.geometry=local;material.vertexColors=!grey;material.needsUpdate=true;
+ const bounds=local.boundingBox,center=new T.Vector3(0,{rock:.2,totem:1.2,mountain:.44}[kind],0),span={rock:3,totem:3.05,mountain:2.85}[kind];
+ floor.position.y=bounds.min.y-.03;
+ camera.aspect=width/height;camera.updateProjectionMatrix();
+ camera.position.set(Math.cos(angle)*(span*1.43)+center.x,center.y+span*.40,Math.sin(angle)*(span*1.43)+center.z);camera.lookAt(center);
+ r.setSize(width,height,false);r.render(scene,camera);
+ return {id:row.row.id??`${kind}-r7-${row.row.variant}`,seed:spec.seed,stage:spec.pass,formation:spec.formation};
+}
+function annotate(s,x,y,w,h){ctx.fillStyle='#12232c';ctx.fillRect(x,y+h-19,w,19);ctx.font='12px system-ui';ctx.fillStyle='#e3eee9';ctx.fillText(s,x+6,y+h-5);}
+async function grid(){
+ const limit=++epoch,W=106,H=100;out.width=10*W;out.height=10*H;
+ const settings=[];
+ for(let i=0;i<rows.length;i++){
+  if(limit!==epoch)return;
+  const x=(i%10)*W,y=Math.floor(i/10)*H,o=tile(rows[i],5,W,H);
+  ctx.drawImage(r.domElement,x,y);annotate(`#${String(rows[i].row.variant).padStart(2,'0')}  ${String(o.seed).slice(0,5)}`,x,y,W,H);settings.push(o);
+  if(i%10===9)await new Promise(requestAnimationFrame);
+ }
+ label.textContent=`${kind} · 100 actual placement recipes · final pass`;label.dataset.done='grid';globalThis.r11Gallery=settings;
+}
+function review(){
+ const active=++epoch; const W=180,H=170;out.width=W*6;out.height=H*3;
+ const pick=[3,37,75];
+ for(let j=0;j<pick.length;j++)for(let i=0;i<=5;i++){
+  const o=tile(rows[pick[j]],i,W,H,[.53,2.55,4.6][j],j===1);
+  ctx.drawImage(r.domElement,i*W,j*H);annotate(i===0?`R10 · ${o.id}`:`R11 pass ${i} · ${j===1?'clay':'material'}`,i*W,j*H,W,H);
+ }
+ if(active===epoch){label.textContent=`${kind} · six passes · material, clay and alternate views`;label.dataset.done='review';}
+}
+for(const [text,fn] of [['100 placed variants',grid],['Passes and angles',review]]){
+ const n=document.createElement('button');n.textContent=text;n.onclick=fn;document.querySelector('#controls').append(n);
+}
+if(q.has('grid'))await grid();else review();
+</script></body></html>

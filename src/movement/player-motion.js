@@ -18,25 +18,32 @@ const CONTACT_CONFIG=Object.freeze({groundOffset:0,
 const DODGE_SECONDS=.25;
 const configTurnRate={ground:Math.PI*3.5,air:Math.PI*2.2,sprint:Math.PI*2.7};
 
-export function createPlayerMotion(engine,{locomotionConfig=PLAYER_MOTION_CONFIG,sample=sampleArenaFloor,boundaryRadius=ARENA_RADIUS}={}){
+export function createPlayerMotion(engine,{locomotionConfig=PLAYER_MOTION_CONFIG,sample=sampleArenaFloor,boundaryRadius=ARENA_RADIUS,travelFactor}={}){
  if(!engine?.n?.motion?.submitIntent)throw new TypeError('NexusEngine Motion Kit is required');
  // The pinned native frame contract omits its computed cooldown fields.
  // Carry those counters in the one corrected state instead of inventing a
  // second independent locomotion simulation.
  const advance=(state,command,config)=>{
-  const frame=advanceActionLocomotion(state,command,config);
+  const f=travelFactor?clamp(travelFactor(state.position.x,state.position.z),.15,1):1;
+  const tuned=f<1?{...config,speed:config.speed*f,sprintSpeed:config.sprintSpeed*f,dashSpeed:config.dashSpeed*f}:config;
+  const frame=advanceActionLocomotion(state,command,tuned);
   const jumpCooldown=Math.max(0,(state.jumpCooldownRemaining??0)-command.delta);
   const dashCooldown=Math.max(0,(state.dashCooldownRemaining??0)-command.delta);
   return {...frame,
    jumpCooldownRemaining:frame.transitions.includes('jump-started')?config.jumpCooldown:jumpCooldown,
    dashCooldownRemaining:frame.transitions.includes('dash-started')?config.dashCooldown:dashCooldown};
  };
- const corrected=({locomotionFrame,contactResult})=>
-  constrainArenaFrame(createLocomotionContactResponse({locomotionFrame,contactResult}),boundaryRadius);
+ // Open-world mode has no gameplay boundary. The native adapter still needs
+ // finite numeric guardrails before floating-point coordinate precision is lost.
+ const numericGuard=boundaryRadius===0?1e9:boundaryRadius;
+ const corrected=({locomotionFrame,contactResult})=>{
+  const frame=createLocomotionContactResponse({locomotionFrame,contactResult});
+  return boundaryRadius===0?frame:constrainArenaFrame(frame,boundaryRadius);
+ };
  const native=createGroundedMovement({advance,contact:resolveWorldContact,
   respond:corrected,initialState:{...createActionLocomotionState(locomotionConfig),facing:{x:0,y:0,z:-1}},
-  locomotionConfig,contactConfig:boundaryRadius===ARENA_RADIUS?CONTACT_CONFIG:{...CONTACT_CONFIG,bounds:{
- minX:-boundaryRadius,maxX:boundaryRadius,minZ:-boundaryRadius,maxZ:boundaryRadius}},sample});
+  locomotionConfig,contactConfig:boundaryRadius===ARENA_RADIUS?CONTACT_CONFIG:{...CONTACT_CONFIG,killY:boundaryRadius===0?-1000:-40,bounds:{
+ minX:-numericGuard,maxX:numericGuard,minZ:-numericGuard,maxZ:numericGuard}},sample});
  let heading=0,dodgeRemaining=0,dodgeX=0,dodgeZ=-1,landingRemaining=0,lastGrounded=true;
  let animation='idle';
  let lastFrame=null;

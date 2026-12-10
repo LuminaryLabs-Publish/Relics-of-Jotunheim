@@ -1,0 +1,19 @@
+✔ R11-01 puts independent dense lattice normals on vertices and rejects all-dry water triangles (837.711915ms)
+✔ R11-02 canonical shoreline interpolation does not depend on endpoint winding (715.416848ms)
+✔ R11-03 bounded warm cache, clean GPU disposal and deterministic reacquisition (534.059836ms)
+✔ R11-04 directional predictive priority preserves current tile and resident ring (0.464802ms)
+✔ R11-05 fixed-capacity near/far foliage rebatches while carrying terrain ownership (403.601678ms)
+✔ patch addresses are stable at negative coordinates and exact shared edges (1.707268ms)
+✔ authored heights are exact through the gate and blend continuously outside (34.57036ms)
+✔ ten stream profiles each have a distinct semantic configuration (0.52942ms)
+✔ live resident ring evicts actual geometry, reacquires deterministic arrays and streams rivers (1160.631619ms)
+✔ riverbed skating penalty does not apply to raised crossings (2.5561ms)
+✔ arena is still bounded; expedition mode advances through former edge without a warp (47.16949ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3183.843992

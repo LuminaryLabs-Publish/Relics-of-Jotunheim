@@ -82,3 +82,11 @@ The main-game articulated model remains the safe immediate visual preview; integ
 Open `/spruce-review.html` for R6’s seed and slider controls, five cameras, and the clickable 100-seed render grid. See [the per-kit render gate](docs/KIT-RENDER-GATE.md) for the required review outputs and the distinction between review variants and shipped GLBs.
 
 R7 adds 400 environment variants and separates model, PBR, and world placement. See [R7 Environment Factory](docs/R7-ENVIRONMENT-FACTORY.md).
+
+For the dense R8 forest and reproducible terrain pass, see [The Thicket](docs/R8-THICKET.md).
+
+R9 adds ray-marched light and streamed wilderness beyond the authored routes. See [Across the Timberline](docs/R9-TIMBERLINE.md) and the [ten-pass plan](docs/R9-TEN-PASS-PLAN.md).
+
+Press **H** in R10 for optional campward guidance. See [Road Home](docs/R10-ROAD-HOME.md) and the [R10 pass plan](docs/R10-RETURN-ROUTE-PLAN.md).
+
+R11: [playable build and visual verification](docs/R11-RESULTS.md).

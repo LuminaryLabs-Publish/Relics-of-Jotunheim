@@ -1,0 +1,120 @@
+{
+  "placementManifestSHA256": "3d48f618c44691e96a5d446c1660d379fe868d88de041f01aeba994d295c1099",
+  "landmarkPlacements": 300,
+  "landmarkGeometryAuditsPerPass": 300,
+  "groundAuditsPerPass": 800,
+  "invariant": "Placement row is immutable. R7 triangle connectivity, terrain surface interface, path widths and wet extents remain intact; near/far display geometry shares the same deterministic recipe.",
+  "distinction": "Counts are numerical output changes, not independent handcrafted models or performance benchmarks.",
+  "passes": [
+    {
+      "index": 1,
+      "rock": "Quarried shoulders and differing aspect ratios.",
+      "totem": "Age and mass shift shaft proportions beneath intact engravings.",
+      "mountain": "Change ridge mass and crown heights within fixed skirts.",
+      "ground": "Local earth tones follow a multi-octave, world-space field.",
+      "measured": {
+        "rock": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "totem": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "mountain": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "ground": 800
+      }
+    },
+    {
+      "index": 2,
+      "rock": "Lean slabs over buried anchors and press down weathered crowns.",
+      "totem": "Offset upper shaft and crown, keeping feet rooted and faces legible.",
+      "mountain": "Lean upper ridges and add high-side lift without moving the foothill ring.",
+      "ground": "Wear a mottled central tread and leave shoulders rougher.",
+      "measured": {
+        "rock": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "totem": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "mountain": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "ground": 315
+      }
+    },
+    {
+      "index": 3,
+      "rock": "Cut inclined fractures and build asymmetric plate formations.",
+      "totem": "Vary beveled stone bands and the crown profile.",
+      "mountain": "Create alternating spurs and scree facets.",
+      "ground": "Sort riverbank sediments into gravel tongues and sand pockets.",
+      "measured": {
+        "rock": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "totem": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "mountain": {
+          "geometry": 100,
+          "albedo": 0
+        },
+        "ground": 500
+      }
+    },
+    {
+      "index": 4,
+      "rock": "Tune mineral hues and exposed/buried material response.",
+      "totem": "Establish distinct wet, stained and frost-material responses.",
+      "mountain": "Apply region-tuned snowline and erosion controls.",
+      "ground": "Carry seepage and frost to wet or sheltered shoulders only.",
+      "measured": {
+        "rock": {
+          "geometry": 0,
+          "albedo": 100
+        },
+        "totem": {
+          "geometry": 0,
+          "albedo": 100
+        },
+        "mountain": {
+          "geometry": 100,
+          "albedo": 100
+        },
+        "ground": 781
+      }
+    },
+    {
+      "index": 5,
+      "rock": "Refine discontinuous seams and weather spots without enlarging the footprint.",
+      "totem": "Blend basal deposits and exposed stone around the shifted crown.",
+      "mountain": "Break up strata and shift the temperature of ridges within the same skyline placements.",
+      "ground": "Combine fast broad and small detritus fields across dry/river edges.",
+      "measured": {
+        "rock": {
+          "geometry": 100,
+          "albedo": 100
+        },
+        "totem": {
+          "geometry": 100,
+          "albedo": 100
+        },
+        "mountain": {
+          "geometry": 100,
+          "albedo": 100
+        },
+        "ground": 800
+      }
+    }
+  ]
+}

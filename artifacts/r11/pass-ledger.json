@@ -1,0 +1,212 @@
+[
+  {
+    "type": "r11KitPass",
+    "edition": "r11-light-over-the-wilds",
+    "passNumber": 1,
+    "goal": "Directional light and shared geometry",
+    "plan": "docs/R11-FIVE-RENDER-PASSES.md",
+    "verified": {
+      "matchedView": "forest-pass-01",
+      "frameHash": "5c9289a9431bae9ad24ce9532e86d5cee80e94658a1d94a94ce63602aef702b5",
+      "raySteps": 15,
+      "sky": {
+        "cloudTier": 1,
+        "cloudWorldPlane": 48,
+        "pitch": 0.58,
+        "shadowAnchor": null
+      },
+      "foliage": {
+        "tiles": 32,
+        "activeNear": 6,
+        "tiers": [
+          971,
+          0,
+          2105
+        ],
+        "tileTiers": [
+          6,
+          0,
+          26,
+          0
+        ],
+        "drawBatches": 50,
+        "submittedTriangles": 1399214,
+        "maxPerBatch": 126,
+        "pageUploads": 50,
+        "cap": 256,
+        "profile": 1
+      },
+      "draws": 193,
+      "triangles": 1834958,
+      "streamScope": "01 / Reuse the patch lattice and skip triangle emission for dry tiles"
+    }
+  },
+  {
+    "type": "r11KitPass",
+    "edition": "r11-light-over-the-wilds",
+    "passNumber": 2,
+    "goal": "Sky layering and seam continuity",
+    "plan": "docs/R11-FIVE-RENDER-PASSES.md",
+    "verified": {
+      "matchedView": "forest-pass-02",
+      "frameHash": "55dddf09d4e6b025b9dd41fc143c345995334c2097057e56ff823fa11ab8d267",
+      "raySteps": 16,
+      "sky": {
+        "cloudTier": 2,
+        "cloudWorldPlane": 48,
+        "pitch": 0.58,
+        "shadowAnchor": null
+      },
+      "foliage": {
+        "tiles": 32,
+        "activeNear": 6,
+        "tiers": [
+          971,
+          0,
+          2105
+        ],
+        "tileTiers": [
+          6,
+          0,
+          26,
+          0
+        ],
+        "drawBatches": 66,
+        "submittedTriangles": 1399214,
+        "maxPerBatch": 64,
+        "pageUploads": 66,
+        "cap": 64,
+        "profile": 2
+      },
+      "draws": 210,
+      "triangles": 1834990,
+      "streamScope": "02 / Canonical shared-edge clipping and matching bridge/road cross sections"
+    }
+  },
+  {
+    "type": "r11KitPass",
+    "edition": "r11-light-over-the-wilds",
+    "passNumber": 3,
+    "goal": "Depth contrast and distance tiers",
+    "plan": "docs/R11-FIVE-RENDER-PASSES.md",
+    "verified": {
+      "matchedView": "forest-pass-03",
+      "frameHash": "9053050082445652d29ce4558eaf54e8ebad2d11899199a5286de8dda7899373",
+      "raySteps": 18,
+      "sky": {
+        "cloudTier": 3,
+        "cloudWorldPlane": 48,
+        "pitch": 0.58,
+        "shadowAnchor": "-20:-20"
+      },
+      "foliage": {
+        "tiles": 85,
+        "activeNear": 7,
+        "tiers": [
+          212,
+          1246,
+          1618
+        ],
+        "tileTiers": [
+          7,
+          33,
+          45,
+          0
+        ],
+        "drawBatches": 97,
+        "submittedTriangles": 1283966,
+        "maxPerBatch": 64,
+        "pageUploads": 97,
+        "cap": 64,
+        "profile": 3
+      },
+      "draws": 236,
+      "triangles": 1712828,
+      "streamScope": "03 / Keep a bounded CPU-only warm cache and recreate GPU ownership on return"
+    }
+  },
+  {
+    "type": "r11KitPass",
+    "edition": "r11-light-over-the-wilds",
+    "passNumber": 4,
+    "goal": "Contact shadows and patch prediction",
+    "plan": "docs/R11-FIVE-RENDER-PASSES.md",
+    "verified": {
+      "matchedView": "forest-pass-04",
+      "frameHash": "f77f64935f4dfe340408c9d08c9dbe0f9fb3958a77ffae77b12e481eda1fb4c7",
+      "raySteps": 19,
+      "sky": {
+        "cloudTier": 4,
+        "cloudWorldPlane": 48,
+        "pitch": 0.58,
+        "shadowAnchor": "-20:-20"
+      },
+      "foliage": {
+        "tiles": 85,
+        "activeNear": 5,
+        "tiers": [
+          153,
+          1257,
+          1666
+        ],
+        "tileTiers": [
+          5,
+          32,
+          48,
+          0
+        ],
+        "drawBatches": 95,
+        "submittedTriangles": 1250054,
+        "maxPerBatch": 64,
+        "pageUploads": 95,
+        "cap": 64,
+        "profile": 4
+      },
+      "draws": 235,
+      "triangles": 1679276,
+      "streamScope": "04 / Prioritize the patch in front of camera movement near the current cell edge"
+    }
+  },
+  {
+    "type": "r11KitPass",
+    "edition": "r11-light-over-the-wilds",
+    "passNumber": 5,
+    "goal": "Cloud-shaped shafts and natural variation",
+    "plan": "docs/R11-FIVE-RENDER-PASSES.md",
+    "verified": {
+      "matchedView": "forest-pass-05",
+      "frameHash": "3bc29b6a0ce99c47c9fd47aace1d949943cc1141e6a2ef0d89ae28c71f979caa",
+      "raySteps": 20,
+      "sky": {
+        "cloudTier": 5,
+        "cloudWorldPlane": 48,
+        "pitch": 0.58,
+        "shadowAnchor": "-20:-20"
+      },
+      "foliage": {
+        "tiles": 85,
+        "activeNear": 5,
+        "tiers": [
+          153,
+          1257,
+          1666
+        ],
+        "tileTiers": [
+          5,
+          32,
+          48,
+          0
+        ],
+        "drawBatches": 211,
+        "submittedTriangles": 1250054,
+        "maxPerBatch": 42,
+        "pageUploads": 205,
+        "cap": 64,
+        "profile": 5
+      },
+      "draws": 341,
+      "triangles": 1654816,
+      "streamScope": "05 / Keep far props visible but switch to an independently batched lightweight shadow tier"
+    }
+  }
+]

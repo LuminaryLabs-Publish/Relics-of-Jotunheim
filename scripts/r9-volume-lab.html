@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>R9 optical workbench</title>
+<style>body{margin:0;background:#182528;color:#e6eee7;font:15px system-ui}header{padding:9px}canvas{display:block}</style>
+<header><label>Lighting pass <input id="pass" type="range" min="1" max="10" value="10"></label> <output id="label"></output></header>
+<script type="module">
+import * as T from 'three';
+import {createExpeditionVolume} from '/src/r9-volume-kit.js';
+import {atmospherePasses} from '/src/r9-atmosphere-kit.js';
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(400,260);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;document.body.append(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color('#4e616b');
+const floor=new T.Mesh(new T.PlaneGeometry(140,140),new T.MeshStandardMaterial({color:'#65736c',roughness:.95}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const sun=new T.DirectionalLight('#ffe4ba',2.8);sun.position.set(-12,18,-17);sun.castShadow=true;scene.add(sun,new T.HemisphereLight('#c3dcf3','#4e4943',1.1));
+Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,far:75});sun.shadow.mapSize.set(512,512);
+const trunks=new T.CylinderGeometry(.14,.23,7.9,7),crown=new T.SphereGeometry(2.7,8,6);
+const brown=new T.MeshStandardMaterial({color:'#513d34'}),green=new T.MeshStandardMaterial({color:'#465d4b'});
+for(let i=0;i<18;i++){
+ const x=-10+i%6*3.5,z=3-Math.floor(i/6)*8+i%3*.72;
+ for(const part of [[trunks,brown,3.7],[crown,green,7.1]]){
+  const m=new T.Mesh(part[0],part[1]);m.position.set(x,part[2],z);m.castShadow=true;scene.add(m);
+ }
+}
+const camera=new T.PerspectiveCamera(61,400/260,.1,205);
+camera.position.set(8,2,16);camera.lookAt(-4,2,-13);
+let current=null,stamp=0;
+async function draw(pass){
+ const check=++stamp,vol=await createExpeditionVolume(renderer,sun,0,{pass,quality:'low',base:import.meta.env.BASE_URL});
+ if(check!==stamp){vol.dispose();return;}
+ current?.dispose();current=vol;vol.render(scene,camera,Math.PI*3);
+ document.getElementById('label').textContent=atmospherePasses[pass-1][0];document.body.dataset.pass=pass;
+ window.opticsMetrics=vol.stats();
+}
+document.getElementById('pass').oninput=e=>draw(Number(e.target.value));
+window.r9Lab=draw;draw(10);
+</script>

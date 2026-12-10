@@ -1,0 +1,1530 @@
+{
+  "rosters": {
+    "hymirs-hall": [
+      689,
+      2387
+    ],
+    "giant-highlands": [
+      899,
+      2720
+    ],
+    "pursuit-pass": [
+      819,
+      2758
+    ],
+    "broken-crossings": [
+      0,
+      0
+    ],
+    "serpent-coast": [
+      0,
+      0
+    ],
+    "escape-ridge": [
+      0,
+      0
+    ]
+  },
+  "samples": [
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 0,
+      "z": 0,
+      "tiles": 32,
+      "activeNear": 4,
+      "tiers": [
+        528,
+        0,
+        2548
+      ],
+      "tileTiers": [
+        4,
+        0,
+        28,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1072238,
+      "maxPerBatch": 148,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 18,
+      "z": -24,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        775,
+        0,
+        2301
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1237742,
+      "maxPerBatch": 140,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 40,
+      "z": -43,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        663,
+        0,
+        2413
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1172558,
+      "maxPerBatch": 146,
+      "pageUploads": 44,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 68,
+      "z": -76,
+      "tiles": 32,
+      "activeNear": 3,
+      "tiers": [
+        160,
+        0,
+        2574
+      ],
+      "tileTiers": [
+        3,
+        0,
+        21,
+        8
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 736856,
+      "maxPerBatch": 155,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 0,
+      "z": 0,
+      "tiles": 32,
+      "activeNear": 4,
+      "tiers": [
+        528,
+        0,
+        2548
+      ],
+      "tileTiers": [
+        4,
+        0,
+        28,
+        0
+      ],
+      "drawBatches": 75,
+      "submittedTriangles": 1072238,
+      "maxPerBatch": 64,
+      "pageUploads": 75,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 18,
+      "z": -24,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        775,
+        0,
+        2301
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 68,
+      "submittedTriangles": 1237742,
+      "maxPerBatch": 64,
+      "pageUploads": 67,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 40,
+      "z": -43,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        663,
+        0,
+        2413
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 71,
+      "submittedTriangles": 1172558,
+      "maxPerBatch": 64,
+      "pageUploads": 64,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 68,
+      "z": -76,
+      "tiles": 32,
+      "activeNear": 3,
+      "tiers": [
+        160,
+        0,
+        2574
+      ],
+      "tileTiers": [
+        3,
+        0,
+        21,
+        8
+      ],
+      "drawBatches": 76,
+      "submittedTriangles": 736856,
+      "maxPerBatch": 64,
+      "pageUploads": 75,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 0,
+      "z": 0,
+      "tiles": 85,
+      "activeNear": 4,
+      "tiers": [
+        111,
+        1638,
+        1327
+      ],
+      "tileTiers": [
+        4,
+        39,
+        42,
+        0
+      ],
+      "drawBatches": 100,
+      "submittedTriangles": 1351070,
+      "maxPerBatch": 64,
+      "pageUploads": 100,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 18,
+      "z": -24,
+      "tiles": 85,
+      "activeNear": 7,
+      "tiers": [
+        267,
+        1038,
+        1771
+      ],
+      "tileTiers": [
+        7,
+        33,
+        45,
+        0
+      ],
+      "drawBatches": 92,
+      "submittedTriangles": 1232510,
+      "maxPerBatch": 64,
+      "pageUploads": 92,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 40,
+      "z": -43,
+      "tiles": 85,
+      "activeNear": 9,
+      "tiers": [
+        485,
+        426,
+        2165
+      ],
+      "tileTiers": [
+        9,
+        19,
+        57,
+        0
+      ],
+      "drawBatches": 91,
+      "submittedTriangles": 1185038,
+      "maxPerBatch": 64,
+      "pageUploads": 91,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 68,
+      "z": -76,
+      "tiles": 85,
+      "activeNear": 1,
+      "tiers": [
+        6,
+        424,
+        2192
+      ],
+      "tileTiers": [
+        1,
+        10,
+        61,
+        13
+      ],
+      "drawBatches": 71,
+      "submittedTriangles": 756828,
+      "maxPerBatch": 64,
+      "pageUploads": 71,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 0,
+      "z": 0,
+      "tiles": 85,
+      "activeNear": 4,
+      "tiers": [
+        111,
+        1638,
+        1327
+      ],
+      "tileTiers": [
+        4,
+        39,
+        42,
+        0
+      ],
+      "drawBatches": 100,
+      "submittedTriangles": 1351070,
+      "maxPerBatch": 64,
+      "pageUploads": 100,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 18,
+      "z": -24,
+      "tiles": 85,
+      "activeNear": 6,
+      "tiers": [
+        214,
+        1150,
+        1712
+      ],
+      "tileTiers": [
+        6,
+        31,
+        48,
+        0
+      ],
+      "drawBatches": 92,
+      "submittedTriangles": 1245806,
+      "maxPerBatch": 64,
+      "pageUploads": 92,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 40,
+      "z": -43,
+      "tiles": 85,
+      "activeNear": 6,
+      "tiers": [
+        339,
+        616,
+        2121
+      ],
+      "tileTiers": [
+        6,
+        23,
+        56,
+        0
+      ],
+      "drawBatches": 91,
+      "submittedTriangles": 1148702,
+      "maxPerBatch": 64,
+      "pageUploads": 91,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 68,
+      "z": -76,
+      "tiles": 85,
+      "activeNear": 0,
+      "tiers": [
+        0,
+        518,
+        2283
+      ],
+      "tileTiers": [
+        0,
+        13,
+        63,
+        9
+      ],
+      "drawBatches": 68,
+      "submittedTriangles": 826358,
+      "maxPerBatch": 64,
+      "pageUploads": 67,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 0,
+      "z": 0,
+      "tiles": 85,
+      "activeNear": 4,
+      "tiers": [
+        111,
+        1638,
+        1327
+      ],
+      "tileTiers": [
+        4,
+        39,
+        42,
+        0
+      ],
+      "drawBatches": 206,
+      "submittedTriangles": 1351070,
+      "maxPerBatch": 44,
+      "pageUploads": 206,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 18,
+      "z": -24,
+      "tiles": 85,
+      "activeNear": 6,
+      "tiers": [
+        214,
+        1150,
+        1712
+      ],
+      "tileTiers": [
+        6,
+        31,
+        48,
+        0
+      ],
+      "drawBatches": 218,
+      "submittedTriangles": 1245806,
+      "maxPerBatch": 41,
+      "pageUploads": 218,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 40,
+      "z": -43,
+      "tiles": 85,
+      "activeNear": 6,
+      "tiers": [
+        339,
+        616,
+        2121
+      ],
+      "tileTiers": [
+        6,
+        23,
+        56,
+        0
+      ],
+      "drawBatches": 224,
+      "submittedTriangles": 1148702,
+      "maxPerBatch": 57,
+      "pageUploads": 214,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "hymirs-hall",
+      "legacyGroups": 551,
+      "x": 68,
+      "z": -76,
+      "tiles": 85,
+      "activeNear": 0,
+      "tiers": [
+        0,
+        518,
+        2283
+      ],
+      "tileTiers": [
+        0,
+        13,
+        63,
+        9
+      ],
+      "drawBatches": 150,
+      "submittedTriangles": 826358,
+      "maxPerBatch": 57,
+      "pageUploads": 146,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 0,
+      "z": 0,
+      "tiles": 31,
+      "activeNear": 4,
+      "tiers": [
+        575,
+        0,
+        3044
+      ],
+      "tileTiers": [
+        4,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1280954,
+      "maxPerBatch": 179,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 18,
+      "z": -24,
+      "tiles": 31,
+      "activeNear": 5,
+      "tiers": [
+        926,
+        0,
+        2693
+      ],
+      "tileTiers": [
+        5,
+        0,
+        26,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1564586,
+      "maxPerBatch": 156,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 40,
+      "z": -43,
+      "tiles": 31,
+      "activeNear": 5,
+      "tiers": [
+        744,
+        0,
+        2875
+      ],
+      "tileTiers": [
+        5,
+        0,
+        26,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1423562,
+      "maxPerBatch": 161,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 68,
+      "z": -76,
+      "tiles": 31,
+      "activeNear": 3,
+      "tiers": [
+        224,
+        0,
+        2931
+      ],
+      "tileTiers": [
+        3,
+        0,
+        20,
+        8
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 926886,
+      "maxPerBatch": 164,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 0,
+      "z": 0,
+      "tiles": 31,
+      "activeNear": 4,
+      "tiers": [
+        575,
+        0,
+        3044
+      ],
+      "tileTiers": [
+        4,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 88,
+      "submittedTriangles": 1280954,
+      "maxPerBatch": 64,
+      "pageUploads": 88,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 18,
+      "z": -24,
+      "tiles": 31,
+      "activeNear": 5,
+      "tiers": [
+        926,
+        0,
+        2693
+      ],
+      "tileTiers": [
+        5,
+        0,
+        26,
+        0
+      ],
+      "drawBatches": 81,
+      "submittedTriangles": 1564586,
+      "maxPerBatch": 64,
+      "pageUploads": 68,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 40,
+      "z": -43,
+      "tiles": 31,
+      "activeNear": 5,
+      "tiers": [
+        744,
+        0,
+        2875
+      ],
+      "tileTiers": [
+        5,
+        0,
+        26,
+        0
+      ],
+      "drawBatches": 86,
+      "submittedTriangles": 1423562,
+      "maxPerBatch": 64,
+      "pageUploads": 79,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 68,
+      "z": -76,
+      "tiles": 31,
+      "activeNear": 3,
+      "tiers": [
+        224,
+        0,
+        2931
+      ],
+      "tileTiers": [
+        3,
+        0,
+        20,
+        8
+      ],
+      "drawBatches": 87,
+      "submittedTriangles": 926886,
+      "maxPerBatch": 64,
+      "pageUploads": 87,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 0,
+      "z": 0,
+      "tiles": 87,
+      "activeNear": 4,
+      "tiers": [
+        122,
+        1957,
+        1540
+      ],
+      "tileTiers": [
+        4,
+        40,
+        43,
+        0
+      ],
+      "drawBatches": 102,
+      "submittedTriangles": 1652306,
+      "maxPerBatch": 64,
+      "pageUploads": 102,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 18,
+      "z": -24,
+      "tiles": 87,
+      "activeNear": 7,
+      "tiers": [
+        255,
+        1541,
+        1823
+      ],
+      "tileTiers": [
+        7,
+        34,
+        46,
+        0
+      ],
+      "drawBatches": 104,
+      "submittedTriangles": 1611698,
+      "maxPerBatch": 64,
+      "pageUploads": 104,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 40,
+      "z": -43,
+      "tiles": 87,
+      "activeNear": 9,
+      "tiers": [
+        452,
+        874,
+        2293
+      ],
+      "tileTiers": [
+        9,
+        20,
+        58,
+        0
+      ],
+      "drawBatches": 94,
+      "submittedTriangles": 1532090,
+      "maxPerBatch": 64,
+      "pageUploads": 93,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 68,
+      "z": -76,
+      "tiles": 87,
+      "activeNear": 1,
+      "tiers": [
+        18,
+        480,
+        2586
+      ],
+      "tileTiers": [
+        1,
+        10,
+        62,
+        14
+      ],
+      "drawBatches": 90,
+      "submittedTriangles": 927566,
+      "maxPerBatch": 64,
+      "pageUploads": 89,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 0,
+      "z": 0,
+      "tiles": 87,
+      "activeNear": 4,
+      "tiers": [
+        122,
+        1957,
+        1540
+      ],
+      "tileTiers": [
+        4,
+        40,
+        43,
+        0
+      ],
+      "drawBatches": 102,
+      "submittedTriangles": 1652306,
+      "maxPerBatch": 64,
+      "pageUploads": 102,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 18,
+      "z": -24,
+      "tiles": 87,
+      "activeNear": 6,
+      "tiers": [
+        226,
+        1572,
+        1821
+      ],
+      "tileTiers": [
+        6,
+        32,
+        49,
+        0
+      ],
+      "drawBatches": 105,
+      "submittedTriangles": 1605722,
+      "maxPerBatch": 64,
+      "pageUploads": 105,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 40,
+      "z": -43,
+      "tiles": 87,
+      "activeNear": 6,
+      "tiers": [
+        301,
+        1032,
+        2286
+      ],
+      "tileTiers": [
+        6,
+        24,
+        57,
+        0
+      ],
+      "drawBatches": 95,
+      "submittedTriangles": 1473626,
+      "maxPerBatch": 64,
+      "pageUploads": 95,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 68,
+      "z": -76,
+      "tiles": 87,
+      "activeNear": 0,
+      "tiers": [
+        0,
+        580,
+        2717
+      ],
+      "tileTiers": [
+        0,
+        13,
+        64,
+        10
+      ],
+      "drawBatches": 83,
+      "submittedTriangles": 997972,
+      "maxPerBatch": 64,
+      "pageUploads": 83,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 0,
+      "z": 0,
+      "tiles": 87,
+      "activeNear": 4,
+      "tiers": [
+        122,
+        1957,
+        1540
+      ],
+      "tileTiers": [
+        4,
+        40,
+        43,
+        0
+      ],
+      "drawBatches": 208,
+      "submittedTriangles": 1652306,
+      "maxPerBatch": 46,
+      "pageUploads": 208,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 18,
+      "z": -24,
+      "tiles": 87,
+      "activeNear": 6,
+      "tiers": [
+        226,
+        1572,
+        1821
+      ],
+      "tileTiers": [
+        6,
+        32,
+        49,
+        0
+      ],
+      "drawBatches": 221,
+      "submittedTriangles": 1605722,
+      "maxPerBatch": 44,
+      "pageUploads": 221,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 40,
+      "z": -43,
+      "tiles": 87,
+      "activeNear": 6,
+      "tiers": [
+        301,
+        1032,
+        2286
+      ],
+      "tileTiers": [
+        6,
+        24,
+        57,
+        0
+      ],
+      "drawBatches": 223,
+      "submittedTriangles": 1473626,
+      "maxPerBatch": 51,
+      "pageUploads": 221,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "giant-highlands",
+      "legacyGroups": 586,
+      "x": 68,
+      "z": -76,
+      "tiles": 87,
+      "activeNear": 0,
+      "tiers": [
+        0,
+        580,
+        2717
+      ],
+      "tileTiers": [
+        0,
+        13,
+        64,
+        10
+      ],
+      "drawBatches": 150,
+      "submittedTriangles": 997972,
+      "maxPerBatch": 59,
+      "pageUploads": 150,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 0,
+      "z": 0,
+      "tiles": 32,
+      "activeNear": 4,
+      "tiers": [
+        582,
+        0,
+        2995
+      ],
+      "tileTiers": [
+        4,
+        0,
+        28,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1242570,
+      "maxPerBatch": 180,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 18,
+      "z": -24,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        869,
+        0,
+        2708
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1432554,
+      "maxPerBatch": 156,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 40,
+      "z": -43,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        696,
+        0,
+        2881
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 50,
+      "submittedTriangles": 1293018,
+      "maxPerBatch": 161,
+      "pageUploads": 50,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 68,
+      "z": -76,
+      "tiles": 32,
+      "activeNear": 3,
+      "tiers": [
+        158,
+        0,
+        3074
+      ],
+      "tileTiers": [
+        3,
+        0,
+        21,
+        8
+      ],
+      "drawBatches": 47,
+      "submittedTriangles": 842092,
+      "maxPerBatch": 182,
+      "pageUploads": 47,
+      "cap": 256,
+      "profile": 1
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 0,
+      "z": 0,
+      "tiles": 32,
+      "activeNear": 4,
+      "tiers": [
+        582,
+        0,
+        2995
+      ],
+      "tileTiers": [
+        4,
+        0,
+        28,
+        0
+      ],
+      "drawBatches": 88,
+      "submittedTriangles": 1242570,
+      "maxPerBatch": 64,
+      "pageUploads": 88,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 18,
+      "z": -24,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        869,
+        0,
+        2708
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 81,
+      "submittedTriangles": 1432554,
+      "maxPerBatch": 64,
+      "pageUploads": 78,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 40,
+      "z": -43,
+      "tiles": 32,
+      "activeNear": 5,
+      "tiers": [
+        696,
+        0,
+        2881
+      ],
+      "tileTiers": [
+        5,
+        0,
+        27,
+        0
+      ],
+      "drawBatches": 85,
+      "submittedTriangles": 1293018,
+      "maxPerBatch": 64,
+      "pageUploads": 82,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 68,
+      "z": -76,
+      "tiles": 32,
+      "activeNear": 3,
+      "tiers": [
+        158,
+        0,
+        3074
+      ],
+      "tileTiers": [
+        3,
+        0,
+        21,
+        8
+      ],
+      "drawBatches": 85,
+      "submittedTriangles": 842092,
+      "maxPerBatch": 64,
+      "pageUploads": 85,
+      "cap": 64,
+      "profile": 2
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 0,
+      "z": 0,
+      "tiles": 88,
+      "activeNear": 4,
+      "tiers": [
+        120,
+        2021,
+        1436
+      ],
+      "tileTiers": [
+        4,
+        40,
+        44,
+        0
+      ],
+      "drawBatches": 105,
+      "submittedTriangles": 1638594,
+      "maxPerBatch": 64,
+      "pageUploads": 105,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 18,
+      "z": -24,
+      "tiles": 88,
+      "activeNear": 7,
+      "tiers": [
+        228,
+        1553,
+        1796
+      ],
+      "tileTiers": [
+        7,
+        34,
+        47,
+        0
+      ],
+      "drawBatches": 105,
+      "submittedTriangles": 1515090,
+      "maxPerBatch": 64,
+      "pageUploads": 105,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 40,
+      "z": -43,
+      "tiles": 88,
+      "activeNear": 9,
+      "tiers": [
+        383,
+        855,
+        2339
+      ],
+      "tileTiers": [
+        9,
+        20,
+        59,
+        0
+      ],
+      "drawBatches": 94,
+      "submittedTriangles": 1362978,
+      "maxPerBatch": 64,
+      "pageUploads": 94,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 68,
+      "z": -76,
+      "tiles": 88,
+      "activeNear": 1,
+      "tiers": [
+        9,
+        418,
+        2774
+      ],
+      "tileTiers": [
+        1,
+        10,
+        63,
+        14
+      ],
+      "drawBatches": 90,
+      "submittedTriangles": 881418,
+      "maxPerBatch": 64,
+      "pageUploads": 90,
+      "cap": 64,
+      "profile": 3
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 0,
+      "z": 0,
+      "tiles": 88,
+      "activeNear": 4,
+      "tiers": [
+        120,
+        2021,
+        1436
+      ],
+      "tileTiers": [
+        4,
+        40,
+        44,
+        0
+      ],
+      "drawBatches": 105,
+      "submittedTriangles": 1638594,
+      "maxPerBatch": 64,
+      "pageUploads": 105,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 18,
+      "z": -24,
+      "tiles": 88,
+      "activeNear": 6,
+      "tiers": [
+        202,
+        1646,
+        1729
+      ],
+      "tileTiers": [
+        6,
+        32,
+        50,
+        0
+      ],
+      "drawBatches": 105,
+      "submittedTriangles": 1547562,
+      "maxPerBatch": 64,
+      "pageUploads": 105,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 40,
+      "z": -43,
+      "tiles": 88,
+      "activeNear": 6,
+      "tiers": [
+        230,
+        1050,
+        2297
+      ],
+      "tileTiers": [
+        6,
+        24,
+        58,
+        0
+      ],
+      "drawBatches": 94,
+      "submittedTriangles": 1324698,
+      "maxPerBatch": 64,
+      "pageUploads": 94,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 68,
+      "z": -76,
+      "tiles": 88,
+      "activeNear": 0,
+      "tiers": [
+        0,
+        502,
+        2857
+      ],
+      "tileTiers": [
+        0,
+        13,
+        65,
+        10
+      ],
+      "drawBatches": 86,
+      "submittedTriangles": 937496,
+      "maxPerBatch": 64,
+      "pageUploads": 86,
+      "cap": 64,
+      "profile": 4
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 0,
+      "z": 0,
+      "tiles": 88,
+      "activeNear": 4,
+      "tiers": [
+        120,
+        2021,
+        1436
+      ],
+      "tileTiers": [
+        4,
+        40,
+        44,
+        0
+      ],
+      "drawBatches": 204,
+      "submittedTriangles": 1638594,
+      "maxPerBatch": 55,
+      "pageUploads": 204,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 18,
+      "z": -24,
+      "tiles": 88,
+      "activeNear": 6,
+      "tiers": [
+        202,
+        1646,
+        1729
+      ],
+      "tileTiers": [
+        6,
+        32,
+        50,
+        0
+      ],
+      "drawBatches": 214,
+      "submittedTriangles": 1547562,
+      "maxPerBatch": 47,
+      "pageUploads": 213,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 40,
+      "z": -43,
+      "tiles": 88,
+      "activeNear": 6,
+      "tiers": [
+        230,
+        1050,
+        2297
+      ],
+      "tileTiers": [
+        6,
+        24,
+        58,
+        0
+      ],
+      "drawBatches": 213,
+      "submittedTriangles": 1324698,
+      "maxPerBatch": 54,
+      "pageUploads": 211,
+      "cap": 64,
+      "profile": 5
+    },
+    {
+      "region": "pursuit-pass",
+      "legacyGroups": 561,
+      "x": 68,
+      "z": -76,
+      "tiles": 88,
+      "activeNear": 0,
+      "tiers": [
+        0,
+        502,
+        2857
+      ],
+      "tileTiers": [
+        0,
+        13,
+        65,
+        10
+      ],
+      "drawBatches": 152,
+      "submittedTriangles": 937496,
+      "maxPerBatch": 64,
+      "pageUploads": 152,
+      "cap": 64,
+      "profile": 5
+    }
+  ]
+}

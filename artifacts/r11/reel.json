@@ -1,0 +1,311 @@
+{
+  "pass": true,
+  "source": "actual Chromium game canvas; cinematic camera",
+  "frames": 160,
+  "sourceFps": 2.6666666666666665,
+  "duration": 60,
+  "mode": "motion-compensated interpolation within scene, no added text",
+  "records": [
+    {
+      "cut": 0,
+      "scene": 0,
+      "label": "Sun breaks and moving layered cloud",
+      "pose": {
+        "eye": [
+          -23.426237799018864,
+          2.4,
+          -20.426237799018864
+        ],
+        "look": [
+          27,
+          11.573762200981136,
+          3.9781351674842798
+        ]
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 326,
+        "triangles": 1556716,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-20:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 6,
+          "tiers": [
+            195,
+            1177,
+            1704
+          ],
+          "tileTiers": [
+            6,
+            32,
+            47,
+            0
+          ],
+          "drawBatches": 214,
+          "submittedTriangles": 1248326,
+          "maxPerBatch": 42,
+          "pageUploads": 208,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 15,
+            "evicted": 0,
+            "size": 6,
+            "limit": 8
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 15,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "cut": 1,
+      "scene": 0,
+      "label": "Forest silhouettes and local stand variation",
+      "pose": {
+        "eye": [
+          7.989067583742139,
+          1.68,
+          -18.765016267974847
+        ],
+        "look": [
+          15.978135167484279,
+          3.5,
+          -29.382508133987425
+        ]
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 313,
+        "triangles": 1609253,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "10:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 7,
+          "tiers": [
+            177,
+            1328,
+            1571
+          ],
+          "tileTiers": [
+            7,
+            32,
+            46,
+            0
+          ],
+          "drawBatches": 216,
+          "submittedTriangles": 1280942,
+          "maxPerBatch": 39,
+          "pageUploads": 51,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "0:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 12,
+          "removed": 3,
+          "peak": 9,
+          "riverPatches": 3,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 238,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 12,
+            "evicted": 0,
+            "size": 3,
+            "limit": 8
+          },
+          "waterTriangles": 414,
+          "wetTiles": 3,
+          "latticeMisses": 14652,
+          "rebatches": 12,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "cut": 2,
+      "scene": 0,
+      "label": "Water and bridge crossing in the assembled world",
+      "pose": {
+        "eye": [
+          -12.617491866012577,
+          2.806559449754716,
+          -160.6393566985283
+        ],
+        "look": [
+          -4,
+          1,
+          -154.8087459330063
+        ]
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 236,
+        "triangles": 816798,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-10:-160"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 0,
+          "tiers": [
+            0,
+            0,
+            1316
+          ],
+          "tileTiers": [
+            0,
+            0,
+            36,
+            49
+          ],
+          "drawBatches": 75,
+          "submittedTriangles": 306396,
+          "maxPerBatch": 35,
+          "pageUploads": 75,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-4",
+          "resident": 21,
+          "pending": 0,
+          "loaded": 27,
+          "removed": 6,
+          "peak": 21,
+          "riverPatches": 9,
+          "bridgePatches": 3,
+          "trailMarkers": 34,
+          "scatter": 613,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 27,
+            "evicted": 0,
+            "size": 6,
+            "limit": 8
+          },
+          "waterTriangles": 2619,
+          "wetTiles": 11,
+          "latticeMisses": 32967,
+          "rebatches": 27,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "cut": 3,
+      "scene": 1,
+      "label": "Second seed, alternate road and southern wilderness",
+      "pose": {
+        "eye": [
+          -3.435081192255251,
+          5.3,
+          -380.13646555066674
+        ],
+        "look": [
+          -1.8254643779328967,
+          1.8,
+          -400.13646555066674
+        ]
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 62,
+        "triangles": 292784,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.43,
+          "shadowAnchor": "0:-380"
+        },
+        "foliage": {
+          "tiles": 87,
+          "activeNear": 0,
+          "tiers": [
+            0,
+            0,
+            0
+          ],
+          "tileTiers": [
+            0,
+            0,
+            0,
+            87
+          ],
+          "drawBatches": 0,
+          "submittedTriangles": 0,
+          "maxPerBatch": 0,
+          "pageUploads": 0,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-8",
+          "resident": 25,
+          "pending": 0,
+          "loaded": 41,
+          "removed": 16,
+          "peak": 25,
+          "riverPatches": 17,
+          "bridgePatches": 4,
+          "trailMarkers": 45,
+          "scatter": 773,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 41,
+            "evicted": 8,
+            "size": 8,
+            "limit": 8
+          },
+          "waterTriangles": 4056,
+          "wetTiles": 22,
+          "latticeMisses": 50061,
+          "rebatches": 53,
+          "limit": 25
+        }
+      }
+    }
+  ],
+  "issues": []
+}

@@ -1,3 +1,7 @@
+import {createRoadHome} from './r10-road-home.js';
+import {mountTrailSigns} from './r10-trail-sign-kit.js';
+import {createR9Stream} from './r9-world-stream.js';
+import {mountThicket} from './expedition-thicket.js';
 import * as T from 'three';
 import {surfaceMaterial,buildTrailMask,fracturedRock,mountGrass} from './expedition-surface.js';
 import {expeditionPatch,mountR7Landmarks} from './expedition-r7.js';
@@ -9,13 +13,13 @@ const sampleHeight=(t,x,z)=>{
  const gx=g(x),gz=g(z),i=Math.floor(gx),j=Math.floor(gz),u=gx-i,v=gz-j,a=j*n+i,h=t.v;
  return u+v<=1?h[a]+(h[a+1]-h[a])*u+(h[a+n]-h[a])*v:h[a+n+1]+(h[a+n]-h[a+n+1])*(1-u)+(h[a+1]-h[a+n+1])*(1-v);
 };
-function terrainMesh(t,colors,trail){
+function terrainMesh(t,colors,trail,vegetation){
  const pos=[],rgb=[],snow=new T.Color(colors[2]),base=new T.Color(colors[0]),mid=new T.Color(colors[1]);
  for(let j=0;j<=t.seg;j++)for(let i=0;i<=t.seg;i++){
   const x=i*3-t.lim,z=j*3-t.lim,h=t.v[j*(t.seg+1)+i];pos.push(x,h,z);
   const s=.5+.5*Math.sin(.22*x+.17*z)*Math.sin(.31*z-.07*x);
   const n=t.normals?.[j*(t.seg+1)+i],slope=n?1-n[1]:0;
-  const c=base.clone().lerp(mid,s*.72).lerp(snow,T.MathUtils.clamp(.12+.49*Math.max(0,h/3)-(t.slopeTint??0)*slope*5,0,.84));rgb.push(c.r,c.g,c.b);
+  const c=base.clone().lerp(mid,s*.72).lerp(snow,T.MathUtils.clamp(.12+.49*Math.max(0,h/3)-(t.slopeTint??0)*slope*5,0,.84));if(vegetation)c.multiplyScalar(.73+.27*vegetation(x,z));rgb.push(c.r,c.g,c.b);
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));g.setIndex(t.idx);if(t.normals)g.setAttribute('normal',new T.Float32BufferAttribute(t.normals.flat(),3));else g.computeVertexNormals();
  const m=new T.Mesh(g,surfaceMaterial({kind:'ground',color:'#ffffff',vertexColors:true,trail,lim:t.lim}));m.receiveShadow=true;return m;
@@ -105,7 +109,7 @@ function magicSystem(root,recipes){
  }
  return {cast,step};
 }
-export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun}){
+export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun,worldPass=10,renderPass=5,renderTier='balanced'}){
  const region=data.regions[chapter];if(!region)throw Error('Unknown chapter');
  const root=new T.Group();scene.add(root);
  const G=(x,z)=>sampleHeight(region.terrain,x,z);
@@ -118,10 +122,16 @@ export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun
  sun.shadow.camera.updateProjectionMatrix();
  if(light.tone==='aces'){renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=light.exposure;}
  const rim=new T.DirectionalLight(light.rimColor,light.rim);rim.position.set(-light.key[0],11,-light.key[2]);root.add(rim);
- const terrain=terrainMesh(region.terrain,region.colors,buildTrailMask(region));root.add(terrain);
- const patch=await expeditionPatch(region.id);
+ const [patch, thicket]=await Promise.all([expeditionPatch(region.id),mountThicket(root,region,{pass:renderPass||1})]);thicket.view(0,0);
+ const terrain=terrainMesh(region.terrain,region.colors,buildTrailMask(region),thicket.trees?thicket.travel:null);root.add(terrain);
  const grasses=mountGrass(root,region.grass),spruces=await mountSpruces(root,region,G,patch.spruce);
- const r7Counts=mountR7Landmarks(root,patch,region);
+ const r7Counts=mountR7Landmarks(root,patch,region,{pass:renderPass||1});
+ const skyline=root.children.filter(m=>m.name.startsWith('R7 skyline '));
+ const worldStream=createR9Stream({root,region,authoredHeight:G,seed:(data.seed??90121)+chapter*109,pass:worldPass,streamPass:renderPass,waterQuality:renderTier});
+ worldStream.update(0,0);
+ const roadHome=worldPass>=10?createRoadHome(region,worldStream):null;
+ const signs=roadHome?mountTrailSigns(root,roadHome,worldStream):null;
+ const travel=(x,z)=>Math.min(thicket.travel(x,z),worldStream.travel(x,z));
  instantiate(region,root,G);
  const pedGeo=new T.CylinderGeometry(.93,1.24,.83,8), runeGeo=new T.TorusGeometry(.57,.058,8,28), rocks=region.sites.map((s,i)=>{
   pathMesh(region.routes[i],G,root);const h=G(s.x,s.z),post=new T.Mesh(pedGeo,mat(region.colors[0]));
@@ -138,18 +148,37 @@ export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun
  let save={};try{save=JSON.parse(localStorage.getItem(key)||'{}');}catch{}if(!save||typeof save!=='object'||Array.isArray(save))save={};
  const collected=new Set((Array.isArray(save[region.id])?save[region.id]:[]).filter(i=>region.sites.some(s=>s.id===i)));
  const hud=document.createElement('aside');Object.assign(hud.style,{position:'absolute',right:'16px',top:'16px',maxWidth:'270px',padding:'12px',background:'#101d29e8',color:'#e7f3f2',font:'14px system-ui',border:'1px solid #a8d7d7',borderRadius:'5px'});host.append(hud);
- const title=document.createElement('strong');title.textContent=region.label;hud.append(title);hud.dataset.lighting=light.label;hud.dataset.surface=data.surfaceEdition;hud.dataset.grasses=JSON.stringify(grasses.counts);hud.dataset.spruceCount=String(spruces.count);hud.dataset.r7=JSON.stringify(r7Counts);
+ const title=document.createElement('strong');title.textContent=region.label;hud.append(title);hud.dataset.lighting=light.label;hud.dataset.surface=data.surfaceEdition;hud.dataset.grasses=JSON.stringify(grasses.counts);hud.dataset.spruceCount=String(spruces.count);hud.dataset.r7=JSON.stringify(r7Counts);hud.dataset.thicket=JSON.stringify({trees:thicket.trees,shrubs:thicket.shrubs,...thicket.stats()});
  const msg=document.createElement('p');hud.append(msg);
- const hint=document.createElement('small');hint.textContent='E use rune · G cast relic echo · WASD/Shift explore';hud.append(hint);
+ const hint=document.createElement('small');hint.textContent='E use rune · G echo · H route to camp';hud.append(hint);
+ const home=document.createElement('p');home.hidden=true;home.style.color='#aee2db';home.style.fontWeight='600';hud.append(home);
+ hud.dataset.signs=String(signs?.total??0);let showHome=false,cue='';
  const select=document.createElement('select');select.setAttribute('aria-label','Expedition region');
  for(const [i,r] of data.regions.entries())select.add(new Option(r.label,String(i),i===chapter,i===chapter));
  select.onchange=()=>{let u=new URL(location.href);u.searchParams.set('expedition',select.value);location.assign(u);};hud.append(document.createElement('br'),select);
  let since=0,lastFx=-1,chargeTime=0,active=null,resonant=null;
  return {
-  hud,terrain,
-  sample(x,z){const e=.02,y=G(x,z),dx=(G(x+e,z)-G(x-e,z))/(2*e),dz=(G(x,z+e)-G(x,z-e))/(2*e),m=Math.hypot(dx,1,dz);return {groundHeight:y,normal:{x:-dx/m,y:1/m,z:-dz/m},surface:{traction:.9,stability:1,impactHardness:.57}};},
-  update(s,dt,pressed,keys){
-   since+=dt;grasses.tick(since);spruces.tick(since,dt);hud.dataset.spruceNear=String(spruces.detail());let nearest=null,dist=Infinity;
+  hud,terrain,thicket,worldStream,travel,
+  cameraMeshes:()=>[terrain,...worldStream.cameraMeshes()],
+  sample(x,z){
+   const at=worldStream.at,s=at(x,z),e=.07,y=s.height,
+    dx=(at(x+e,z).height-at(x-e,z).height)/(2*e),dz=(at(x,z+e).height-at(x,z-e).height)/(2*e),m=Math.hypot(dx,1,dz);
+   return {groundHeight:y,normal:{x:-dx/m,y:1/m,z:-dz/m},surface:{traction:s.wet&&!s.bridge?.58:.9,stability:.96,impactHardness:s.wet&&!s.bridge?.30:.57}};
+  },
+  update(s,dt,pressed,keys,observer=null){
+   if(roadHome){
+    if(pressed.has('h')){pressed.delete('h');showHome=!showHome;home.hidden=!showHome;cue='';}
+    if(showHome){const nav=roadHome.routeState(s.x,s.z);
+     signs.showTarget(nav.status==='arrived'?null:nav.next);
+     const text=nav.status==='arrived'?'Back at camp':nav.status==='rejoin'?'Rejoin '+nav.next.role+' · '+nav.remaining+' m':
+      (nav.status==='cross'?'Cross toward camp':'Follow camp markers')+' · '+(nav.station?.role??nav.next.role)+' · '+nav.remaining+' m';
+     if(text!==cue){cue=text;home.textContent=text;hud.dataset.home=JSON.stringify(nav);}
+    }else {signs.showTarget(null);if(hud.dataset.home)delete hud.dataset.home;}
+   }
+   since+=dt;worldStream.update(observer?.x??s.x,observer?.z??s.z,{delta:dt});
+   for(const mesh of skyline)mesh.visible=Math.max(Math.abs(observer?.x??s.x),Math.abs(observer?.z??s.z))<76;
+   hud.dataset.world=JSON.stringify(worldStream.stats());hud.dataset.wild=s.z<-region.terrain.lim||s.z>region.terrain.lim||Math.abs(s.x)>region.terrain.lim?'wilds':'authored';
+   thicket.view(observer?.x??s.x,observer?.z??s.z);hud.dataset.brush=thicket.travel(s.x,s.z).toFixed(3);grasses.tick(since);spruces.tick(since,dt);hud.dataset.spruceNear=String(spruces.detail());let nearest=null,dist=Infinity;
    for(const [i,m] of rocks.entries()){
     const r=region.sites[i],found=collected.has(r.id);m.rune.visible=!found;m.beam.visible=!found;m.pool.visible=!found;m.rune.rotation.y=since*.86;
     if(found)continue;let d=Math.hypot(s.x-r.x,s.z-r.z);if(d<dist){dist=d;nearest=r;}

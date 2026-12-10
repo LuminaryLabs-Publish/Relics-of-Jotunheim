@@ -1,0 +1,11 @@
+# R9 | Across the Timberline
+
+R9 extends the exact R8 sandbox without changing the authored region data. Start an expedition and follow the first relic route. The northbound gateway at its outer end connects to generated roads. Follow the warm markers. A marked raised crossing takes the road over the first river. The arena remains the default without an expedition parameter.
+
+- **Terrain / River / Path:** World-space fields create erosion, sheltered river benches, water and grade-conditioned roads. Height, bed, wet/dry and crossing samples match exactly along patch borders. These are constructive erosion and deposition fields, not a hydraulic simulation.
+- **World streaming:** Signed 48 m patches generate deterministically. The final preset retains a 5 × 5 neighborhood at most and disposes of retired geometry. The browser uses finite numeric coordinates rather than an authored end wall. This is open-ended generation, not an assertion of infinite tested range, or a replacement for the authored campaign.
+- **Lighting:** The browser reconstructs the camera ray from scene depth and integrates fog only up to the first visible surface. Height and noise layers, the projected R8 canopy and actual sun shadow map shape the scattering. The integral is rendered at reduced resolution, then composited with depth-aware sampling. This is single-scatter approximation, not path tracing. Soft fake canopy occlusion complements the real shadow map; neither generates extra geometry.
+- **Controls:** Add `volume=off`, `volume=low`, or `volume=high` for comparison. Default is balanced. `lightPass=1..10` and `worldPass=1..10` select cumulative snapshots for review; use 10 to play the complete pass. Early world profiles intentionally omit some paths and crossings. The [optics workbench](../scripts/r9-volume-lab.html) exposes the ten lighting presets independently.
+- **Review:** `R9-TEN-PASS-PLAN.md` is the 1,765-word plan. The production spine records what shipped and the outcome of each kit revision. Receipts distinguish 100 seed probes per pass from implementation changes. Evidence is browser correctness on the test renderer, not a performance or hardware guarantee.
+
+Run `node serve-preview.mjs` from the extracted directory and open `http://127.0.0.1:4173/?expedition=0`.

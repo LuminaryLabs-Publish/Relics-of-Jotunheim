@@ -1,0 +1,843 @@
+{
+  "pass": true,
+  "chromeSoftwareWebGL": true,
+  "rows": [
+    {
+      "name": "forest-pass-01",
+      "frameHash": "5c9289a9431bae9ad24ce9532e86d5cee80e94658a1d94a94ce63602aef702b5",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 263,
+        "integralHeight": 158,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 1,
+        "steps": 15,
+        "cloudShadows": 0
+      },
+      "render": {
+        "renderPass": 1,
+        "draws": 193,
+        "triangles": 1834958,
+        "sky": {
+          "cloudTier": 1,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": null
+        },
+        "foliage": {
+          "tiles": 32,
+          "activeNear": 6,
+          "tiers": [
+            971,
+            0,
+            2105
+          ],
+          "tileTiers": [
+            6,
+            0,
+            26,
+            0
+          ],
+          "drawBatches": 50,
+          "submittedTriangles": 1399214,
+          "maxPerBatch": 126,
+          "pageUploads": 50,
+          "cap": 256,
+          "profile": 1
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 1,
+          "warm": {
+            "hits": 0,
+            "misses": 0,
+            "evicted": 0,
+            "size": 0,
+            "limit": 0
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 0,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "forest-pass-02",
+      "frameHash": "55dddf09d4e6b025b9dd41fc143c345995334c2097057e56ff823fa11ab8d267",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 269,
+        "integralHeight": 162,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 2,
+        "steps": 16,
+        "cloudShadows": 0.56
+      },
+      "render": {
+        "renderPass": 2,
+        "draws": 210,
+        "triangles": 1834990,
+        "sky": {
+          "cloudTier": 2,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": null
+        },
+        "foliage": {
+          "tiles": 32,
+          "activeNear": 6,
+          "tiers": [
+            971,
+            0,
+            2105
+          ],
+          "tileTiers": [
+            6,
+            0,
+            26,
+            0
+          ],
+          "drawBatches": 66,
+          "submittedTriangles": 1399214,
+          "maxPerBatch": 64,
+          "pageUploads": 66,
+          "cap": 64,
+          "profile": 2
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 2,
+          "warm": {
+            "hits": 0,
+            "misses": 0,
+            "evicted": 0,
+            "size": 0,
+            "limit": 0
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 0,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "forest-pass-03",
+      "frameHash": "9053050082445652d29ce4558eaf54e8ebad2d11899199a5286de8dda7899373",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 276,
+        "integralHeight": 166,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 3,
+        "steps": 18,
+        "cloudShadows": 0.86
+      },
+      "render": {
+        "renderPass": 3,
+        "draws": 236,
+        "triangles": 1712828,
+        "sky": {
+          "cloudTier": 3,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-20:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 7,
+          "tiers": [
+            212,
+            1246,
+            1618
+          ],
+          "tileTiers": [
+            7,
+            33,
+            45,
+            0
+          ],
+          "drawBatches": 97,
+          "submittedTriangles": 1283966,
+          "maxPerBatch": 64,
+          "pageUploads": 97,
+          "cap": 64,
+          "profile": 3
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 3,
+          "warm": {
+            "hits": 0,
+            "misses": 15,
+            "evicted": 0,
+            "size": 6,
+            "limit": 8
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 0,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "forest-pass-04",
+      "frameHash": "f77f64935f4dfe340408c9d08c9dbe0f9fb3958a77ffae77b12e481eda1fb4c7",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 295,
+        "integralHeight": 177,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 4,
+        "steps": 19,
+        "cloudShadows": 0.94
+      },
+      "render": {
+        "renderPass": 4,
+        "draws": 235,
+        "triangles": 1679276,
+        "sky": {
+          "cloudTier": 4,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-20:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 5,
+          "tiers": [
+            153,
+            1257,
+            1666
+          ],
+          "tileTiers": [
+            5,
+            32,
+            48,
+            0
+          ],
+          "drawBatches": 95,
+          "submittedTriangles": 1250054,
+          "maxPerBatch": 64,
+          "pageUploads": 95,
+          "cap": 64,
+          "profile": 4
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 4,
+          "warm": {
+            "hits": 0,
+            "misses": 15,
+            "evicted": 0,
+            "size": 6,
+            "limit": 8
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 0,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "forest-pass-05",
+      "frameHash": "3bc29b6a0ce99c47c9fd47aace1d949943cc1141e6a2ef0d89ae28c71f979caa",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 282,
+        "integralHeight": 169,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 20,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 341,
+        "triangles": 1654816,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-20:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 5,
+          "tiers": [
+            153,
+            1257,
+            1666
+          ],
+          "tileTiers": [
+            5,
+            32,
+            48,
+            0
+          ],
+          "drawBatches": 211,
+          "submittedTriangles": 1250054,
+          "maxPerBatch": 42,
+          "pageUploads": 205,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 15,
+            "evicted": 0,
+            "size": 6,
+            "limit": 8
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 15,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "river-crossing",
+      "frameHash": "e31d72235910020a704483858ce7d5ba3f260de07a32625958bcd996dd68ec0c",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 282,
+        "integralHeight": 169,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 20,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 314,
+        "triangles": 1069534,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-10:-170"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 0,
+          "tiers": [
+            0,
+            0,
+            1153
+          ],
+          "tileTiers": [
+            0,
+            0,
+            31,
+            54
+          ],
+          "drawBatches": 75,
+          "submittedTriangles": 272610,
+          "maxPerBatch": 33,
+          "pageUploads": 75,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-4",
+          "resident": 21,
+          "pending": 0,
+          "loaded": 30,
+          "removed": 9,
+          "peak": 21,
+          "riverPatches": 9,
+          "bridgePatches": 3,
+          "trailMarkers": 34,
+          "scatter": 613,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 30,
+            "evicted": 1,
+            "size": 8,
+            "limit": 8
+          },
+          "waterTriangles": 2904,
+          "wetTiles": 12,
+          "latticeMisses": 36630,
+          "rebatches": 33,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "river-ripples",
+      "frameHash": "52073329f21df975fb854606edca4abd6725e6265b84bdef3d3e40cbf0805103",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 282,
+        "integralHeight": 169,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 20,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 181,
+        "triangles": 629118,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-10:-160"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 0,
+          "tiers": [
+            0,
+            0,
+            1212
+          ],
+          "tileTiers": [
+            0,
+            0,
+            33,
+            52
+          ],
+          "drawBatches": 75,
+          "submittedTriangles": 285308,
+          "maxPerBatch": 34,
+          "pageUploads": 40,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-4",
+          "resident": 21,
+          "pending": 0,
+          "loaded": 30,
+          "removed": 9,
+          "peak": 21,
+          "riverPatches": 9,
+          "bridgePatches": 3,
+          "trailMarkers": 34,
+          "scatter": 613,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 30,
+            "evicted": 1,
+            "size": 8,
+            "limit": 8
+          },
+          "waterTriangles": 2904,
+          "wetTiles": 12,
+          "latticeMisses": 36630,
+          "rebatches": 33,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "river-ripples-later",
+      "frameHash": "5b9e34a26f5638bc93dc120f8b8844d17fe74a9cfbb9ba1b55585c574241ff99",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 282,
+        "integralHeight": 169,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 20,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 181,
+        "triangles": 629118,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-10:-160"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 0,
+          "tiers": [
+            0,
+            0,
+            1212
+          ],
+          "tileTiers": [
+            0,
+            0,
+            33,
+            52
+          ],
+          "drawBatches": 75,
+          "submittedTriangles": 285308,
+          "maxPerBatch": 34,
+          "pageUploads": 40,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-4",
+          "resident": 21,
+          "pending": 0,
+          "loaded": 30,
+          "removed": 9,
+          "peak": 21,
+          "riverPatches": 9,
+          "bridgePatches": 3,
+          "trailMarkers": 34,
+          "scatter": 613,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 30,
+            "evicted": 1,
+            "size": 8,
+            "limit": 8
+          },
+          "waterTriangles": 2904,
+          "wetTiles": 12,
+          "latticeMisses": 36630,
+          "rebatches": 33,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "outland-road",
+      "frameHash": "d7a514a06476c5bf63129c4ed7f1319dd3cb108652733ff4a7075e1f12dc666b",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 282,
+        "integralHeight": 169,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 20,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 80,
+        "triangles": 582300,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "0:-310"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 0,
+          "tiers": [
+            0,
+            0,
+            0
+          ],
+          "tileTiers": [
+            0,
+            0,
+            0,
+            85
+          ],
+          "drawBatches": 0,
+          "submittedTriangles": 0,
+          "maxPerBatch": 0,
+          "pageUploads": 0,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-7",
+          "resident": 25,
+          "pending": 0,
+          "loaded": 45,
+          "removed": 20,
+          "peak": 25,
+          "riverPatches": 13,
+          "bridgePatches": 5,
+          "trailMarkers": 46,
+          "scatter": 791,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 45,
+            "evicted": 12,
+            "size": 8,
+            "limit": 8
+          },
+          "waterTriangles": 5242,
+          "wetTiles": 22,
+          "latticeMisses": 54945,
+          "rebatches": 54,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "pine-shape-and-clouds",
+      "frameHash": "12dc3471cab102d87f29d2c66aeab3517c6eb1ad196807f45d6cedaa4a3100e2",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 282,
+        "integralHeight": 169,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 20,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 308,
+        "triangles": 1550789,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "10:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 4,
+          "tiers": [
+            117,
+            1032,
+            1927
+          ],
+          "tileTiers": [
+            4,
+            27,
+            54,
+            0
+          ],
+          "drawBatches": 208,
+          "submittedTriangles": 1132910,
+          "maxPerBatch": 49,
+          "pageUploads": 208,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "0:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 54,
+          "removed": 45,
+          "peak": 25,
+          "riverPatches": 3,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 238,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 54,
+            "evicted": 37,
+            "size": 8,
+            "limit": 8
+          },
+          "waterTriangles": 5656,
+          "wetTiles": 25,
+          "latticeMisses": 65934,
+          "rebatches": 63,
+          "limit": 25
+        }
+      }
+    },
+    {
+      "name": "fallback-low",
+      "frameHash": "3f922dbd1f3c500b0912d40aded17b3b258892d13d135035245a9ed57f8d7056",
+      "volume": {
+        "width": 640,
+        "height": 384,
+        "integralWidth": 212,
+        "integralHeight": 127,
+        "canopyPlants": 689,
+        "shadows": true,
+        "halfFloat": true,
+        "fallback": false,
+        "pass": 10,
+        "renderPass": 5,
+        "steps": 11,
+        "cloudShadows": 0.92
+      },
+      "render": {
+        "renderPass": 5,
+        "draws": 341,
+        "triangles": 1654816,
+        "sky": {
+          "cloudTier": 5,
+          "cloudWorldPlane": 48,
+          "pitch": 0.58,
+          "shadowAnchor": "-20:-20"
+        },
+        "foliage": {
+          "tiles": 85,
+          "activeNear": 5,
+          "tiers": [
+            153,
+            1257,
+            1666
+          ],
+          "tileTiers": [
+            5,
+            32,
+            48,
+            0
+          ],
+          "drawBatches": 211,
+          "submittedTriangles": 1250054,
+          "maxPerBatch": 42,
+          "pageUploads": 205,
+          "cap": 64,
+          "profile": 5
+        },
+        "world": {
+          "patch": "-1:-1",
+          "resident": 9,
+          "pending": 0,
+          "loaded": 15,
+          "removed": 6,
+          "peak": 9,
+          "riverPatches": 2,
+          "bridgePatches": 0,
+          "trailMarkers": 8,
+          "scatter": 233,
+          "pass": 10,
+          "stage": 5,
+          "warm": {
+            "hits": 0,
+            "misses": 15,
+            "evicted": 0,
+            "size": 6,
+            "limit": 8
+          },
+          "waterTriangles": 906,
+          "wetTiles": 4,
+          "latticeMisses": 18315,
+          "rebatches": 15,
+          "limit": 25
+        }
+      }
+    }
+  ],
+  "errors": []
+}

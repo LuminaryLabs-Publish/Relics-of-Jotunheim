@@ -1,0 +1,46 @@
+<!doctype html><meta charset="UTF-8"><title>R8 thicket kit review</title><style>body{margin:0;background:#162831;color:#e3eded;font-family:system-ui}canvas{display:block}button,input,select{margin:7px}</style>
+<label>Kit<select id="kit"><option value="spruce">Forest spruce</option><option value="shrub">Shrub kit</option></select></label>
+<label>Seed <input id="seed" type="range" min="0" max="99" value="0"></label>
+<label>Scale <input id="scale" type="range" min=".65" max="1.82" step=".01" value="1"></label><label>Angle <input id="angle" type="range" min="0" max="6.28" step=".01" value=".9"></label>
+<button id="random">Randomize</button><button id="single">Review views</button><button id="grid">100 seed grid</button>
+<canvas id="sheet" width="1200" height="960"></canvas>
+<script type="module">
+import * as T from 'three';import {forestSpruce,shrubGeometry,thicketMaterial} from '/src/thicket-mesh-kit.js';
+import {seededPlacement} from '/src/placement-kit.js';
+const scene=new T.Scene();scene.background=new T.Color('#a9bdc6');const light=new T.DirectionalLight('#ffecd2',2.65);light.position.set(4,7,4);
+scene.add(light,new T.HemisphereLight('#ccdfe7','#514337',2.15));
+const floor=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshStandardMaterial({color:'#6f7973',roughness:.88}));floor.rotation.x=-Math.PI/2;floor.position.y=-.1;scene.add(floor);
+const camera=new T.PerspectiveCamera(36,1.25,.04,30),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.toneMapping=T.ACESFilmicToneMapping;
+const model=new T.Mesh(undefined,thicketMaterial());scene.add(model);
+const e=id=>document.getElementById(id),cv=e('sheet'),c=cv.getContext('2d');let run=0;
+function shot(family,seed,scale,angle,w,h,far=false){
+ model.geometry.dispose();model.geometry=(family==='spruce'?forestSpruce:shrubGeometry)(seed,far);
+ model.scale.setScalar(scale);model.rotation.y=angle;const y=family==='spruce'?2.03:.54, z=(family==='spruce'?8.0:2.54)*(scale*.37+.69);
+ camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(z*.66,y*scale+.30*z,z*.75);camera.lookAt(0,y*scale,0);
+ renderer.setSize(w,h);renderer.render(scene,camera);return renderer.domElement;
+}
+function review(){
+ run++;const kind=e('kit').value,s=+e('seed').value,a=+e('angle').value;
+ cv.width=1200;cv.height=640;
+ for(let i=0;i<4;i++)c.drawImage(shot(kind,s,+e('scale').value,a+i*1.55,600,320,i===3),i%2*600,Math.floor(i/2)*320);
+ document.body.dataset.done='review';
+}
+async function grid(){
+ const active=++run,kind=e('kit').value,r=seededPlacement(42031+(kind==='shrub'?23:0));cv.width=1200;cv.height=960;
+ const records=[];
+ for(let i=0;i<100;i++){
+  if(run!==active)return;
+  const scale=+.01*(65+Math.floor(117*r())),angle=6.28*r(),x=(i%10)*120,y=Math.floor(i/10)*96;
+  const shotCanvas=shot(kind,i,scale,angle,120,96);c.drawImage(shotCanvas,x,y);
+  c.fillStyle='#14282f';c.fillRect(x,y+78,120,18);c.fillStyle='#eef7f3';c.font='12px sans-serif';c.fillText('#'+String(i).padStart(2,'0')+'   ×'+scale.toFixed(2),x+5,y+91);
+  records.push({recipe:i,scale,angle});
+  if(i%10===9)await new Promise(requestAnimationFrame);
+ }
+ globalThis.reviewRecords=records;document.body.dataset.done='grid';
+}
+e('kit').onchange=review;e('single').onclick=review;e('grid').onclick=()=>{document.body.dataset.done='';grid();};
+for(const id of ['seed','scale','angle'])e(id).oninput=review;
+e('random').onclick=()=>{e('seed').value=Math.floor(Math.random()*100);e('scale').value=.65+Math.random()*1.17;e('angle').value=Math.random()*6.28;review();};
+cv.onclick=ev=>{if(document.body.dataset.done!=='grid')return;const p=cv.getBoundingClientRect(),row=globalThis.reviewRecords[Math.floor((ev.clientY-p.top)*10/p.height)*10+Math.floor((ev.clientX-p.left)*10/p.width)];if(!row)return;e('seed').value=row.recipe;e('scale').value=row.scale;e('angle').value=row.angle;review();};
+review();
+</script>

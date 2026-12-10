@@ -1,0 +1,1823 @@
+{
+  "proof": [
+    {
+      "kit": "rock",
+      "distinctFrames": 100,
+      "placementIds": [
+        {
+          "id": "rock-r7-0",
+          "seed": 3005065720,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-1",
+          "seed": 1849225026,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-2",
+          "seed": 2909847483,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-3",
+          "seed": 614857137,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-4",
+          "seed": 874148717,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-5",
+          "seed": 385267267,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-6",
+          "seed": 3156588625,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-7",
+          "seed": 1061575638,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-8",
+          "seed": 2276628426,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-9",
+          "seed": 2268544319,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-10",
+          "seed": 3873376098,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-11",
+          "seed": 2392904913,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-12",
+          "seed": 2872881099,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-13",
+          "seed": 2604520654,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-14",
+          "seed": 583466369,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-15",
+          "seed": 2238729720,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-16",
+          "seed": 245058336,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-17",
+          "seed": 981908552,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-18",
+          "seed": 2673361858,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-19",
+          "seed": 1235271945,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-20",
+          "seed": 1757121358,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-21",
+          "seed": 1218166845,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-22",
+          "seed": 1562936319,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-23",
+          "seed": 3504460808,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-24",
+          "seed": 348243859,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-25",
+          "seed": 1654052152,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-26",
+          "seed": 2339606598,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-27",
+          "seed": 4291935134,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-28",
+          "seed": 489035388,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-29",
+          "seed": 439568111,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-30",
+          "seed": 1404074119,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-31",
+          "seed": 235519762,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-32",
+          "seed": 1076544559,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-33",
+          "seed": 447972592,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-34",
+          "seed": 1308025953,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-35",
+          "seed": 839719861,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-36",
+          "seed": 974955552,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-37",
+          "seed": 4009575378,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-38",
+          "seed": 1437296124,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-39",
+          "seed": 4004966788,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-40",
+          "seed": 2980343070,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-41",
+          "seed": 2063948076,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-42",
+          "seed": 1163139243,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-43",
+          "seed": 719511782,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-44",
+          "seed": 456881775,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-45",
+          "seed": 1530687309,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-46",
+          "seed": 165916370,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-47",
+          "seed": 1658369837,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-48",
+          "seed": 718418704,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-49",
+          "seed": 1813397928,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-50",
+          "seed": 3465880930,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-51",
+          "seed": 1546114873,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-52",
+          "seed": 2267835346,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-53",
+          "seed": 2274881374,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-54",
+          "seed": 1993937605,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-55",
+          "seed": 641872932,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-56",
+          "seed": 2458817788,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-57",
+          "seed": 1546431265,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-58",
+          "seed": 1547495607,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-59",
+          "seed": 988793960,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-60",
+          "seed": 968617661,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-61",
+          "seed": 1439359139,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-62",
+          "seed": 3493431880,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-63",
+          "seed": 2744623586,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-64",
+          "seed": 2702809986,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-65",
+          "seed": 836072358,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-66",
+          "seed": 518655573,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-67",
+          "seed": 2911232133,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-68",
+          "seed": 2930185275,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-69",
+          "seed": 3207297773,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-70",
+          "seed": 1497418799,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-71",
+          "seed": 2461670597,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-72",
+          "seed": 2917439829,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-73",
+          "seed": 4273010170,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-74",
+          "seed": 2854750642,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-75",
+          "seed": 2352854957,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-76",
+          "seed": 2046712213,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-77",
+          "seed": 2947415212,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-78",
+          "seed": 1352898248,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-79",
+          "seed": 1338349604,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-80",
+          "seed": 2282201744,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-81",
+          "seed": 944637937,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-82",
+          "seed": 2139418615,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-83",
+          "seed": 1335669171,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-84",
+          "seed": 3613094082,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-85",
+          "seed": 2903932597,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-86",
+          "seed": 540816723,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-87",
+          "seed": 1605525757,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-88",
+          "seed": 4074876176,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-89",
+          "seed": 3226664427,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-90",
+          "seed": 2878616432,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "rock-r7-91",
+          "seed": 2466918887,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-92",
+          "seed": 780512950,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-93",
+          "seed": 1568670804,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-94",
+          "seed": 68325007,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-95",
+          "seed": 815077275,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-96",
+          "seed": 2161230675,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "rock-r7-97",
+          "seed": 3190506505,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "rock-r7-98",
+          "seed": 3403014732,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "rock-r7-99",
+          "seed": 4180277393,
+          "stage": 5,
+          "formation": 5
+        }
+      ]
+    },
+    {
+      "kit": "totem",
+      "distinctFrames": 100,
+      "placementIds": [
+        {
+          "id": "totem-r7-0",
+          "seed": 4116895049,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-1",
+          "seed": 1433186147,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-2",
+          "seed": 2349858846,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-3",
+          "seed": 3494513023,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-4",
+          "seed": 2916135643,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-5",
+          "seed": 1113279901,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-6",
+          "seed": 3069853816,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-7",
+          "seed": 3452754924,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-8",
+          "seed": 3044278946,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-9",
+          "seed": 2746035084,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-10",
+          "seed": 1618499259,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-11",
+          "seed": 1951826534,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-12",
+          "seed": 2851396921,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-13",
+          "seed": 1740883913,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-14",
+          "seed": 440369210,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-15",
+          "seed": 523295043,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-16",
+          "seed": 4050172864,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-17",
+          "seed": 2634963918,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-18",
+          "seed": 3883025586,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-19",
+          "seed": 2238308648,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-20",
+          "seed": 2850068966,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-21",
+          "seed": 2359778087,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-22",
+          "seed": 1123487604,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-23",
+          "seed": 1648252222,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-24",
+          "seed": 984341008,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-25",
+          "seed": 1042032870,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-26",
+          "seed": 180445981,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-27",
+          "seed": 787256293,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-28",
+          "seed": 2714779162,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-29",
+          "seed": 1197510254,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-30",
+          "seed": 1610574059,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-31",
+          "seed": 592698025,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-32",
+          "seed": 1751139414,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-33",
+          "seed": 518676917,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-34",
+          "seed": 2242562799,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-35",
+          "seed": 2209240723,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-36",
+          "seed": 4294887738,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-37",
+          "seed": 3286711921,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-38",
+          "seed": 772135355,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-39",
+          "seed": 313341944,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-40",
+          "seed": 1251691836,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-41",
+          "seed": 2415436020,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-42",
+          "seed": 2514968553,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-43",
+          "seed": 2147408970,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-44",
+          "seed": 1868005571,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-45",
+          "seed": 3938473809,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-46",
+          "seed": 131699147,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-47",
+          "seed": 151656655,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-48",
+          "seed": 2798897007,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-49",
+          "seed": 919747246,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-50",
+          "seed": 3880239321,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-51",
+          "seed": 2770541719,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-52",
+          "seed": 309231302,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-53",
+          "seed": 4112747021,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-54",
+          "seed": 3408343847,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-55",
+          "seed": 3656998923,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-56",
+          "seed": 1158573962,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-57",
+          "seed": 1968040152,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-58",
+          "seed": 2938843973,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-59",
+          "seed": 1172127070,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-60",
+          "seed": 3266861251,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-61",
+          "seed": 875043268,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-62",
+          "seed": 2378852830,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-63",
+          "seed": 591022099,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-64",
+          "seed": 208394949,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-65",
+          "seed": 1049450373,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-66",
+          "seed": 157077374,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-67",
+          "seed": 3997559939,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-68",
+          "seed": 1818962382,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-69",
+          "seed": 2922835981,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-70",
+          "seed": 679924207,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-71",
+          "seed": 2192714429,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-72",
+          "seed": 4118011629,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-73",
+          "seed": 3324273421,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-74",
+          "seed": 2921738380,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-75",
+          "seed": 3880319497,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-76",
+          "seed": 3226984990,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-77",
+          "seed": 1811143242,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-78",
+          "seed": 1625737011,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-79",
+          "seed": 80425903,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-80",
+          "seed": 1604590861,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-81",
+          "seed": 338899815,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-82",
+          "seed": 2085919906,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-83",
+          "seed": 609320603,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-84",
+          "seed": 2286953193,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-85",
+          "seed": 1054069194,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-86",
+          "seed": 3545671025,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-87",
+          "seed": 266935886,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-88",
+          "seed": 3988164556,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-89",
+          "seed": 1011573566,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-90",
+          "seed": 163534724,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "totem-r7-91",
+          "seed": 1885492566,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-92",
+          "seed": 1020680328,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-93",
+          "seed": 1744602027,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "totem-r7-94",
+          "seed": 2528562167,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-95",
+          "seed": 4158307905,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-96",
+          "seed": 2826137097,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "totem-r7-97",
+          "seed": 3846684517,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-98",
+          "seed": 3290270807,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "totem-r7-99",
+          "seed": 4076688063,
+          "stage": 5,
+          "formation": 4
+        }
+      ]
+    },
+    {
+      "kit": "mountain",
+      "distinctFrames": 100,
+      "placementIds": [
+        {
+          "id": "mountain-r7-0",
+          "seed": 2360091427,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-1",
+          "seed": 2616803068,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-2",
+          "seed": 1233980196,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-3",
+          "seed": 4069425300,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-4",
+          "seed": 3967103600,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-5",
+          "seed": 3329901905,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-6",
+          "seed": 1250820721,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-7",
+          "seed": 3661693061,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-8",
+          "seed": 204921880,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-9",
+          "seed": 2228515713,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-10",
+          "seed": 3750673712,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-11",
+          "seed": 188358789,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-12",
+          "seed": 3007310118,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-13",
+          "seed": 919118366,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-14",
+          "seed": 1616593547,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-15",
+          "seed": 249768251,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-16",
+          "seed": 2889713027,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-17",
+          "seed": 1698443699,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-18",
+          "seed": 1430687918,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-19",
+          "seed": 3680402567,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-20",
+          "seed": 2129660878,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-21",
+          "seed": 1840463799,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-22",
+          "seed": 2617095188,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-23",
+          "seed": 268626568,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-24",
+          "seed": 103444437,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-25",
+          "seed": 4254077752,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-26",
+          "seed": 685998309,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-27",
+          "seed": 3791262902,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-28",
+          "seed": 2593923320,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-29",
+          "seed": 2805392758,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-30",
+          "seed": 305495407,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-31",
+          "seed": 953461953,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-32",
+          "seed": 3063497341,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-33",
+          "seed": 3609832121,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-34",
+          "seed": 2358584628,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-35",
+          "seed": 3955324530,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-36",
+          "seed": 3919425770,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-37",
+          "seed": 223272642,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-38",
+          "seed": 3172911257,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-39",
+          "seed": 2698164642,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-40",
+          "seed": 1472270720,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-41",
+          "seed": 3239055230,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-42",
+          "seed": 3738786516,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-43",
+          "seed": 2885822485,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-44",
+          "seed": 3977549103,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-45",
+          "seed": 2829986891,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-46",
+          "seed": 2533240526,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-47",
+          "seed": 413078376,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-48",
+          "seed": 1326645475,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-49",
+          "seed": 1849317232,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-50",
+          "seed": 4204649169,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-51",
+          "seed": 215018153,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-52",
+          "seed": 159578778,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-53",
+          "seed": 1426099867,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-54",
+          "seed": 3680668863,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-55",
+          "seed": 4021214466,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-56",
+          "seed": 781048893,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-57",
+          "seed": 4286051620,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-58",
+          "seed": 2267071489,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-59",
+          "seed": 3531658242,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-60",
+          "seed": 3081899289,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-61",
+          "seed": 2130205024,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-62",
+          "seed": 1750342698,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-63",
+          "seed": 4134710163,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-64",
+          "seed": 2835988447,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-65",
+          "seed": 1228304827,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-66",
+          "seed": 438088346,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-67",
+          "seed": 2375733540,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-68",
+          "seed": 30091933,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-69",
+          "seed": 3400667280,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-70",
+          "seed": 3804805841,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-71",
+          "seed": 3764632134,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-72",
+          "seed": 1706440153,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-73",
+          "seed": 691881027,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-74",
+          "seed": 3224523249,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-75",
+          "seed": 44106796,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-76",
+          "seed": 2425904911,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-77",
+          "seed": 1135309500,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-78",
+          "seed": 86933129,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-79",
+          "seed": 3611439380,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-80",
+          "seed": 1336213845,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-81",
+          "seed": 2005041650,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-82",
+          "seed": 4174134406,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-83",
+          "seed": 4120575262,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-84",
+          "seed": 462211371,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-85",
+          "seed": 3296296126,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-86",
+          "seed": 131057691,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-87",
+          "seed": 3438304489,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-88",
+          "seed": 719532438,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-89",
+          "seed": 1676635532,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-90",
+          "seed": 84626151,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-91",
+          "seed": 2266070813,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-92",
+          "seed": 3333209818,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-93",
+          "seed": 417617688,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-94",
+          "seed": 309680730,
+          "stage": 5,
+          "formation": 2
+        },
+        {
+          "id": "mountain-r7-95",
+          "seed": 824370142,
+          "stage": 5,
+          "formation": 5
+        },
+        {
+          "id": "mountain-r7-96",
+          "seed": 4154009166,
+          "stage": 5,
+          "formation": 4
+        },
+        {
+          "id": "mountain-r7-97",
+          "seed": 2088567809,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-98",
+          "seed": 528257960,
+          "stage": 5,
+          "formation": 3
+        },
+        {
+          "id": "mountain-r7-99",
+          "seed": 5157988,
+          "stage": 5,
+          "formation": 3
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
