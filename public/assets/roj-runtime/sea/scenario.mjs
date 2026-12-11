@@ -1,9 +1,11 @@
 import {THREE as T,makeSerpentKit,makeLongshipKit,tide} from './factory.mjs';
-import {makeWaveKit} from './wave-kit.mjs';
+import {makeWaveKit,bowlHeightAt} from './wave-kit.mjs';
+import {stepHelm} from './helm-r50.mjs';
+import {COAST_SCALE,SHIP_SCALE,SHIP_RISE_SECONDS,shipPoolAt} from './ship-encounter.mjs';
 import {makeSerpentAxial} from './axial-r49.mjs';
 import {frostGiantKit} from '../assets/frost-march-kit.mjs';
-import {WORLD_SCALE,FIT_GAPE,createIngress,hullSections,sweepFrame} from './ingress.mjs';
-import {offshore,poolAt,surfaceOffset,fallStep,smooth,RISE_TIME} from './pool-attack.mjs';
+import {FIT_GAPE,createIngress,hullSections,sweepFrame} from './ingress.mjs';
+import {BOUNDARY,offshore,poolAt,surfaceOffset,fallStep,smooth,RISE_TIME} from './pool-attack.mjs';
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.40,12500);
 const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false,preserveDrawingBuffer:new URL(location.href).searchParams.has('capture')});
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;
@@ -26,12 +28,14 @@ const water=makeWaveKit();scene.add(water.mesh);
 const matchUrl=new URL(location.href),seedText=matchUrl.searchParams.get("seed")||"",roomSeed=matchUrl.searchParams.get("match")==="1"&&/^\d{1,10}$/.test(seedText)?Number(seedText)>>>0:undefined;
 const model=makeLongshipKit(roomSeed===undefined?undefined:(roomSeed^137)>>>0);scene.add(model.root);
 const worm=makeSerpentKit(roomSeed===undefined?511:(roomSeed^511)>>>0,{standaloneAxial:false});
-const axial=makeSerpentAxial(T,{seed:roomSeed??511});worm.root.add(axial.mesh);worm.root.scale.setScalar(WORLD_SCALE);scene.add(worm.root);
-const ingress=createIngress(),localPoint=new T.Vector3();
+const axial=makeSerpentAxial(T,{seed:roomSeed??511});worm.root.add(axial.mesh);worm.root.scale.setScalar(SHIP_SCALE);scene.add(worm.root);
+let ingress=createIngress({scale:SHIP_SCALE});const localPoint=new T.Vector3();
 const shipBox=new T.Box3().setFromObject(model.root,true);
 const points=hullSections({minX:shipBox.min.x,maxX:shipBox.max.x,minY:shipBox.min.y,maxY:shipBox.max.y,minZ:shipBox.min.z,maxZ:shipBox.max.z});
 let pool=null,liftY=0,liftV=0,sinkPitch=0,mouthGape=0,throatWave=0,committedAt=null,receipt=null,attempts=0;
-let quest=false,giant=null,lead=null,bait=0,lastAxial=-1;
+let quest=false,giant=null,lead=null,bait=0,lastAxial=-1,rudder=0,helmHeel=0;
+const creatureScale=()=>quest?COAST_SCALE:SHIP_SCALE;
+const waterLift=(x,z,p)=>p?.mode==='bowl'?bowlHeightAt(x,z,p):surfaceOffset(x,z,p);
 const qCenter={x:-65,z:330};
 function giantShape(){
  if(giant)return giant;
@@ -61,13 +65,20 @@ function paceGiant(dt,advance=true){
  giant.root.position.set(lead.x,3+liftY,lead.z);
  giant.root.visible=!lead.caught;
 }
-const mouthWidthWorld=()=>worm.aperture().halfWidth*2*WORLD_SCALE;
+const mouthWidthWorld=()=>worm.aperture().halfWidth*2*creatureScale();
 function configureMouth(g,wave=0){mouthGape=g;throatWave=wave;worm.pose(g,wave);}
 function attackPose(t){
  if(!pool)return;
- const w=poolAt(state,phase);pool={...pool,...w};
- worm.root.position.set(pool.x,w.lipY-FIT_GAPE.z*WORLD_SCALE,pool.z);
- worm.root.rotation.set(-Math.PI/2,Math.PI+.16,0,'YXZ');
+ const size=creatureScale(),w=quest?poolAt(state,phase):shipPoolAt(state,phase);
+ const anchorX=pool.anchorX??pool.x,anchorZ=pool.anchorZ??pool.z,yaw=Math.PI+.16;
+ worm.root.position.set(anchorX,w.lipY-FIT_GAPE.z*size,anchorZ);
+ worm.root.rotation.set(-Math.PI/2,yaw,0,'YXZ');
+ if(quest){pool={...pool,...w};}
+ else{
+  worm.root.updateMatrixWorld(true);
+  const c=worm.root.localToWorld(localPoint.set(0,FIT_GAPE.centerY,FIT_GAPE.z));
+  pool={...w,x:c.x,z:c.z,anchorX,anchorZ,heading:yaw};
+ }
  worm.root.visible=state==='strike'&&w.visible>.01;
 }
 function measureIngress(t){
@@ -100,7 +111,7 @@ for(const b of helm.querySelectorAll('button')){
 const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(h,x)),ease=t=>{t=clamp(t);return t*t*(3-2*t)};
 function setLog(s){if(log.textContent!==s)log.textContent=s;}
 function enter(p){
- state=p;water.clear();model.root.visible=true;worm.root.visible=false;configureMouth(0);ingress.reset();pool=null;liftY=liftV=sinkPitch=0;committedAt=receipt=null;attempts=0;bait=0;lead=null;marker.visible=false;if(giant)giant.root.visible=false;distance=heading=vel=x=z=phase=hits=0;shown=false;input.clear();
+ state=p;water.clear();model.root.visible=true;worm.root.visible=false;configureMouth(0);worm.root.scale.setScalar(creatureScale());ingress=createIngress({scale:creatureScale()});lastAxial=-1;rudder=helmHeel=0;pool=null;liftY=liftV=sinkPitch=0;committedAt=receipt=null;attempts=0;bait=0;lead=null;marker.visible=false;if(giant)giant.root.visible=false;distance=heading=vel=x=z=phase=hits=0;shown=false;input.clear();
  start.hidden=matchMode||p!=='menu';ending.hidden=true;helm.hidden=matchMode||p==='menu';log.hidden=p==='menu';
  camera.position.set(-17,11,-29);target.set(0,5,20);camera.lookAt(target);
  setLog('Sail into the open sea · W / ↑ · Steer with A / D');
@@ -118,7 +129,10 @@ function applyShipPose(t){
  const roll=pool&&!quest?pool.drain:0,dx=Math.sin(heading),dz=Math.cos(heading);
  const center=tide(x,z,t),front=tide(x+dx*7.25,z+dz*7.25,t),astern=tide(x-dx*7.25,z-dz*7.25,t);
  const starboard=tide(x+dz*2.8,z-dx*2.8,t),port=tide(x-dz*2.8,z+dx*2.8,t);
- const trim=clamp(Math.atan2(astern-front,14.5),-.16,.16),heel=clamp(Math.atan2(starboard-port,5.6),-.16,.16);
+ const support=state==='rise'&&!quest?pool:null;
+ const crest=support?waterLift(x+dx*7.25,z+dz*7.25,support)-waterLift(x-dx*7.25,z-dz*7.25,support):0;
+ const bank=support?waterLift(x+dz*2.8,z-dx*2.8,support)-waterLift(x-dz*2.8,z+dx*2.8,support):0;
+ const trim=clamp(Math.atan2(astern-front-crest,14.5),-.28,.28),heel=clamp(Math.atan2(starboard-port+bank,5.6)+helmHeel,-.30,.30);
  model.root.position.set(x,center*.6+(front+astern)*.2+.46+(quest?0:liftY),z);
  model.root.rotation.set(trim*(1-roll)+.012*Math.sin(t*1.08)+(quest?0:sinkPitch),heading,heel*(1-roll)+.016*Math.sin(t*.83)-.18*roll,'YXZ');
 }
@@ -126,10 +140,8 @@ function simulate(dt){
  clock.t+=dt;const t=clock.t;
  if(state==='sail'||state==='rise'){
   const has=k=>matchMode?Boolean(netControls[k]):input.has(k);
-  const steer=Number(has('left'))-Number(has('right'));
-  heading=clamp(heading+steer*dt*(state==='rise'?.36:.66),-1.02,1.02);if(!steer)heading*=Math.exp(-dt*.045);
-  vel+=(Number(has('thrust'))*16-vel)*(1-Math.exp(-dt*.64));
-  x+=Math.sin(heading)*vel*dt;z+=Math.cos(heading)*vel*dt;distance+=vel*dt;
+  const next=stepHelm({x,z,heading,vel,rudder,heel:helmHeel},{thrust:has('thrust'),left:has('left'),right:has('right')},dt,{disturbance:state==='rise'?.42:0});
+  ({x,z,heading,vel,rudder}=next);helmHeel=next.heel;distance+=next.travel;
   if(quest&&lead&&state==='sail'){
    marker.visible=bait===0;
    if(!bait&&offshore({x,z})&&Math.hypot(x-marker.position.x,z-marker.position.z)<49){
@@ -139,12 +151,12 @@ function simulate(dt){
   }
   const readyQuest=quest&&bait>0&&lead&&Math.hypot(lead.x-qCenter.x,lead.z-qCenter.z)<11;
   if(state==='sail'&&(readyQuest||!quest&&offshore({x,z}))){
-   state='rise';phase=0;pool=quest?{...qCenter}:{x:x+Math.sin(heading)*35,z:z+Math.cos(heading)*35};mark={x,z};
+   state='rise';phase=0;pool=quest?{...qCenter}:{x:x+Math.sin(heading)*29,z:z+Math.cos(heading)*29};mark={x,z};
    shown=true;attempts++;setLog(quest?'The pool is rising under the lead giant. Stay clear.':'The sea is lifting. Keep hold of the helm.');
   }
   if(state==='rise'){
-   phase+=dt;attackPose(t);liftY=surfaceOffset(quest?lead.x:x,quest?lead.z:z,pool);paceGiant(dt,false);
-   if(phase>=RISE_TIME){state='strike';phase=0;helm.hidden=true;input.clear();liftV=0;ingress.reset();setLog('The water is draining. Something is underneath.');}
+   phase+=dt;attackPose(t);liftY=waterLift(quest?lead.x:x,quest?lead.z:z,pool);paceGiant(dt,false);
+   if(phase>=(quest?RISE_TIME:SHIP_RISE_SECONDS)){state='strike';phase=0;helm.hidden=true;input.clear();liftV=0;ingress.reset();setLog('The water is draining. Something is underneath.');}
   }
  }
  if(state==='strike'){
@@ -152,7 +164,7 @@ function simulate(dt){
   const oldX=x,oldZ=z,attraction=Math.min(.19,.035+.14*pool.drain);
   if(!quest){x+=(pool.x-x)*Math.min(1,attraction*dt);z+=(pool.z-z)*Math.min(1,attraction*dt);}
   vel=Math.min(16,Math.hypot(x-oldX,z-oldZ)/Math.max(dt,.001));
-  const f=fallStep({y:liftY,dy:liftV},surfaceOffset(quest?lead.x:x,quest?lead.z:z,pool),dt,sinkPitch,pool.drain);
+  const f=fallStep({y:liftY,dy:liftV},waterLift(quest?lead.x:x,quest?lead.z:z,pool),dt,sinkPitch,pool.drain);
   if(quest&&committedAt!==null)liftV=Math.max(-44,f.dy);else liftV=f.dy;liftY=f.y;sinkPitch=.62*smooth((pool.drain-.15)/.48);
   const closing=committedAt===null?0:smooth((t-committedAt-.75)/2.55);
   configureMouth(Math.max(.01,Math.min(1,smooth((phase-.25)/1.62)-closing*.98)),committedAt===null?0:clamp((t-committedAt-.31)/2.35,0,1));
@@ -181,10 +193,10 @@ function render(dt){
  const strike=state==='strike',rising=state==='rise',d=pool?.drain??0,dx=Math.sin(heading),dz=Math.cos(heading);
  applyShipPose(t);
  model.sail.scale.set(1,1,1+.08*Math.sin(t*2.3));
- const heightCue=smooth(Math.max(0,liftY)/86);
- const back=quest?520:strike?433:rising?33+143*heightCue:33,side=quest?178:strike?186:rising?16+62*heightCue:16;
+ const heightCue=smooth(Math.max(0,pool?.lift??liftY)/(quest?86:49));
+ const back=quest?520:strike?148:rising?33+86*heightCue:33,side=quest?178:strike?67:rising?16+38*heightCue:16;
  const damp=1-Math.exp(-dt*(state==='menu'?2.0:3.2));
- const vantage=quest?268:strike?266+66*(1-d):rising?24+liftY+115*heightCue:13;
+ const vantage=quest?268:strike?108+42*(1-d):rising?24+liftY+58*heightCue:13;
  camera.position.lerp(v.set(x-dx*back-dz*side,vantage,z-dz*back+dx*side),damp);
  target.lerp(v.set(quest&&lead?lead.x:strike&&pool?pool.x:x+dx*8,quest&&lead?Math.max(-18,225+liftY):strike?(hits?-9:Math.min(68,Math.max(9,model.root.position.y*.67))):3+Math.max(0,liftY),quest&&lead?lead.z:strike&&pool?pool.z:z+dz*20),damp);camera.lookAt(target);
  sky.position.copy(camera.position);water.mesh.position.set(Math.round(x/50)*50,0,Math.round(z/50)*50);
@@ -193,7 +205,7 @@ function render(dt){
  if(worm.root.visible&&pool&&strike){
   const a=worm.aperture();worm.root.updateMatrixWorld(true);
   const center=worm.root.localToWorld(localPoint.set(a.x??0,a.centerY,a.z));
-  intake={x:center.x,z:center.z,halfX:a.halfWidth*WORLD_SCALE,halfZ:(a.yMax-a.yMin)*WORLD_SCALE*.5,heading:worm.root.rotation.y,drain:d};
+  intake={x:center.x,z:center.z,halfX:a.halfWidth*creatureScale(),halfZ:(a.yMax-a.yMin)*creatureScale()*.5,heading:worm.root.rotation.y,drain:d};
  }
  water.tick(t,{x,z,heading,speed:vel,active:model.root.visible&&['sail','rise'].includes(state),pool:state==='end'?null:pool,intake});
  renderer.render(scene,camera);
@@ -205,6 +217,7 @@ if(!matchMode&&reviews.has('review')&&reviews.has('capture')) window.rojSerpentC
  advance(seconds){if(!capturePaused)return false;const n=Math.floor(clamp(seconds,0,75)*30);for(let i=0;i<n;i++)simulate(1/30);render(.8);return n;}
 };
 function loop(ms){
+ if(capturePaused){lastReal=ms;requestAnimationFrame(loop);return;}
  const dt=Math.max(.001,Math.min(.12,(ms-lastReal)/1000));lastReal=ms;
  if(!capturePaused&&!matchMode)simulate(dt);
  else if(!capturePaused&&!matchRole)clock.t+=dt;
@@ -221,7 +234,7 @@ if(matchMode)setInterval(()=>{
  for(let n=0;n<38&&hostCarry>=1/30;n++){simulate(1/30);hostCarry-=1/30;}
 },33);
 if(!matchMode&&reviews.get('objective')==='vanguard')document.getElementById('vanguard').focus();
-if(new URL(location.href).searchParams.has('review'))window.rojSerpentRead=()=>({state,phase,distance,x,z,heading,vel,seen:shown,visible:worm.root.visible,shipVisible:model.root.visible,mouthWidth:mouthWidthWorld(),opening:worm.aperture(),intent:state,creatureFacingUp:Math.abs(worm.root.rotation.x+Math.PI/2)<.01,pool,liftY,quest,lead,bait,ingress:receipt,attempts,swallows:hits,wake:water.wake(),drawing:[renderer.domElement.width,renderer.domElement.height]});
+if(new URL(location.href).searchParams.has('review'))window.rojSerpentRead=()=>({state,phase,distance,x,z,heading,vel,seen:shown,visible:worm.root.visible,shipVisible:model.root.visible,mouthWidth:mouthWidthWorld(),serpentScale:creatureScale(),helmHeel,rudder,opening:worm.aperture(),intent:state,creatureFacingUp:Math.abs(worm.root.rotation.x+Math.PI/2)<.01,pool,liftY,quest,lead,bait,ingress:receipt,attempts,swallows:hits,wake:water.wake(),drawing:[renderer.domElement.width,renderer.domElement.height]});
 
 if(matchMode){
  document.querySelector('#vanguard').style.display='none';
@@ -248,7 +261,7 @@ if(matchMode){
   },
   read(){
    return {game:'roj-sea',v:1,round:matchGeneration,t:clock.t,state,phase,distance,x,z,heading,vel,hits,shown,
-    shipVisible:model.root.visible,serpentVisible:worm.root.visible,pool,liftY,sinkPitch,receipt,
+    shipVisible:model.root.visible,serpentVisible:worm.root.visible,pool,liftY,sinkPitch,helmHeel,rudder,receipt,
     serpent:{x:worm.root.position.x,y:worm.root.position.y,z:worm.root.position.z,rx:worm.root.rotation.x,ry:worm.root.rotation.y,rz:worm.root.rotation.z,jaw:mouthGape,throatWave}};
   },
   apply(data){
@@ -260,7 +273,7 @@ if(matchMode){
    if(data.round!==matchGeneration){enter('sail');matchGeneration=data.round;}
    lastMatchFrame=data.t;matchSample=data;
    const old=state;
-   ({state,phase,distance,x,z,heading,vel,hits,shown,liftY,sinkPitch,receipt}=data);
+   ({state,phase,distance,x,z,heading,vel,hits,shown,liftY,sinkPitch,receipt}=data);helmHeel=Number.isFinite(data.helmHeel)?clamp(data.helmHeel,-.35,.35):0;rudder=Number.isFinite(data.rudder)?clamp(data.rudder,-1,1):0;
    pool=data.pool&&[data.pool.x,data.pool.z,data.pool.lift,data.pool.radius,data.pool.drain].every(finite)?{...data.pool}:null;
    clock.t=data.t;model.root.visible=data.shipVisible===true;worm.root.visible=data.serpentVisible===true;
    worm.root.position.set(w.x,w.y,w.z);worm.root.rotation.set(w.rx,w.ry,w.rz,'YXZ');configureMouth(w.jaw,Number.isFinite(w.throatWave)?clamp(w.throatWave,0,1):0);

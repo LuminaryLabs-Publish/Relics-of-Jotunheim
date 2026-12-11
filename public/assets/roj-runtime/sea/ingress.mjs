@@ -33,7 +33,7 @@ export function sweepFrame(samples,gape,t){
 }
 const interp=(a,b,t)=>a.map((n,i)=>n+t*(b[i]-n));
 const between=(a,b,t)=>Object.fromEntries(Object.keys(b).map(k=>[k,a[k]+(b[k]-a[k])*t]));
-export function createIngress({marginM=.35/WORLD_SCALE,dwellSeconds=.72}={}){
+export function createIngress({scale=WORLD_SCALE,marginM=.35,dwellSeconds=.72}={}){
  let prior=null,ledger=[],committed=null,armed=false,rejected=0,reentered=false;
  function reset(){prior=null;ledger=[];committed=null;armed=false;rejected=0;reentered=false}
  function step(next){
@@ -49,11 +49,11 @@ export function createIngress({marginM=.35/WORLD_SCALE,dwellSeconds=.72}={}){
     if(!(da>0&&db<=0))continue;
     const f=da/(da-db),ap=between(prior.aperture,next.aperture,f);
     const minimum=Math.min(...B.map((v,k)=>margin(interp(A[k],v,f),ap)));
-    hits.push({id,f,t:prior.t+(next.t-prior.t)*f,clearanceM:minimum*WORLD_SCALE});
+    hits.push({id,f,t:prior.t+(next.t-prior.t)*f,clearanceM:minimum*scale});
    }
    hits.sort((a,b)=>a.f-b.f);
    for(const hit of hits){
-    if(hit.id!==STATIONS[ledger.length]||!(hit.clearanceM>=marginM*WORLD_SCALE)){
+    if(hit.id!==STATIONS[ledger.length]||!(hit.clearanceM>=marginM)){
      ledger=[];armed=false;rejected++;break;
     }
     ledger.push({id:hit.id,t:hit.t,clearanceM:hit.clearanceM});
