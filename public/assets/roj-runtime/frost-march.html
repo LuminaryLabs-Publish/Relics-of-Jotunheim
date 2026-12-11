@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frost Giant March | Relics of Jotunheim</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172333;color:#f2e5ce;font-family:system-ui}canvas{display:block;width:100vw;height:100dvh}#hud,#card{position:fixed;z-index:1;background:#111d29e8;border-left:2px solid #dfc69f;padding:16px 23px}#hud{left:20px;top:20px;max-width:min(420px,90vw);pointer-events:none}#phase{letter-spacing:.15em;font-size:11px;text-transform:uppercase;color:#9fc4ce}#card{inset:auto auto 8vh 5vw;width:min(490px,90vw)}h1{font:46px Georgia;margin:.2em 0}h2{font:26px Georgia;margin:.2em 0}p{line-height:1.5}button,a{color:#f2e5ce;background:#263746;font:inherit;padding:9px 14px;border:1px solid #788993;text-decoration:none;display:inline-block;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #efce87}#actions{position:fixed;bottom:18px;right:18px;display:flex;gap:7px}#touch{position:fixed;bottom:18px;left:18px;display:none;gap:4px}#touch button{touch-action:none}@media(pointer:coarse){#touch{display:flex}}
+</style>
+<div id="hud" hidden><div id="phase">Hearthward</div><h2 id="order">Follow the road to the ridge</h2><div id="info">WASD or arrows · Shift to sprint</div></div>
+<main id="card"><p>RELICS OF JOTUNHEIM · SCENARIO I</p><h1>Frost Giant March</h1><p>Hearthward is quiet this morning. Follow the northern road to the ridge and find out why its watch has gone silent.</p><button id="start">Start Frost Giant March</button> <a href="/Relics-of-Jotunheim/" target="_top">Back to Relics</a></main>
+<div id="actions" hidden><button id="reset">Restart</button><a href="/Relics-of-Jotunheim/" target="_top">Main menu</a></div>
+<div id="touch"><button data-key="a">←</button><button data-key="w">↑</button><button data-key="s">↓</button><button data-key="d">→</button></div>
+<script type="module" src="./assets/frost-march.mjs"></script>
+</html>

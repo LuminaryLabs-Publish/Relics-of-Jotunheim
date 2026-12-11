@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="roj-release" content="roj-towering-forest-two-openings">
+<title>Relics of Jotunheim</title>
+<style>
+ #roj-boot-title{position:fixed;inset:0;overflow:auto;z-index:11;background:radial-gradient(ellipse at 85% 25%,#2b474c,#18292f 44%,#0d181f 78%);color:#e5e0d0}
+ #roj-boot-title[hidden]{display:none}
+ .roj-boot-lockup{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(20px,6vw,100px)}
+ .roj-boot-lockup>*{max-width:100%}
+ .roj-boot-lockup h1{font:500 clamp(28px,6vw,78px)/1.03 Georgia,serif;color:#f0d6a4;letter-spacing:.02em;margin:0 0 12px}
+ .roj-boot-lockup p{font:15px/1.4 system-ui;color:#c4d1cc;margin:0 0 14px}
+ .roj-boot-actions{display:flex;flex-direction:column;gap:3px}
+ .roj-boot-actions :is(button,a){box-sizing:border-box;display:flex;align-items:center;min-height:44px;border:0;border-left:1px solid #af9d70;padding:6px 12px;background:none;color:#f1dfb5;text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+ .roj-boot-actions :is(button,a):is(:hover,:focus-visible,[aria-pressed='true']){background:#2a4246}
+</style>
+  <script type="module">
+const routes={frost:'frost-march.html',sea:'sea/',match:'match/'};
+const mode=new URL(location.href).searchParams.get('start');
+if(Object.hasOwn(routes,mode)){
+  document.getElementById('app').hidden=true;
+  const frame=document.createElement('iframe');
+  frame.title={frost:'Frost March',sea:'World Serpent',match:'Multiplayer room'}[mode];
+  frame.setAttribute('allow','fullscreen; autoplay');
+  frame.style.cssText='display:block;border:0;width:100%;height:100dvh';
+  let url=new URL('./assets/roj-runtime/'+routes[mode],location.href);
+  frame.src=url.href;document.body.append(frame);
+}else{
+  import('./assets/roj-runtime/assets/game-r48-towering-forest.js').catch(error=>{console.error(error);window.dispatchEvent(new Event('unhandledrejection'));});
+}
+</script>
+<link rel="stylesheet" href="./assets/roj-runtime/assets/context-ui.css">
+</head>
+<body style="margin:0;background:#111;color:white;font-family:system-ui">
+<div id="app">
+ <section id="roj-boot-title" aria-label="Relics of Jotunheim loading menu" hidden>
+  <div class="roj-boot-lockup">
+   <h1>Relics of Jotunheim</h1>
+   <p>Start in Hearthward. Ask Skadi by the campfire about the north trail, or speak to Ivar at the forge for an outing east.</p>
+   <nav class="roj-boot-actions" aria-label="Start menu">
+    <button type="button" data-boot-choice="intro" aria-pressed="false">Begin expedition</button>
+    <button type="button" data-boot-choice="skip" aria-pressed="false">Continue without intro</button>
+    <button type="button" data-boot-choice="creator" aria-pressed="false">Character Creator</button>
+    <a href="./?arena=1">Training arena</a>
+    <a href="?start=frost">Frost March</a>
+    <a href="?start=sea">World Serpent</a>
+    <a href="?start=match">Multiplayer room</a>
+   </nav>
+   <p id="roj-boot-status" role="status" aria-live="polite" style="margin-top:12px">Preparing the expedition…</p>
+  </div>
+ </section>
+</div>
+<script>
+ (() => {
+  const p=new URLSearchParams(location.search);
+  if(p.get('review')==='1'||['r7','r8','r9','r11','r12','r13','r14'].includes(p.get('capture'))||
+    ['play','arena','expedition','fighter','legacy'].some(k=>p.has(k)))return;
+  const shell=document.getElementById('roj-boot-title'),status=document.getElementById('roj-boot-status');
+  shell.hidden=false;
+  shell.querySelector('nav').addEventListener('click',event=>{
+   const option=event.target.closest('[data-boot-choice]');
+   if(!option)return;
+   shell.dataset.pending=option.dataset.bootChoice;
+   for(const button of shell.querySelectorAll('[data-boot-choice]'))button.setAttribute('aria-pressed',String(button===option));
+   status.textContent=option.dataset.bootChoice==='creator'?'Opening Character Creator after loading…':'Starting as soon as Hearthward is ready…';
+  });
+  const fail=()=>{if(shell.isConnected)status.textContent='The expedition could not start. Reload this page to try again.';};
+  window.addEventListener('error',e=>{if(e.error||e.target instanceof HTMLScriptElement&&e.target.type==='module')fail();},true);
+  window.addEventListener('unhandledrejection',fail);
+ })();
+</script>
+</body>
+</html>

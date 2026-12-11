@@ -101,7 +101,8 @@ Start the included build with `node serve-preview.mjs`. Open the printed expedit
 
 Open the URL from `node serve-preview.mjs`. Follow the marked trail beyond the original expedition edge. H changes the waystone guidance toward camp. Wild rivals are optional; stay on the road to pass. See [R14 results](docs/R14-RESULTS.md) for the five builds and exact checks.
 
-### Towering Forest (R48)
-
-[Play the Towering Forest build](https://luminarylabs-publish.github.io/Relics-of-Jotunheim/towering-forest/).
-This versioned Pages release preserves the existing home page and playable build.
+### Play Relics of Jotunheim
+[Open the game](https://luminarylabs-publish.github.io/Relics-of-Jotunheim/).
+The root menu has the expedition, Frost March, World Serpent, and a match room.
+The match room shares a crew and world state. It is an early multiplayer preview;
+connections across restrictive networks may require a configured TURN relay.

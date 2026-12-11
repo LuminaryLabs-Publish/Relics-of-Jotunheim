@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relics of Jotunheim | Match Room</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#121b20;color:#eee6d2;font:16px system-ui}
+main{width:min(720px,calc(100% - 32px));margin:6vh auto}h1{font:500 clamp(36px,7vw,72px)/.95 Georgia,serif;margin:.4em 0}
+a{color:#f0cc8f}section{border-top:1px solid #8d7c55;padding:1.1rem 0;margin:1rem 0}
+.controls,label{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}button,input,select{font:inherit;padding:.55rem;border:1px solid #718986;color:#efe6cf;background:#213434;border-radius:3px}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}label{margin:.7rem 0}#code{font-size:1.4em;letter-spacing:.24em}iframe{display:block;width:100%;height:calc(100dvh - 58px);border:0}
+#running{position:fixed;inset:0;background:#162329}#running header{display:flex;gap:.8rem;align-items:center;padding:.3rem .8rem;min-height:58px}#running header p{margin:0;font-size:.88rem}#running header button{white-space:nowrap}[hidden]{display:none!important}
+</style><script src="./peerjs.min.js"></script></head>
+<body><main><a href="/Relics-of-Jotunheim/" target="_top">Back to Relics</a><h1>Match Room</h1><p>2–32 players. The crew shares movement. The host runs the world.</p>
+<p id="status" role="status" aria-live="polite">Host a room or enter a friend's six-digit code.</p>
+<section id="entry"><label>Display name <input id="name" maxlength="24" value="Explorer" autocomplete="nickname"></label>
+<div class="controls"><button id="host">Host room</button><label>Room code <input id="join-code" size="7" maxlength="6" inputmode="numeric" autocomplete="off"></label><button id="join">Join room</button></div></section>
+<section id="room" hidden><p>Room <strong id="code"></strong> <button id="copy">Copy code</button></p>
+<label id="choose">Scenario <select id="mode"><option value="random">Random</option><option value="frost">Frost March</option><option value="sea">World Serpent</option></select></label>
+<ul id="roster" aria-label="Players"></ul><div class="controls"><button id="ready">Ready</button><button id="start">Start match</button><button id="leave">Leave</button></div></section></main>
+<section id="running" hidden><header><button id="stop">Leave match</button><p id="live" role="status"></p></header><iframe id="world" title="Shared match"></iframe></section>
+<script type="module" src="./lobby.mjs"></script></body></html>
