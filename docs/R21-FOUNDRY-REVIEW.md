@@ -16,3 +16,7 @@ The release candidate adds a living northern town, authored relic controls and c
 
 ## Active work
 Candidate landforms, vegetation, and atmosphere each have isolated images and matched native motion footage. Source-only acceptance is not whole-game acceptance. The first ten-minute diagnostic playtest is the R20.1 baseline evaluation, not a target hardware performance benchmark or proof of the later 250-person build. Keep phase/kit findings separately attributable.
+
+## CI compatibility receipt
+
+GitHub Actions used Node 22.23.5. Its V8 matrix and trigonometric doubles differed from Node 24.24.0 by at most 1.1102230246251565e-16 across the 106 reference poses. Mesh attribute and index bytes matched exactly. The test still checks the original R15 raw fingerprints on their reference runtime, exact equality between default and zero on either runtime, and the same portable fingerprints on both. The deployment workflow YAML remains untouched.

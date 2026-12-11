@@ -13,7 +13,7 @@ function geomHash(geo){
  }
  return geometryHashes.get(geo);
 }
-export function fingerprintRival(model){
+export function fingerprintRival(model,{portable=false}={}){
  model.group.updateMatrixWorld(true);
  const rows=[];
  model.group.traverse(n=>{
@@ -22,5 +22,9 @@ export function fingerprintRival(model){
   const m=n.material;
   rows.push([n.name,...local,geomHash(n.geometry),...m.color.toArray(),m.roughness,m.metalness,...m.emissive.toArray(),m.emissiveIntensity,n.castShadow,n.receiveShadow]);
  });
- return createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+ // V8 versions can differ by an ULP in doubles returned by trig and matrix
+ // composition. The mesh attributes and indices above still use their full
+ // original bytes; only the numeric pose/material scalars are canonicalized.
+ const values=portable?rows.map(row=>row.map(x=>typeof x==='number'?+x.toFixed(12):x)):rows;
+ return createHash('sha256').update(JSON.stringify(values)).digest('hex');
 }

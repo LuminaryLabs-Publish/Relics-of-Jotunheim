@@ -10,6 +10,8 @@ import {fingerprintRival} from '../factory-roJ/r16-rival-fingerprint.mjs';
 const baseline=JSON.parse(fs.readFileSync(new URL('./fixtures/r15-rival-default-hashes.json',import.meta.url)));
 const authored=enemyCatalog.filter(p=>p.id!=='brine-crawler');
 const recipe=p=>resolveEnemyRecipe(p.id,baseline.seed);
+const portable=new Map(baseline.portable.rows.map(row=>[row.id,row]));
+const shippingRuntime=process.version===baseline.portable.rawReferenceRuntime;
 const war={time:1.4,speed:2.4,phase:'strike',phaseProgress:.47,dt:.026};
 const checkGeometry=new WeakSet();
 function receipt(m){
@@ -44,10 +46,17 @@ test('zero or omitted variant reproduces every R15 rival fingerprint in idle and
  assert.equal(baseline.rows.length,53);
  for(const {id,idle,strike} of baseline.rows){
   const rs=resolveEnemyRecipe(id,baseline.seed),base=createR13EnemyModel(rs),zero=createR13EnemyModel(rs,{variantSeed:0});
-  const left=fingerprintRival(base),right=fingerprintRival(zero);
-  assert.equal(left,idle,id);assert.equal(right,idle,id);
+  const canonical=portable.get(id);
+  assert.ok(canonical,id+' portable fixture missing');
+  assert.equal(fingerprintRival(base,{portable:true}),canonical.idle,id);
+  assert.equal(fingerprintRival(zero,{portable:true}),canonical.idle,id);
+  assert.equal(fingerprintRival(base),fingerprintRival(zero),id+' runtime-exact idle');
+  if(shippingRuntime)assert.equal(fingerprintRival(base),idle,id+' original raw idle');
   base.update(war);zero.update(war);
-  assert.equal(fingerprintRival(base),strike,id);assert.equal(fingerprintRival(zero),strike,id);
+  assert.equal(fingerprintRival(base,{portable:true}),canonical.strike,id);
+  assert.equal(fingerprintRival(zero,{portable:true}),canonical.strike,id);
+  assert.equal(fingerprintRival(base),fingerprintRival(zero),id+' runtime-exact strike');
+  if(shippingRuntime)assert.equal(fingerprintRival(base),strike,id+' original raw strike');
   assert(!base.description.variantSeed&&!zero.description.variantSeed);
   base.dispose();zero.dispose();
  }
