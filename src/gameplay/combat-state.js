@@ -9,10 +9,10 @@ export function createCombatState(){
   nextPlayerAttack:0,nextEnemyAttack:0,lastHit:'',result:'active',hits:0,relicClaimed:false};
 }
 export function playerStrike(combat,now,distance){
- if(combat.result!=='active'||now<combat.nextPlayerAttack)
+ if(combat.result!=='active'||!Number.isFinite(now)||now+1e-9<combat.nextPlayerAttack)
   return {hit:false,started:false,reason:'cooldown'};
  combat.nextPlayerAttack=now+COMBAT_RULES.attackCooldown;
- const hit=Number.isFinite(distance)&&distance<=COMBAT_RULES.attackRange;
+ const hit=Number.isFinite(distance)&&distance>=0&&distance<=COMBAT_RULES.attackRange;
  if(hit){
   combat.enemyHealth=Math.max(0,combat.enemyHealth-COMBAT_RULES.attackDamage);
   combat.lastHit='enemy';combat.hits++;
@@ -21,7 +21,7 @@ export function playerStrike(combat,now,distance){
  return {hit,started:true,reason:hit?'contact':'out-of-range'};
 }
 export function enemyStrike(combat,now,distance,blocking=false){
- if(combat.result!=='active'||now<combat.nextEnemyAttack||distance>COMBAT_RULES.enemyRange)
+ if(combat.result!=='active'||!Number.isFinite(now)||now+1e-9<combat.nextEnemyAttack||!Number.isFinite(distance)||distance<0||distance>COMBAT_RULES.enemyRange)
   return {hit:false,damage:0};
  const damage=Math.round(COMBAT_RULES.enemyDamage*(blocking?COMBAT_RULES.blockMultiplier:1));
  combat.playerHealth=Math.max(0,combat.playerHealth-damage);
@@ -32,7 +32,7 @@ export function enemyStrike(combat,now,distance,blocking=false){
 }
 
 export function claimRelic(combat,distance){
- if(combat.result!=='victory'||!Number.isFinite(distance)||distance>2.2)return false;
+ if(combat.result!=='victory'||!Number.isFinite(distance)||distance<0||distance>2.2)return false;
  combat.relicClaimed=true;
  combat.result='complete';
  return true;

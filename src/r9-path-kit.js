@@ -1,3 +1,4 @@
+import {longFade} from './r14-long-geography.js';
 import {octaveNoise} from './kit-noise.js';
 import {clamp,smooth,blend} from './r9-terrain-kit.js';
 export const pathPasses=[
@@ -12,12 +13,14 @@ export const pathPasses=[
  {description:'Widen decks and smooth longitudinal terrain fixtures',deck:.22,gradeWindow:4.6},
  {description:'Blend route forks and adapt verge cover to local slope',wear:.32,junctionBlend:.72},
 ];
-export function createPathKit(seed,profile){
+export function createPathKit(seed,profile,geography=null){
  const phase=((seed>>>0)%997)*.003;
  function center(z,route=0){
   const u=profile.bend*(.74*Math.sin(z*.028+phase)+.28*octaveNoise(seed^4097,z*.021,1.5,3));
-  const loop=route>0&&profile.loop?profile.loop*Math.sin(z*Math.PI/183)**2*(.72+.28*Math.sin(z*.008+1)**2):0;
-  return u- profile.bend*.74*Math.sin(phase)-
+  let loop=route>0&&profile.loop?profile.loop*Math.sin(z*Math.PI/183)**2*(.72+.28*Math.sin(z*.008+1)**2):0;
+  const fade=geography?longFade(z):0;
+  if(fade&&route>0&&profile.loop)loop=blend(loop,geography.loop(z),fade);
+  return u+((fade&&geography.drift(z))||0)- profile.bend*.74*Math.sin(phase)-
     profile.bend*.28*octaveNoise(seed^4097,0,1.5,3)+loop;
  }
  function section(x,z,raw){
@@ -41,11 +44,11 @@ export function createPathKit(seed,profile){
   }
   return {...m,route,center:a,wear:1-smooth(0,m.width+m.shoulder,m.distance)};
  }
- function condition(terrain,road,river){
+ function condition(terrain,road,river,longFade=0){
   const ground=terrain.groundHeight,w=road.width+(profile.deck??0);
   const influence=1-smooth(w*.65,w+road.shoulder,road.distance);
-  const approach=profile.approach??.65;
-  const bridgeMix=profile.clearance===undefined?0:1-smooth(river.width*.91,river.width+approach,river.distance);
+  const approach=(profile.approach??.65)+longFade*1.35;
+  const bridgeMix=profile.clearance===undefined?0:1-smooth(river.width*.91,(river.edgeWidth??river.width)+approach,river.distance);
   // Raise a road deck through the continuous bed, not the riverbed itself. Smooth approaches.
   const grade=blend(ground,road.base,profile.grade);
   const targetBridge=Math.max(grade,river.waterHeight+(profile.clearance??0));
@@ -54,5 +57,9 @@ export function createPathKit(seed,profile){
   const height=blend(target,targetBridge,bridgeMix*deckCore);
   return {height,bridge:bridgeMix>.58&&road.distance<w,roadMask:influence,path:road.distance<=road.width};
  }
- return {center,section,condition};
+ function branch(z){
+  const primary=center(z),alternate=center(z,1),separation=Math.abs(alternate-primary);
+  return {primary,alternate,separation,distinct:separation>2.75};
+ }
+ return {center,section,condition,branch};
 }

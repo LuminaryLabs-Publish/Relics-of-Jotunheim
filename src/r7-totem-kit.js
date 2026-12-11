@@ -77,8 +77,11 @@ export function makeR7Totem(index,{lod=0}={}){
    const chisel=family===4?(.45*Math.cos(a*2)+.33*Math.cos(a*4+1)):(.47*Math.sin(a+theme)+.21*grain);
    const y=t*H+crown*tip*chisel;
    c.copy(colors[theme]).multiplyScalar(.92+.16*grain);
-   c.lerp(shade,ink*.52);
-   c.lerp(highlight,outer*.12+frame*.09);
+   // Widen tonal (not physical) glyph coverage at the distant tier so
+   // a carving remains distinct before the individual grooves resolve.
+   const legible=lod?(1-smooth(.052,.168,stroke(gx,gy,glyph)))*shoulder:ink;
+   c.lerp(shade,legible*(lod?.58:.52));
+   c.lerp(highlight,outer*(lod?.17:.12)+frame*.09);
    const snow=smooth(.28,.67,N(86,ca*3.8+t*6.0,sa*3.8+t*7.2)+crown*.45+(theme===1?.15:0))*(.20+crown*.55);
    c.lerp(frost,snow);
    vertex(Math.cos(facing)*r+skew*t*t,y,-Math.sin(facing)*r*stretch,c);

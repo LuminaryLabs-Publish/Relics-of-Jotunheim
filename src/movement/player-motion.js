@@ -18,7 +18,7 @@ const CONTACT_CONFIG=Object.freeze({groundOffset:0,
 const DODGE_SECONDS=.25;
 const configTurnRate={ground:Math.PI*3.5,air:Math.PI*2.2,sprint:Math.PI*2.7};
 
-export function createPlayerMotion(engine,{locomotionConfig=PLAYER_MOTION_CONFIG,sample=sampleArenaFloor,boundaryRadius=ARENA_RADIUS,travelFactor}={}){
+export function createPlayerMotion(engine,{locomotionConfig=PLAYER_MOTION_CONFIG,sample=sampleArenaFloor,boundaryRadius=ARENA_RADIUS,travelFactor,constrain}={}){
  if(!engine?.n?.motion?.submitIntent)throw new TypeError('NexusEngine Motion Kit is required');
  // The pinned native frame contract omits its computed cooldown fields.
  // Carry those counters in the one corrected state instead of inventing a
@@ -42,7 +42,7 @@ export function createPlayerMotion(engine,{locomotionConfig=PLAYER_MOTION_CONFIG
  };
  const native=createGroundedMovement({advance,contact:resolveWorldContact,
   respond:corrected,initialState:{...createActionLocomotionState(locomotionConfig),facing:{x:0,y:0,z:-1}},
-  locomotionConfig,contactConfig:boundaryRadius===ARENA_RADIUS?CONTACT_CONFIG:{...CONTACT_CONFIG,killY:boundaryRadius===0?-1000:-40,bounds:{
+  locomotionConfig,constrain,contactConfig:boundaryRadius===ARENA_RADIUS?CONTACT_CONFIG:{...CONTACT_CONFIG,killY:boundaryRadius===0?-1000:-40,bounds:{
  minX:-numericGuard,maxX:numericGuard,minZ:-numericGuard,maxZ:numericGuard}},sample});
  let heading=0,dodgeRemaining=0,dodgeX=0,dodgeZ=-1,landingRemaining=0,lastGrounded=true;
  let animation='idle';

@@ -1,5 +1,7 @@
 import * as T from 'three';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {grassFamilies,createGrassBladeGeometry,createGrassMaterial} from './r14-grass-kit.js';
+import {trailEdge} from './thicket-placement-kit.js';
 const mix=(a,b,t)=>a+(b-a)*t, frac=n=>n-Math.floor(n);
 function gridHash(x,y,z,seed){
  let n=Math.imul(x,19349663)^Math.imul(y,83492791)^Math.imul(z,73856093)^seed;
@@ -57,7 +59,7 @@ export function surfaceMaterial({kind,color,vertexColors=false,trail=null,lim=96
  const material=new T.MeshStandardMaterial({color,vertexColors,roughness:.88,metalness:0});
  material.name='Expedition '+kind+' PBR';
  const grain=grainTexture(kind);
- material.customProgramCacheKey=()=>isGround?'roj-pbr-terrain-r11':'roj-pbr-stone-v4';
+ material.customProgramCacheKey=()=>isGround?'roj-pbr-terrain-r14':'roj-pbr-stone-v4';
  material.userData={roughness:true,proceduralNormal:true,occlusion:true,metalness:0,triplanar:!isGround,trailMask:isGround};
  material.onBeforeCompile=(s)=>{
   s.uniforms.rojGrain={value:grain};if(isGround){
@@ -96,8 +98,23 @@ export function surfaceMaterial({kind,color,vertexColors=false,trail=null,lim=96
     vec4 rojPacked=sampleRoj();
     ${isGround?`
     float track=texture2D(rojTrail,vec2(.5+rojP.x/(2.*rojLimit),.5-rojP.z/(2.*rojLimit))).r;
-    track=smoothstep(.06,.94,track+(rojPacked.r-.52)*.26);
-    diffuseColor.rgb*=.87+.24*rojPacked.r;
+    // Keep the core readable. Organic fringe motion is a low frequency field;
+    // fade texture contrast out where the projected shoulder gets small.
+    float roFringe=texture2D(rojGrain,rojP.xz*.14).r-.5;
+    float roCore=smoothstep(.66,.92,track);
+    float roWear=track+roFringe*.15*(1.-roCore);
+    track=mix(smoothstep(.035,.94,roWear),track,.25);
+    // Interlock ground litter with rooted blade patches via two world-space
+    // frequencies; fade micro fibers at the horizon instead of tiled strips.
+    float worldPixel=max(length(dFdx(rojP.xz)),length(dFdy(rojP.xz)));
+    float stableGrass=1.-smoothstep(.24,1.65,worldPixel);
+    vec2 grassP=rojP.xz;
+    float tuftA=texture2D(rojGrain,grassP*.097+vec2(rojWearPhase,.33)).r;
+    float tuftB=texture2D(rojGrain,vec2(dot(grassP,vec2(.223,.141)),dot(grassP,vec2(-.158,.247)))+vec2(.17,rojWearPhase)).r;
+    float tuft=smoothstep(.29,.73,.63*tuftA+.37*tuftB);
+    float litter=texture2D(rojGrain,vec2(dot(grassP,vec2(.87,.49)),dot(grassP,vec2(-.25,1.39)))).r;
+    vec3 coat=mix(vec3(.89,.91,.90),vec3(1.11,1.14,.99),tuft);
+    diffuseColor.rgb*=coat*(.91+.16*rojPacked.r+.15*(litter-.5)*stableGrass);
     // Recognition of the tread never changes; micro/material contrast is seed-continuous.
     float r11Gravel=texture2D(rojGrain,rojP.xz*.29+vec2(rojWearPhase,-rojWearPhase)).r;
     float r11Stain=texture2D(rojGrain,rojP.zx*.052+vec2(.3,rojWearPhase)).b;
@@ -145,48 +162,52 @@ export function fracturedRock(style=0){
  }
  g.computeVertexNormals();g.computeBoundingSphere();g.computeBoundingBox();rocks.set(style,g);return g;
 }
-const grassSettings={
- 'tundra-fescue':{n:7,length:.37,arc:.32,w:.031,base:'#3b4630',tip:'#a0a06b'},
- 'ice-sedge':{n:6,length:.53,arc:.17,w:.043,base:'#2f5553',tip:'#b2ceaf'},
- 'bronze-rush':{n:5,length:.71,arc:.37,w:.024,base:'#64503a',tip:'#b49463'}
-};
-export function grassGeometry(type){
- const d=grassSettings[type],v=[],c=[],indices=[],base=new T.Color(d.base),tip=new T.Color(d.tip),layers=5;
- for(let b=0;b<d.n;b++){
-  const a=2.39996*b+.23,dx=Math.cos(a),dz=Math.sin(a),hx=-dz,hz=dx,o=v.length/3;
-  const height=d.length*(.67+.32*((b*3)%5)/4),bend=d.arc*(.62+.35*((b+1)%3)/2);
-  for(let j=0;j<=layers;j++){
-   const t=j/layers,k=bend*t**1.9+.04,hi=height*(t-.11*t**4),w=d.w*(1-.985*t*t)*(1-.36*t);
-   const col=base.clone().lerp(tip,t**.77).multiplyScalar(.68+t*.32);
-   for(const sign of [-1,1]){v.push(dx*k+hx*w*sign,hi,dz*k+hz*w*sign);c.push(col.r,col.g,col.b);}
-  }
-  for(let j=0;j<layers;j++){const n=o+j*2;indices.push(n,n+1,n+2,n+2,n+1,n+3);}
- }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.setIndex(indices);g.computeVertexNormals();return g;
+export const grassGeometry=createGrassBladeGeometry;
+export function grassShoulderScale(distance){
+ const t=T.MathUtils.clamp(distance/1.35,0,1);
+ return .42+.58*t*t*(3-2*t);
 }
-export function mountGrass(root,plants){
- const clock={value:0},tmp=new T.Object3D();
- const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.87,metalness:0,side:T.DoubleSide});
- mat.onBeforeCompile=s=>{
-  s.uniforms.rojWind=clock;
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float rojWind;')
-   .replace('#include <begin_vertex>',`#include <begin_vertex>
-   #ifdef USE_INSTANCING
-     float phase=instanceMatrix[3].x*.42+instanceMatrix[3].z*.61;
-     float flex=position.y*position.y;
-     transformed.x+=.22*flex*sin(2.15*rojWind+phase);
-     transformed.z+=.13*flex*cos(1.72*rojWind+phase*.83);
-   #endif`);
- };
- const counts={};
- for(const type of Object.keys(grassSettings)){
+export function mountGrass(root,plants,{routes=[],quality='balanced'}={}){
+ const clock={value:0},tmp=new T.Object3D(),mat=createGrassMaterial(clock),tint=new T.Color();
+ const counts={},tiers=[],nearRange=quality==='low'?10:16,exitRange=nearRange+4;
+ let cell='',triangleCount=0,nearCount=0,farCount=0,uploads=0;
+ for(const type of Object.keys(grassFamilies)){
   const set=plants.filter(p=>p.type===type);counts[type]=set.length;
-  const mesh=new T.InstancedMesh(grassGeometry(type),mat,set.length);
-  for(const [i,p] of set.entries()){
-   tmp.position.set(p.x,p.y,p.z);tmp.rotation.set(0,p.yaw,0);tmp.scale.setScalar(p.scale);tmp.updateMatrix();
-   mesh.setMatrixAt(i,tmp.matrix);mesh.setColorAt(i,new T.Color(p.tint,p.tint,p.tint));
-  }
-  mesh.name=type;mesh.receiveShadow=true;root.add(mesh);
+  const meshes=['near','far'].map(tier=>{
+   const mesh=new T.InstancedMesh(grassGeometry(type,{tier}),mat,set.length);
+   mesh.count=0;mesh.frustumCulled=false;mesh.name=tier==='near'?type:type+' · distance';mesh.receiveShadow=true;root.add(mesh);
+   return mesh;
+  });
+  const rows=set.map(p=>{
+   tmp.position.set(p.x,p.y,p.z);tmp.rotation.set(0,p.yaw,0);
+   const taper=grassShoulderScale(trailEdge(p.x,p.z,routes));
+   tmp.scale.set(p.scale*Math.sqrt(taper),p.scale*taper,p.scale*Math.sqrt(taper));tmp.updateMatrix();
+   return {x:p.x,z:p.z,tint:p.tint,matrix:tmp.matrix.clone(),tier:1};
+  });
+  tiers.push({meshes,rows});
  }
- return {tick:t=>{clock.value=t;},counts};
+ function view(x=0,z=0){
+  const size=3,id=Math.floor(x/size)+':'+Math.floor(z/size);
+  if(id===cell)return;
+  cell=id;nearCount=farCount=triangleCount=0;++uploads;
+  const cx=(Math.floor(x/size)+.5)*size,cz=(Math.floor(z/size)+.5)*size;
+  for(const {meshes,rows} of tiers){
+   const count=[0,0];
+   for(const row of rows){
+    const distance=(row.x-cx)**2+(row.z-cz)**2;
+    const tier=row.tier=distance<(row.tier===0?exitRange:nearRange)**2?0:1;
+    const mesh=meshes[tier],slot=count[tier]++;
+    mesh.setMatrixAt(slot,row.matrix);mesh.setColorAt(slot,tint.setRGB(row.tint,row.tint,row.tint));
+   }
+   meshes.forEach((mesh,tier)=>{
+    mesh.count=count[tier];mesh.instanceMatrix.needsUpdate=true;
+    if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+    triangleCount+=mesh.geometry.index.count/3*mesh.count;
+   });
+   nearCount+=count[0];farCount+=count[1];
+  }
+ }
+ view();
+ return {view,tick(t,x,z){clock.value=t;if(Number.isFinite(x)&&Number.isFinite(z))view(x,z);},counts,
+  stats:()=>({near:nearCount,far:farCount,triangles:triangleCount,uploads,quality})};
 }

@@ -1,0 +1,11 @@
+# R14 wild rivals
+
+The field kit places existing region rivals beside the streamed road, without replacing the arena, the optional camp hunts, the survey circuit, or the normalized world heightfield.
+
+- A signed **38 m longitudinal band**, branch, chapter and world seed define a stable candidate key. A regional mode rotates across signed bands before any seed-specific profile selection. Refilling the cache or entering from another patch does not change a slot. Placement rejects unsigned/invalid indices, close duplicate branches, wet or bridged footprints, steep steps, near-bank margins, protected surveys/runes/camp, and optional waystations.
+- Each valid rival has a verified dry foot area plus six samples back to the marked road. It is visible at up to 19 m and engages only after the player opts into its dry road shoulder within 3.2 m. A player who stays on the marked road can pass without taking damage. Returning to the road, wet footing or a protected interaction removes the hostile projectile and ends the trial.
+- One live model or fight is allowed per expedition. The placement cache holds 54 results, including empty slots. Culled models release their per-instance materials; the emitter, cue and prize are reused. Misses and new weather districts do not add new actor pools.
+- Encounters reuse the existing R13 timing, guard, dodge, hit, echo and projectile rules. Field defeat never freezes movement or invalidates progress. The camp trial remains exclusive; resetting leaves no suspended rival, combat cue or projectile. A field victory can be collected with E away from a survey/rune; the last 160 cleared keys are persisted per region and seed.
+- Browser evidence, when generated, uses the exact built game with real keyboard events and a stepped clock. Standalone tests cover actual signed heightfield generation in all six regions, runway/road clearance, cache churn, actor disposal, clean defeat and trophy/restart behavior. No target-device frame-rate inference is made from either.
+
+Entry: normally start an expedition and follow the road beyond the seam until the shoulder rival prompt appears. Step off the path to engage, then return to the marked road to disengage. The original camp J challenge remains separate.

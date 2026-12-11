@@ -1,0 +1,271 @@
+{
+  "source": "R15 pre-edit sandbox",
+  "seed": 131313,
+  "rows": [
+    {
+      "id": "hearth-votary",
+      "idle": "0e922a99acf325e6ff80228ab09ab453ffd1c56f1a429c575a2addba9f78b2d8",
+      "strike": "78499b78d4d883f5ed806be63d54bbb42b9cc596b00ac1a1af3c5f7d4907e597"
+    },
+    {
+      "id": "bench-wall",
+      "idle": "c7917c542ffae8baad26385a273734086e2be971a4e9c8f3de5fb8639557c9b1",
+      "strike": "cc86c0e6c8751ed450508ad87d79727214b6d95b14c301cc7cdd3b6b588f25af"
+    },
+    {
+      "id": "trench-cup",
+      "idle": "e42fad9288b4ec693b4c914b7c63740224325df888f6b90328471ec8c017258a",
+      "strike": "5ba1e6c4c1d935913bbf29137e0b2e6c6662e6ef4c1840720dcbf430fdf6ef83"
+    },
+    {
+      "id": "candle-reeve",
+      "idle": "accac639ca502e332911f9574ccf3aeb1516d1c7ad8c2c4da37f7501c01252b0",
+      "strike": "4863296edac4682e8b7d7e4cc3860826d133213da94e9ca3cd8ea2f981b3a312"
+    },
+    {
+      "id": "beam-rat",
+      "idle": "bdc721324f97bb75e036ad2175340e3939ef6399fb3d9aff3ba0c36cee47d7aa",
+      "strike": "ff2d82119698d985829e9be2b0e25934a947956c207ec015d3d27a177eef6621"
+    },
+    {
+      "id": "clapper-runner",
+      "idle": "6f4b010c5f102619a8ab93ed90ebb1efd3d2c0e8a4199f5c8c1fe1f889855d5a",
+      "strike": "8dbd45909c8dc6a25cb35cf8c73fc267897d5783e9b0705064e597794abe333f"
+    },
+    {
+      "id": "mead-wheel",
+      "idle": "41e65ba7edb1d724d14264726d7320da01b9e3c44723981f8da679916e53719b",
+      "strike": "f3875d059de20e171dfdbaece6c9ff62cdfd3940525bf21722014c51ffbe0bcb"
+    },
+    {
+      "id": "feast-cutter",
+      "idle": "56348f56a567d677ed15106159fc91a4f7b81878e8ef5c252c8f05e6eeb475b3",
+      "strike": "efc917432f48d323fbab24a129f72297428f774b60c1b2e09622ba908b891ea1"
+    },
+    {
+      "id": "oath-notary",
+      "idle": "71fa4b8eece958bddae639a62d565b253bc8dd5dac906d52c97945ae30118118",
+      "strike": "43e3a592435e7d19d7e84d154a6756edc7f3f20a95455016736b4536b4f519e6"
+    },
+    {
+      "id": "scree-breaker",
+      "idle": "f134b37fed2dd21ec04b6db6d0c3c898fae3527956acc59865f32d4be8567450",
+      "strike": "1cba5b8c49e1ec78bfbcaaca804c151199a92228fc24ba1f6471802c29d351dd"
+    },
+    {
+      "id": "salt-ridge",
+      "idle": "582d77e35cc90f7d1738c269dfaa8ec8e3add99e10d4effe6c7b09bf238fb78e",
+      "strike": "828c58f7a6c8215b5b660c17ea5a6d7676eda845a71ae235a04b9047a86abbe0"
+    },
+    {
+      "id": "saddle-minder",
+      "idle": "6a4a2e8b4449ee6e2ee2ee98333a013321e9f304d96bd665aeb63caa8ad1ea29",
+      "strike": "e2815dcef55e2fdbbf50fced666a3c5a4b149382a2fc7a0aa0b189e3467a3ce0"
+    },
+    {
+      "id": "needle-ledge",
+      "idle": "73e19039f3697604b4afadc79f8f5f01c55cbfaafbeafe76a845236d9b4dd54e",
+      "strike": "ccd7789296b15a0776c5042fbafc7832b3159730f7fea50081697bde975b18d9"
+    },
+    {
+      "id": "flint-miller",
+      "idle": "ac8e9f0161b5a1c8ae6f1af31bc17ab66a0a07a265ae9798ea732abce6fdc24d",
+      "strike": "5183bbf4c567f5d8b4f923a47478a25f0fbb5c8adc12826b084b97da592bf2b6"
+    },
+    {
+      "id": "goat-steps",
+      "idle": "08d7a79990db65033421efc2d9fee9e1782fb125891670ee3608a041f9ecc344",
+      "strike": "4c50f9ff42117505e009935c1585f11012a8d976362285d22e9536a08bfc0700"
+    },
+    {
+      "id": "quarry-cantor",
+      "idle": "439557aafc8703639d2760d3955aa77b091904e8e8cf25f2fa78b2160dffc4b3",
+      "strike": "2d1e23bc5be4b33626b59db97a25ca0cfab96cb1729137d43362042b51c96efc"
+    },
+    {
+      "id": "avalanche-kin",
+      "idle": "49eaac60d77baf0a4cf62801b6a15116ca95599997534e764d444e59a2172113",
+      "strike": "ec767e8e0f7622fd41ca3750b54e4faa07b246c4824627166bb61f80430a10a6"
+    },
+    {
+      "id": "cairn-herald",
+      "idle": "7a79b8ef36fed1a8d87bb7d79429c7d94d81e92e46771594f6be04b91ab6a054",
+      "strike": "bf81883c32bec420e0219429147cead0aa4d8b73c9d0bb77dcdb3b4d8d5630a1"
+    },
+    {
+      "id": "snow-track",
+      "idle": "c9030ea3d88339c4aeb767a17c5bd1883d784211a911a0a75b1b83af2cbe8a59",
+      "strike": "2221248ec6e03452d63cc5eb1f643cb57b5baddfe939ecf24e3173c74717a0c2"
+    },
+    {
+      "id": "fir-ghost",
+      "idle": "b1a0f0493ce82bcb3cbf1af932f27bd6285509919644e1f5ecab7eb5f7b8a0c8",
+      "strike": "39f1b121244fd723ccaf70504516192b2d27b6cfc239426335b0b1f800ce8660"
+    },
+    {
+      "id": "snare-bearer",
+      "idle": "6c7d85a0137b4d7479926e6825e53cfa3ff58eae478444e6693a39c25d2e53b8",
+      "strike": "28eb807e2662ed6edcd401d3b8205eb7faa3b10b540807499adb0789dd3a4100"
+    },
+    {
+      "id": "ice-slinger",
+      "idle": "cabd475e5d036f560733e48d9cc26ba96165d96d183a362219cd3560965458df",
+      "strike": "e4c3e92dbbce5bc1ad56b3904666c949ac76cb9bf1b9ac854051f1f56fcdf2ef"
+    },
+    {
+      "id": "antler-harrow",
+      "idle": "0c1c6f27c6c7562f44563d7155f5167f5e78405642e9d0658b2584923aeb7c15",
+      "strike": "e4463221e09dc116ea27d4f8a7fc2fdba8000926862ff58059239275891b4137"
+    },
+    {
+      "id": "sable-shiver",
+      "idle": "afeca5397ca1df0a7afc77ca1f142a8cd524fb17b06bf0df50808952a249d6d1",
+      "strike": "bc16906a54e35974bd323375ee506453581dcd9b583be6858aeff17f264bc8ac"
+    },
+    {
+      "id": "hound-master",
+      "idle": "982027954f3b978de5c43e6d692cf7f90a625637d214003557471a620ec25cf7",
+      "strike": "d0280f47b06c261d46a5172f7af37cf62db3a8f592b1f4b9a01ba3f5bf7f1efe"
+    },
+    {
+      "id": "hideblind",
+      "idle": "e24343fb7c638987ef81f4b09433e680d14f05d6a670244a24b42487e919422a",
+      "strike": "ca0dbbd064a6d12889626d8ce95f49f5efb07dfac4d9112b7fee4dd183b009b7"
+    },
+    {
+      "id": "high-track-whistle",
+      "idle": "ee6d399d594e1d754c426d87f5b391503b87ad1c51c08927e1b4682ed74d4e9b",
+      "strike": "73195d947938d79aad9923286d005d339c11005f51986b84f61bb982595d4a44"
+    },
+    {
+      "id": "bridge-bolt",
+      "idle": "9501df382ee8f56e6893458fb8f7b5f6ea397e4d3adf3fa241dd45d9f729b9a4",
+      "strike": "6ef3459f9ce263f676f4131ce63a267bb12e3b13167c463051d9e83d33947fd8"
+    },
+    {
+      "id": "ferry-widow",
+      "idle": "6ba596673258fb124ab147bc58f52695ac9c4dd84987cd2acdadd1e2961504de",
+      "strike": "968a9ad6bc506ab3607b2717d6a90c94a5c2bd12f439cde5f0a8e2b604f85517"
+    },
+    {
+      "id": "rust-lantern",
+      "idle": "ed132ebe3fa1f906866ce1ab42e69ca63e4b8dd7c9df134f6ba7decde39e0e3f",
+      "strike": "dd11a033d759cb654cd800a2de87bf494ca65846cdd72bac199c95aabec3e598"
+    },
+    {
+      "id": "split-deck",
+      "idle": "310a19bc55117b29584780a51d6ef7e196d135287c13f998899d074b5126096b",
+      "strike": "5a38ff1de8f80e13e3b4e2444bf1c889d3e9781f22b2ada47eb51582452d51cc"
+    },
+    {
+      "id": "catch-chain",
+      "idle": "9f19e1589e836d362aedb584c0e3f4c5ad485ee063166b3b29a709451d289dfb",
+      "strike": "79244988b8316c2f1002fa2b328fe8a019e823b999940145404988e8c23bd1a0"
+    },
+    {
+      "id": "tide-debt",
+      "idle": "8953262f7ad6eda990bb56be099ad16144b06cc579eaaff746d2e1055021eb15",
+      "strike": "747de6aa2e92f2b2d0dbd0a03f682a486a031ffade365e17bb0c42459fee379f"
+    },
+    {
+      "id": "keel-splitter",
+      "idle": "d89207b60680372f9d203123af158ca39669a1bb31be7bcaac50f6285f4a3341",
+      "strike": "b3ea732ae179c5c7648687a781d0853446f2e68e158a253710724224cd09145b"
+    },
+    {
+      "id": "wren-pile",
+      "idle": "b01316e45b0a7dc0016fa6f5fd38084cb529a3a3bfff0b174b6f80f1eb5849ac",
+      "strike": "bd92722dc775b5c0a0a1d009314ecc8d563bc99c0ba7f189e69441115693e28f"
+    },
+    {
+      "id": "old-tolls",
+      "idle": "59af8a9b3b862bb9b959a636797b455a0e3d4daa3f4c4dfeb529536ce89c23ca",
+      "strike": "450925838efc6e847752c1bed751b7e96391031f664b10ba1a15ae08b01b8811"
+    },
+    {
+      "id": "kelp-dancer",
+      "idle": "e3d0eda0b16bca3cb8c5791f1cc13991e6bcc94af0568acb3f991c7345576f2f",
+      "strike": "4b4a0de21ebdba085fea0602e1afaca4918d7060c16a16b43ca09750b1d72460"
+    },
+    {
+      "id": "foam-hunter",
+      "idle": "283f2aea9e06185aab17d93381d504f366dc64a3dbc3ec8f6bd8ca95ffff4e78",
+      "strike": "c51598987fece4cf99a8ae0a9b5f39be7350f92b1be12d313d5cfa68f019f599"
+    },
+    {
+      "id": "salt-priest",
+      "idle": "ead24d9c417c333198478ddc7dd0ac0352c8f4366cffa15481cacbe714dd3c03",
+      "strike": "b037461744f0c2f5c6c1b51cf580b2c7e0e3d7117a73c0fc3c5836822f718836"
+    },
+    {
+      "id": "reef-lug",
+      "idle": "ac8adb58c1137b66eed8b6fa93c83d25f9dcd448599622c6805688a7dd2b543c",
+      "strike": "4de5ffcf0ed1c688f07502392596edbeb50324fe4479191d7a31147ec9ce6277"
+    },
+    {
+      "id": "shoal-splitter",
+      "idle": "cb676ac58c39115e34a385a28b3cb97fcd5c5ec9f6f848bcfc20838ec752c01e",
+      "strike": "733eb71b025c0aa8a640ac3ad10b5b8355e8b0bf9b72edf39f089db1c59e832c"
+    },
+    {
+      "id": "conch-echo",
+      "idle": "3de3482bd16150d510c800cbccba76412a9b31c7e8bfeba4e4f4933d530de2a8",
+      "strike": "0a68da28b7ea62883b7266a2159043611291ab18af49e0aa1eb70f3a17752a6b"
+    },
+    {
+      "id": "ebb-scissor",
+      "idle": "34a2cde4b3d79d1ea02f8af9ee7b52ac46080d85f2914c8bc4579fc17246c706",
+      "strike": "05990b06e570375b810d024f31bd11a0cfcc2b8a383a7ca7ffdeb9f37e8a30c6"
+    },
+    {
+      "id": "pearl-nurse",
+      "idle": "625beb0a8b5610c1f0d7b404848143a84be1a34cc75bd4c890946149ab56ad88",
+      "strike": "c6c643a45329484ae13ae4712bd70874844e74b0bc71e2c4db9c7383938899b0"
+    },
+    {
+      "id": "sky-veil",
+      "idle": "59cfc2ce52b50545ef7419a6ac3fde3a5428f5acd69eb679689b7fcb0a2498d6",
+      "strike": "fb674d9d9d03cab1c020715c7add68282767a3e6f1fbb742dc502f969b69879f"
+    },
+    {
+      "id": "ragged-aurora",
+      "idle": "c3a1616ab0a976469a55d81f8495181ebfe34275e94f4a584358c91bf2a54797",
+      "strike": "fd628a5b7cf1a927e440c7d145dcf4428163b58b87b39b8296962121b7645799"
+    },
+    {
+      "id": "falcon-ash",
+      "idle": "c97367d014702e4c9547e8aeed3b663c76b3731dc10fe8d57003f21bc7e9c690",
+      "strike": "bdf74e143ed35f15b98872be2002d432cb473b29761bbd09787527df9445a5b3"
+    },
+    {
+      "id": "white-torch",
+      "idle": "ca67e7cde538cac1a8cc49dfef90b680739e5a99719a167fa6647f9854054d91",
+      "strike": "9ed8e9c42721707da24aa9fb0b3972ed3d3d1f386b3f18db6d8143f882f99327"
+    },
+    {
+      "id": "thunder-echo",
+      "idle": "f051a2ae3592cd0fdb5a0589521d8d0f788f18e53e495cc93cb546bcc593f08e",
+      "strike": "aa2ede4dd46dba95055119bd4e0480d2ab22849c91a3fafdf066a6bebdcca6dc"
+    },
+    {
+      "id": "hollow-step",
+      "idle": "b15b9d23b9b4c8f1edf72f668076824d3a60b560bce8812abcdd33f7b1e8ad5c",
+      "strike": "126501f62e0606686a7e8a4ebfeed4e315197043dc009d58a5a3f27a38c8c00a"
+    },
+    {
+      "id": "storm-sew",
+      "idle": "3f58983d40e1e359820af7e5ae06a6040ee0ecd1d63ba9ea10b2be0c77fae32b",
+      "strike": "4a0f989b0a384ac4c5a82538804d9a96f9ee6c647a926832aed88a975536ccec"
+    },
+    {
+      "id": "bell-weather",
+      "idle": "9507f12d339441a92ef686c0620ffbc612008234b6ca7681d30df1967066bf6a",
+      "strike": "3369d46eb8e3f94b5f569e35b5cd24d71e7821cda62b866c51eeb274847a1079"
+    },
+    {
+      "id": "ridge-measure",
+      "idle": "d69f7108d808e5d444aab2f60831144c16ee8a50958c3cde2e48297b1a45bee8",
+      "strike": "8d43a4d5142c6968ad3e06f9c21fb1e84c798979231aee4ba53e73761e536bda"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {forestSpruce,shrubGeometry} from './thicket-mesh-kit.js';
 import {octaveNoise} from './kit-noise.js';
+import {spruceCardBatch} from './r14-spruce-cards.js';
 
 export const foliageProfiles=Object.freeze([
  {cell:32,cap:256,near:40,mid:40,far:155,band:0},
@@ -126,16 +127,37 @@ export function chooseFoliageTier(d,last,p){
  return result;
 }
 
-export function mountBatchedFoliage(root,rows,material,pass=5){
- const p=foliageProfile(pass),cells=new Map(),batches=new Map(),tmp=new T.Object3D();
+// Close plants keep their authored forms. At distance consolidate to the
+// same recipe geometry and retain stand variation in the instance transform.
+export function foliageBatchForm(kind,form,tier,consolidate=true){
+ if(!consolidate||tier===0||form<0)return {form,width:1};
+ const scale=kind==='tree'?[.76,.88,1]:[.74,.88,1];
+ return {form:1,width:scale[form]/scale[1]};
+}
+export function preserveFoliageSlots(desired,pages){
+ const keep=new Set(desired),out=new Array(desired.length),filled=new Set();
+ let i=0;
+ for(const page of pages)for(const record of page.userData.foliageRows??[]){
+  if(i<out.length&&keep.has(record)){out[i]=record;filled.add(record);}
+  i++;
+ }
+ const incoming=desired.filter(row=>!filled.has(row));
+ for(let j=0,n=0;j<out.length;j++)if(out[j]===undefined)out[j]=incoming[n++];
+ return out;
+}
+export function mountBatchedFoliage(root,rows,material,pass=5,{consolidate=true,stableSlots=true,cards=null,captureBudget=false}={}){
+ const budget=foliageProfile(pass),p=captureBudget?{...budget,near:8,mid:22,far:96,band:3}:budget,cells=new Map(),batches=new Map(),tmp=new T.Object3D();
  for(const row of rows){
   const x=Math.floor(row.x/p.cell),z=Math.floor(row.z/p.cell),id=x+':'+z;
   if(!cells.has(id))cells.set(id,{x:(x+.5)*p.cell,z:(z+.5)*p.cell,rows:[],level:null});
   const traits=standTraits(row,p.pass);
-  cells.get(id).rows.push({row,traits,matrix:applyFoliagePose(tmp,row,traits).clone()});
+  const matrix=applyFoliagePose(tmp,row,traits).clone();
+  const far=foliageBatchForm(row.kind,traits.form,2,consolidate);
+  const distanceMatrix=far.width===1?matrix:applyFoliagePose(tmp,row,{...traits,width:traits.width*far.width}).clone();
+  cells.get(id).rows.push({row,traits,matrix,distanceMatrix});
  }
  const group=new T.Group();group.name='R11 foliage batches';root.add(group);
- const stats={tiles:cells.size,activeNear:0,tiers:[0,0,0],tileTiers:[0,0,0,0],drawBatches:0,submittedTriangles:0,maxPerBatch:0,pageUploads:0,cap:p.cap,profile:p.pass};
+ const stats={spruceCards:0,spruceCardTriangles:0,tiles:cells.size,activeNear:0,tiers:[0,0,0],tileTiers:[0,0,0,0],drawBatches:0,submittedTriangles:0,maxPerBatch:0,pageUploads:0,rebuilds:0,uploadsTotal:0,instanceWrites:0,writesTotal:0,cap:p.cap,profile:p.pass};
  function rebuild(){
   const next=new Map(),tiers=[0,0,0],tileTiers=[0,0,0,0];
   for(const cell of cells.values()){
@@ -143,25 +165,27 @@ export function mountBatchedFoliage(root,rows,material,pass=5){
    if(tier===3)continue;
    for(const record of cell.rows){
     const {row,traits}=record;
-    const key=[row.kind,row.recipe,tier,traits.form].join(':');
-    if(!next.has(key))next.set(key,{geo:foliageGeometry(row.kind,row.recipe,tier,traits.form),rows:[]});
+    const {form}=foliageBatchForm(row.kind,traits.form,tier,consolidate);
+    const card=tier===2&&row.kind==='tree'?spruceCardBatch(cards,row.recipe):null;
+    const key=[row.kind,row.recipe,tier,card?'card':form].join(':');
+    if(!next.has(key))next.set(key,{geo:card?.geometry??foliageGeometry(row.kind,row.recipe,tier,form),mat:card?.material??material,card:!!card,rows:[],tier});
     next.get(key).rows.push(record);tiers[tier]++;
    }
   }
-  let drawBatches=0,submittedTriangles=0,maxPerBatch=0,pageUploads=0;
+  let spruceCards=0,spruceCardTriangles=0,drawBatches=0,submittedTriangles=0,maxPerBatch=0,pageUploads=0,instanceWrites=0;
   for(const [key,pages] of batches)if(!next.has(key)){
    // Retire inactive GPU buffers rather than retaining all possible variants.
    for(const mesh of pages){group.remove(mesh);mesh.dispose();}
    batches.delete(key);
   }
-  for(const [key,{geo,rows:list}] of next){
+  for(const [key,{geo,mat,card,rows:desired,tier}] of next){
    if(!batches.has(key))batches.set(key,[]);
-   const pages=batches.get(key);
+   const pages=batches.get(key),list=stableSlots&&pages.length?preserveFoliageSlots(desired,pages):desired;
    // Pages follow placement cell order, allowing Three's frustum sphere to omit pages.
    for(let k=0,j=0;k<list.length;k+=p.cap,j++){
     if(!pages[j]){
-     const mesh=new T.InstancedMesh(geo,material,p.cap);
-     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.receiveShadow=true;
+     const mesh=new T.InstancedMesh(geo,mat,p.cap);
+     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.receiveShadow=!card;
      pages.push(mesh);group.add(mesh);
     }
     const mesh=pages[j],count=Math.min(p.cap,list.length-k);
@@ -169,20 +193,29 @@ export function mountBatchedFoliage(root,rows,material,pass=5){
     if(!before||before.length!==count||before.some((record,i)=>record!==list[k+i])){
      mesh.count=count;
      mesh.userData.foliageRows=list.slice(k,k+count);
+     let dirty=0;
      for(let i=0;i<count;i++){
-      const {matrix,traits}=list[k+i];mesh.setMatrixAt(i,matrix);
+      const record=list[k+i];
+      if(stableSlots&&record===before?.[i])continue;
+      const {matrix,distanceMatrix,traits}=record;mesh.setMatrixAt(i,tier===0?matrix:distanceMatrix);
       if(traits.tint)mesh.setColorAt(i,traits.tint);
+      // Three coalesces consecutive dirty ranges and leaves unchanged rows on GPU.
+      if(stableSlots&&before){
+       mesh.instanceMatrix.addUpdateRange(i*16,16);
+       mesh.instanceColor?.addUpdateRange(i*3,3);
+      }
+      dirty++;
      }
-     mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+     if(dirty){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;pageUploads++;instanceWrites+=dirty;}
      mesh.computeBoundingSphere();
-     pageUploads++;
     }
-    drawBatches++;submittedTriangles+=mesh.count*triangleCount(geo);maxPerBatch=Math.max(maxPerBatch,mesh.count);
+    drawBatches++;submittedTriangles+=mesh.count*triangleCount(geo);
+    if(card){spruceCards+=mesh.count;spruceCardTriangles+=mesh.count*triangleCount(geo);}maxPerBatch=Math.max(maxPerBatch,mesh.count);
    }
    const count=Math.ceil(list.length/p.cap);
    while(pages.length>count){const mesh=pages.pop();group.remove(mesh);mesh.dispose();}
   }
-  return {activeNear:tileTiers[0],tiles:cells.size,tileTiers,tiers,drawBatches,submittedTriangles,maxPerBatch,pageUploads,cap:p.cap,profile:p.pass};
+  return {spruceCards,spruceCardTriangles,activeNear:tileTiers[0],tiles:cells.size,tileTiers,tiers,drawBatches,submittedTriangles,maxPerBatch,pageUploads,instanceWrites,cap:p.cap,profile:p.pass};
  }
  return {
   get stats(){return {...stats};},
@@ -192,7 +225,7 @@ export function mountBatchedFoliage(root,rows,material,pass=5){
     const tier=chooseFoliageTier(Math.hypot(c.x-x,c.z-z),c.level,p);
     if(tier!==c.level){c.level=tier;changed=true;}
    }
-   if(changed)Object.assign(stats,rebuild());
+   if(changed){const next=rebuild();stats.rebuilds++;stats.uploadsTotal+=next.pageUploads;stats.writesTotal+=next.instanceWrites;Object.assign(stats,next);}
   },
   dispose(){
    for(const mesh of group.children)mesh.dispose();

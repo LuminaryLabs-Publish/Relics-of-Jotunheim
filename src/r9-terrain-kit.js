@@ -1,5 +1,5 @@
 // Absolute-coordinate ground fields. No per-chunk reseeding and no physics-solver claim.
-import {octaveNoise} from './kit-noise.js';
+import {octaveNoise,rotatedOctaveNoise} from './kit-noise.js';
 export const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 export const smooth=(a,b,n)=>{const t=clamp((n-a)/(b-a));return t*t*(3-2*t);};
 export const blend=(a,b,t)=>a+(b-a)*t;
@@ -27,7 +27,7 @@ export function createTerrainKit(seed,profile){
   return 4.5+profile.hills*f+2.1*plate+(profile.uplift??0)*smooth(-.35,.65,plate)
     +(profile.ridge??0)*Math.pow(ridge,4)
     +(profile.rough??0)*fine*(.5+Math.abs(f))
-    +(profile.gravel??0)*n(5,x*.31,z*.29,2);
+    +(profile.gravel??0)*(.60*n(5,x*.31,z*.29,2)+.18*rotatedOctaveNoise(seed^1193,x*.23,z*.27,2));
  }
  function derive(x,z,land,river){
   const w=river.width,d=river.distance,rr=d/w;

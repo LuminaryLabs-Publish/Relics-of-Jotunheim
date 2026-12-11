@@ -15,7 +15,12 @@ export function groundSite(p,region,{G,trailDistance,occupied}){
     Math.hypot(p.x,p.z)<9+p.radius||dist<p.radius+.72||
     !region.sites.every(s=>Math.hypot(s.x-p.x,s.z-p.z)>4.6+p.radius)||
     !noOverlap(p,occupied))return null;
- const depth=footDepth(p,G), heightSamples=[G(p.x-.6,p.z),G(p.x+.6,p.z),G(p.x,p.z-.6),G(p.x,p.z+.6)];
+ // Include diagonals of the actual small contact pad: cardinal-only probes
+ // miss convex bumps oriented 45° to the trail.
+ const pad=Math.min(.60,Math.max(.1,p.radius*.38));
+ const heightSamples=[G(p.x,p.z)];
+ for(let i=0;i<8;i++){const yaw=i*Math.PI/4;heightSamples.push(G(p.x+pad*Math.cos(yaw),p.z+pad*Math.sin(yaw)));}
+ const depth=footDepth(p,G);
  if(depth>.15*p.scale||Math.max(...heightSamples)-Math.min(...heightSamples)>.57)return null;
  return {...p,y:G(p.x,p.z)-depth,depth,trailMargin:dist-p.radius};
 }

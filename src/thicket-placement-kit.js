@@ -59,7 +59,8 @@ export function thicketTravel(region,layout){
   if(snag<.03)return 1;
   const edge=trailEdge(x,z,region.routes);
   if(edge<.12)return 1;
-  const natural=clamp((edge-.12)/.97,0,1);
+  // Zero derivative on both sides keeps speed changes from kicking the camera.
+  const shoulder=clamp((edge-.12)/.97,0,1),natural=shoulder*shoulder*(3-2*shoulder);
   return 1-natural*(1-Math.max(.15,Math.exp(-snag*1.16)));
  };
 }

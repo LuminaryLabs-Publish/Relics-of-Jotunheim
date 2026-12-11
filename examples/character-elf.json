@@ -1,0 +1,5 @@
+{
+ "schema":"luminary.character/1","seed":93,"lineage":"elf","build":"athletic",
+ "skin":"ebony","hair":"braid","hairColor":"silver","eyes":"hazel","outfit":"warden",
+ "axes":{"height":1.84,"jaw":0.91,"nose":1.15}
+}

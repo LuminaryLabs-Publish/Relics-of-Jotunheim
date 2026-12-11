@@ -10,6 +10,12 @@ export function octaveNoise(seed,x,y,octaves=4){
  }
  return sum/weight;
 }
+// Decouple fine relief from world-aligned noise cells while preserving absolute
+// coordinates, seed stability, and all existing public recipe outputs.
+export function rotatedOctaveNoise(seed,x,z,octaves=3){
+ const c=.819152044289,s=.573576436351;
+ return octaveNoise(seed,c*x-s*z+5.17,s*x+c*z-8.39,octaves);
+}
 export const spruceControls={octaves:[1,6,4,1],shape:[0,1,.78,.01],roughness:[0,1,.56,.01],snow:[0,1,.46,.01]};
 export function spruceSettings(input={}){
  return Object.fromEntries(Object.entries(spruceControls).map(([k,[a,b,d,step]])=>{

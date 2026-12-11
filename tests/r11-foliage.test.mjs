@@ -78,13 +78,18 @@ test('all profiles honor budgets; usable tiers, cutoffs, and camera moves do not
   const bundle=new T.Matrix4();const inst=root.children[0].children[0]; inst.getMatrixAt(0,bundle);
   const revision=inst.instanceMatrix.version;batch.view(.001,.001);
   assert.equal(inst.instanceMatrix.version,revision);
+  assert.equal(batch.stats.rebuilds,s.rebuilds);assert.equal(batch.stats.uploadsTotal,s.uploadsTotal);assert.equal(batch.stats.writesTotal,s.writesTotal);
   const pose=new T.Vector3().setFromMatrixPosition(bundle);
   assert(rows.some(row=>Math.hypot(pose.x-row.x,pose.y-row.y,pose.z-row.z)<.00001));
   batch.view(1000,-1000);assert.equal(batch.stats.drawBatches,0);
   batch.view(0,0);
   assert.equal(batch.stats.tiers.reduce((a,b)=>a+b),rows.length);
   // Re-entry wears the opposite side of the hysteresis band until the view moves inward.
-  if(pass<4)assert.deepEqual(batch.stats,s);
+  const {rebuilds,uploadsTotal,writesTotal,instanceWrites,...spatial}=batch.stats,{rebuilds:initialBuilds,uploadsTotal:initialUploads,writesTotal:initialWrites,instanceWrites:initialInstanceWrites,...initialSpatial}=s;
+  assert.equal(rebuilds,initialBuilds+2);
+  assert.equal(uploadsTotal,initialUploads+batch.stats.pageUploads);
+  assert.ok(writesTotal>=initialWrites+instanceWrites);assert.ok(initialInstanceWrites>0);
+  if(pass<4)assert.deepEqual(spatial,initialSpatial);
   else assert(batch.stats.submittedTriangles<=s.submittedTriangles);
   batch.dispose();assert.equal(root.children.length,0);material.dispose();
  }

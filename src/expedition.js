@@ -1,3 +1,8 @@
+import {mountSettlementKit} from './settlement-kit/index.js';
+import {surfaceMaterial as baselineSurface,mountGrass as baselineGrass} from './r13-surface-baseline.js';
+import {fittedEnemyGeometry} from './r14-fitted-mesh.js';
+import {mountR13WorldRoute} from './r13-world-route.js';
+import {createCameraPropClearance} from './r12-camera-props.js';
 import {createRoadHome} from './r10-road-home.js';
 import {mountTrailSigns} from './r10-trail-sign-kit.js';
 import {createR9Stream} from './r9-world-stream.js';
@@ -13,7 +18,7 @@ const sampleHeight=(t,x,z)=>{
  const gx=g(x),gz=g(z),i=Math.floor(gx),j=Math.floor(gz),u=gx-i,v=gz-j,a=j*n+i,h=t.v;
  return u+v<=1?h[a]+(h[a+1]-h[a])*u+(h[a+n]-h[a])*v:h[a+n+1]+(h[a+n]-h[a+n+1])*(1-u)+(h[a+1]-h[a+n+1])*(1-v);
 };
-function terrainMesh(t,colors,trail,vegetation){
+function terrainMesh(t,colors,trail,vegetation,surface=surfaceMaterial){
  const pos=[],rgb=[],snow=new T.Color(colors[2]),base=new T.Color(colors[0]),mid=new T.Color(colors[1]);
  for(let j=0;j<=t.seg;j++)for(let i=0;i<=t.seg;i++){
   const x=i*3-t.lim,z=j*3-t.lim,h=t.v[j*(t.seg+1)+i];pos.push(x,h,z);
@@ -22,7 +27,7 @@ function terrainMesh(t,colors,trail,vegetation){
   const c=base.clone().lerp(mid,s*.72).lerp(snow,T.MathUtils.clamp(.12+.49*Math.max(0,h/3)-(t.slopeTint??0)*slope*5,0,.84));if(vegetation)c.multiplyScalar(.73+.27*vegetation(x,z));rgb.push(c.r,c.g,c.b);
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));g.setIndex(t.idx);if(t.normals)g.setAttribute('normal',new T.Float32BufferAttribute(t.normals.flat(),3));else g.computeVertexNormals();
- const m=new T.Mesh(g,surfaceMaterial({kind:'ground',color:'#ffffff',vertexColors:true,trail,lim:t.lim}));m.receiveShadow=true;return m;
+ const m=new T.Mesh(g,surface({kind:'ground',color:'#ffffff',vertexColors:true,trail,lim:t.lim}));m.receiveShadow=true;return m;
 }
 const parts={
  boulder:[['rock',[0,.5,0],[1.2,.67,.96]]],
@@ -35,7 +40,7 @@ const parts={
  'stone-arch':[['stone',[-.82,1.12,0],[.6,2.24,.81]],['stone',[.82,1.12,0],[.6,2.24,.81]],['stone',[0,2.4,0],[2.31,.47,.86]]]
 };
 function instantiate(region,root,G){
- const batches=new Map(), tmp=new T.Object3D(), Y=new T.Vector3(0,1,0);
+ const batches=new Map(), solid=[], tmp=new T.Object3D(), Y=new T.Vector3(0,1,0);
  for(const p of region.props)if(p.kind!=='pine')for(const [type,local,scale] of parts[p.kind]){
   const key=[type,p.style??0,p.accent??'plain',Math.hypot(p.x,p.z)<43?'near':'far'].join('/');
   if(!batches.has(key))batches.set(key,[]);
@@ -70,7 +75,9 @@ function instantiate(region,root,G){
   }
   const mesh=new T.InstancedMesh(geometry,material,poses.length);
   poses.forEach((x,i)=>mesh.setMatrixAt(i,x));mesh.castShadow=range==='near'&&type!=='amber';mesh.receiveShadow=true;root.add(mesh);
+  if(type==='rock'||type==='stone'||type==='ice')solid.push(mesh);
  }
+ return solid;
 }
 function pathMesh(route,G,root){
  const points=route.points;
@@ -109,7 +116,7 @@ function magicSystem(root,recipes){
  }
  return {cast,step};
 }
-export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun,worldPass=10,renderPass=5,renderTier='balanced'}){
+export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun,worldPass=10,renderPass=5,renderTier='balanced',r14Pass=5,modelSeed,captureBudget=false}){
  const region=data.regions[chapter];if(!region)throw Error('Unknown chapter');
  const root=new T.Group();scene.add(root);
  const G=(x,z)=>sampleHeight(region.terrain,x,z);
@@ -122,20 +129,22 @@ export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun
  sun.shadow.camera.updateProjectionMatrix();
  if(light.tone==='aces'){renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=light.exposure;}
  const rim=new T.DirectionalLight(light.rimColor,light.rim);rim.position.set(-light.key[0],11,-light.key[2]);root.add(rim);
- const [patch, thicket]=await Promise.all([expeditionPatch(region.id),mountThicket(root,region,{pass:renderPass||1})]);thicket.view(0,0);
- const terrain=terrainMesh(region.terrain,region.colors,buildTrailMask(region),thicket.trees?thicket.travel:null);root.add(terrain);
- const grasses=mountGrass(root,region.grass),spruces=await mountSpruces(root,region,G,patch.spruce);
- const r7Counts=mountR7Landmarks(root,patch,region,{pass:renderPass||1});
+ const [patch, thicket]=await Promise.all([expeditionPatch(region.id),mountThicket(root,region,{pass:renderPass||1,distantCards:r14Pass>=3,captureBudget})]);thicket.view(0,0);
+ const terrain=terrainMesh(region.terrain,region.colors,buildTrailMask(region),thicket.trees?thicket.travel:null,r14Pass>=2?surfaceMaterial:baselineSurface);root.add(terrain);
+ const grasses=(r14Pass>=2?mountGrass:baselineGrass)(root,region.grass,{routes:region.routes,quality:renderTier}),spruces=await mountSpruces(root,region,G,patch.spruce,{distantCards:r14Pass>=3});
+ const r7Counts=mountR7Landmarks(root,patch,region,{pass:renderPass||1,modelSeed});
  const skyline=root.children.filter(m=>m.name.startsWith('R7 skyline '));
- const worldStream=createR9Stream({root,region,authoredHeight:G,seed:(data.seed??90121)+chapter*109,pass:worldPass,streamPass:renderPass,waterQuality:renderTier});
+ const worldStream=createR9Stream({root,region,authoredHeight:G,seed:(data.seed??90121)+chapter*109,pass:worldPass,streamPass:renderPass,waterQuality:renderTier,longPass:r14Pass>=2?r14Pass:0});
  worldStream.update(0,0);
+ const routeSurvey=mountR13WorldRoute({root,region,world:worldStream,chapter,seed:(data.seed??90121)+chapter*109});
+ const camp=mountSettlementKit({root,host,seed:data.seed??90121,sampleHeight:(x,z)=>worldStream.at(x,z).height,visible:chapter===0,routes:region.routes,runeSites:region.sites});
  const roadHome=worldPass>=10?createRoadHome(region,worldStream):null;
  const signs=roadHome?mountTrailSigns(root,roadHome,worldStream):null;
  const travel=(x,z)=>Math.min(thicket.travel(x,z),worldStream.travel(x,z));
- instantiate(region,root,G);
- const pedGeo=new T.CylinderGeometry(.93,1.24,.83,8), runeGeo=new T.TorusGeometry(.57,.058,8,28), rocks=region.sites.map((s,i)=>{
+ const propClearance=createCameraPropClearance(T,instantiate(region,root,G));
+ const pedGeo=fittedEnemyGeometry('plate','torso.chest-shape'), runeGeo=new T.TorusGeometry(.57,.058,8,28), rocks=region.sites.map((s,i)=>{
   pathMesh(region.routes[i],G,root);const h=G(s.x,s.z),post=new T.Mesh(pedGeo,mat(region.colors[0]));
-  post.position.set(s.x,h+.42,s.z);post.castShadow=true;post.receiveShadow=true;root.add(post);
+  post.scale.set(1.22,.83,1.05);post.rotation.y=i*2.39;post.position.set(s.x,h+.42,s.z);post.castShadow=true;post.receiveShadow=true;root.add(post);
   const color=new T.Color().setHSL(s.color/360,.71,.67);
   const markerGeometry=s.marker==='needle'?new T.OctahedronGeometry(.57,0):s.marker==='split-ring'?new T.TorusGeometry(.59,.052,7,24,Math.PI*1.6):runeGeo;
   const rune=new T.Mesh(markerGeometry,new T.MeshBasicMaterial({color}));rune.position.set(s.x,h+1.51,s.z);root.add(rune);
@@ -152,38 +161,55 @@ export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun
  const msg=document.createElement('p');hud.append(msg);
  const hint=document.createElement('small');hint.textContent='E use rune · G echo · H route to camp';hud.append(hint);
  const home=document.createElement('p');home.hidden=true;home.style.color='#aee2db';home.style.fontWeight='600';hud.append(home);
+ const distanceHud=document.createElement('p');distanceHud.style.cssText='margin:.55em 0;color:#acddd5';if(r14Pass>=2)hud.append(distanceHud);
+ const survey=document.createElement('p');survey.style.cssText='margin:.65em 0;color:#d0ddd6';hud.append(survey);
  hud.dataset.signs=String(signs?.total??0);let showHome=false,cue='';
  const select=document.createElement('select');select.setAttribute('aria-label','Expedition region');
  for(const [i,r] of data.regions.entries())select.add(new Option(r.label,String(i),i===chapter,i===chapter));
  select.onchange=()=>{let u=new URL(location.href);u.searchParams.set('expedition',select.value);location.assign(u);};hud.append(document.createElement('br'),select);
- let since=0,lastFx=-1,chargeTime=0,active=null,resonant=null;
+ let since=0,lastLong=-Infinity,lastFx=-1,chargeTime=0,active=null,resonant=null,guideUntil=-1,revealUntil=-1;
  return {
-  hud,terrain,thicket,worldStream,travel,
-  cameraMeshes:()=>[terrain,...worldStream.cameraMeshes()],
+  hud,terrain,thicket,worldStream,travel,propClearance,camp,huntCamp:roadHome?.camp,
+  enemyExclusions:()=>[...(chapter===0?[{x:0,z:-5,radius:15}]:[]),...region.sites,...(routeSurvey.spec?.stations??[]).map(p=>({...p,radius:4})),...(routeSurvey.state()?.active?[{...routeSurvey.state().active,radius:4}]:[])],
+  grassView:(x,z)=>grasses.view?.(x,z),
+  cameraMeshes:()=>[terrain,...worldStream.cameraMeshes(),...camp.meshObjects],
   sample(x,z){
    const at=worldStream.at,s=at(x,z),e=.07,y=s.height,
     dx=(at(x+e,z).height-at(x-e,z).height)/(2*e),dz=(at(x,z+e).height-at(x,z-e).height)/(2*e),m=Math.hypot(dx,1,dz);
    return {groundHeight:y,normal:{x:-dx/m,y:1/m,z:-dz/m},surface:{traction:s.wet&&!s.bridge?.58:.9,stability:.96,impactHardness:s.wet&&!s.bridge?.30:.57}};
   },
   update(s,dt,pressed,keys,observer=null){
+   if(!observer){
+    camp.update(s,dt,pressed);
+    if(pressed.has('g')&&camp.active()==='waylight')guideUntil=since+9;
+    if(pressed.has('g')&&camp.active()==='stormglass')revealUntil=since+9;
+   }
    if(roadHome){
-    if(pressed.has('h')){pressed.delete('h');showHome=!showHome;home.hidden=!showHome;cue='';}
-    if(showHome){const nav=roadHome.routeState(s.x,s.z);
+    if(pressed.has('h')){pressed.delete('h');showHome=!showHome;cue='';}
+    const homeActive=showHome||since<guideUntil;home.hidden=!homeActive;
+    if(homeActive){const nav=roadHome.routeState(s.x,s.z);
      signs.showTarget(nav.status==='arrived'?null:nav.next);
      const text=nav.status==='arrived'?'Back at camp':nav.status==='rejoin'?'Rejoin '+nav.next.role+' · '+nav.remaining+' m':
       (nav.status==='cross'?'Cross toward camp':'Follow camp markers')+' · '+(nav.station?.role??nav.next.role)+' · '+nav.remaining+' m';
      if(text!==cue){cue=text;home.textContent=text;hud.dataset.home=JSON.stringify(nav);}
     }else {signs.showTarget(null);if(hud.dataset.home)delete hud.dataset.home;}
    }
+   routeSurvey.update(s,dt,pressed,keys);
+   const progress=routeSurvey.state();
+   if(progress){const label=progress.label+' · '+progress.completed+'/'+progress.total+' · '+progress.status;if(survey.textContent!==label)survey.textContent=label;const receipt=JSON.stringify(progress);if(hud.dataset.survey!==receipt)hud.dataset.survey=receipt;}
+   if(r14Pass>=2&&worldStream.longRouteState&&since-lastLong>=.16){lastLong=since;const long=worldStream.longRouteState(s.x,s.z,{home:showHome});if(long){const {district,active,traveled}=long;const label=(district?.label??district?.name??(typeof district==='string'?district:'Wilds'))+' · '+(Math.max(0,traveled??0)/1000).toFixed(2)+' km'+(active?' · '+active.label+(long.distance!=null?' ('+long.distance+' m)':''):'');if(label!==distanceHud.textContent)distanceHud.textContent=label;const value=JSON.stringify(long);if(value!==hud.dataset.longRoute)hud.dataset.longRoute=value;}}
    since+=dt;worldStream.update(observer?.x??s.x,observer?.z??s.z,{delta:dt});
    for(const mesh of skyline)mesh.visible=Math.max(Math.abs(observer?.x??s.x),Math.abs(observer?.z??s.z))<76;
    hud.dataset.world=JSON.stringify(worldStream.stats());hud.dataset.wild=s.z<-region.terrain.lim||s.z>region.terrain.lim||Math.abs(s.x)>region.terrain.lim?'wilds':'authored';
-   thicket.view(observer?.x??s.x,observer?.z??s.z);hud.dataset.brush=thicket.travel(s.x,s.z).toFixed(3);grasses.tick(since);spruces.tick(since,dt);hud.dataset.spruceNear=String(spruces.detail());let nearest=null,dist=Infinity;
+   thicket.view(observer?.x??s.x,observer?.z??s.z);hud.dataset.brush=thicket.travel(s.x,s.z).toFixed(3);grasses.tick(since,observer?.x??s.x,observer?.z??s.z);spruces.tick(since,dt);hud.dataset.spruceNear=String(spruces.detail());let nearest=null,dist=Infinity;
    for(const [i,m] of rocks.entries()){
     const r=region.sites[i],found=collected.has(r.id);m.rune.visible=!found;m.beam.visible=!found;m.pool.visible=!found;m.rune.rotation.y=since*.86;
     if(found)continue;let d=Math.hypot(s.x-r.x,s.z-r.z);if(d<dist){dist=d;nearest=r;}
    }
    const within=nearest&&dist<nearest.radius;
+   const runeEcho=nearest&&since<revealUntil?nearest.name+' · '+Math.round(dist)+' m':null;
+   if(runeEcho)hud.dataset.runeEcho=runeEcho;
+   else if(hud.dataset.runeEcho)delete hud.dataset.runeEcho;
    if(!within||active!==nearest.id){chargeTime=0;active=within?nearest.id:null;}
    if(pressed.has('g')){lastFx=spells.cast(s);if(within&&nearest.mode==='echo')resonant=nearest.id;}
    if(within&&nearest.mode==='attune')chargeTime=keys.has('e')?chargeTime+dt:0;
@@ -193,7 +219,7 @@ export async function mountExpedition({scene,host,data,chapter,renderer,hemi,sun
    }
    spells.step(dt);
    const use=within?(nearest.mode==='attune'?'Hold E to attune '+Math.round(Math.min(1,chargeTime/nearest.charge)*100)+'%':nearest.mode==='echo'&&resonant!==nearest.id?'G to resonate':'E to claim'):(nearest?Math.round(dist)+' m to '+nearest.name:'Region surveyed');
-   const content=collected.size+'/'+region.sites.length+' runes · '+use+(lastFx>=0?' · echo '+(lastFx+1):'');
+   const content=collected.size+'/'+region.sites.length+' runes · '+use+(lastFx>=0?' · echo '+(lastFx+1):'')+(runeEcho?' · Stormglass reveals '+runeEcho:'');
    if(msg.textContent!==content)msg.textContent=content;
    hud.dataset.position=[s.x,s.y,s.z].map(v=>v.toFixed(3)).join(',');hud.dataset.collected=collected.size;hud.dataset.effect=lastFx;hud.dataset.nearMode=within?nearest.mode:'';
   }

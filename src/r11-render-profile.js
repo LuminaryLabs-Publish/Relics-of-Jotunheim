@@ -12,3 +12,13 @@ export function projectCloudAt(x,y,z,dx,dy,dz,altitude=48){
  const h=Math.max(0,altitude-y)/Math.max(.085,dy);return [x+h*dx,z+h*dz];
 }
 export function snappedShadowAnchor(x,z,size=10){return [Math.round(x/size)*size,Math.round(z/size)*size];}
+
+// Cost budgets are explicit, not aliases for the same full-resolution post-process.
+// Lower tier preserves the same world lighting but omits contact taps and fine
+// aerosol detail. High remains available for visual review and capture.
+export function r12VolumeBudget(quality='balanced', pass=5) {
+ const p=r11RenderProfile(pass);
+ if(quality==='low')return {steps:9,scale:.28,maxWidth:800,distance:Math.min(104,p.distance),detail:0,contact:0};
+ if(quality==='high')return {steps:24,scale:.55,maxWidth:1600,distance:p.distance,detail:1,contact:p.occlusion};
+ return {steps:p.steps,scale:p.scale,maxWidth:1280,distance:p.distance,detail:1,contact:p.occlusion};
+}

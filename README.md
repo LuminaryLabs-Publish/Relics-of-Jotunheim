@@ -1,5 +1,7 @@
 # Relics of Jotunheim
 
+**R12 sandbox build:** Run `node serve-preview.mjs` to serve the included browser build without installing packages. The printed link opens Hymir’s Hall; add `&volume=low` if you want cheaper rendering with volumetric light still enabled. Use the region selector to visit Giant Highlands and its alternate route, or start at `/?expedition=1`. The bare root still opens the combat arena. See [R12 results](docs/R12-RESULTS.md) for what changed and what was actually tested.
+
 **Development preview** of the NexusEngine-backed third-person game. Current playable test scene: an arena with a rigged, animated fighter, one training dummy, a simple chasing rival, basic melee damage/blocking, a collectible victory relic, camera-relative locomotion and a fixed visual-only center dot. The full *Hymir's Pursuit* match/scenario, robust combat physics, animation-driven enemy AI, and Quest/Android builds are **not implemented**.
 
 ## ROJ-0011 runtime cutover
@@ -90,3 +92,11 @@ R9 adds ray-marched light and streamed wilderness beyond the authored routes. Se
 Press **H** in R10 for optional campward guidance. See [Road Home](docs/R10-ROAD-HOME.md) and the [R10 pass plan](docs/R10-RETURN-ROUTE-PLAN.md).
 
 R11: [playable build and visual verification](docs/R11-RESULTS.md).
+
+## R13 sandbox pass
+
+Start the included build with `node serve-preview.mjs`. Open the printed expedition URL. See [Hunts and Horizons](docs/R13-RESULTS.md) for camp trials, six survey routes, the Enemy Foundry and verification details.
+
+## R14 · The Long Road
+
+Open the URL from `node serve-preview.mjs`. Follow the marked trail beyond the original expedition edge. H changes the waystone guidance toward camp. Wild rivals are optional; stay on the road to pass. See [R14 results](docs/R14-RESULTS.md) for the five builds and exact checks.

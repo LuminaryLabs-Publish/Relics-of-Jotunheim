@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Character Foundry · Relics of Jotunheim</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#101519;color:#e8e6dd;--edge:#3a4b4b;--accent:#b9d7c8;--sub:#a3aaa5;}*{box-sizing:border-box}body{margin:0}a{color:var(--accent)}header,main{max-width:1440px;margin:auto;padding:22px 26px}header{padding-bottom:8px}h1{margin:.08em 0;font-size:clamp(28px,5.5vw,63px);letter-spacing:-.055em}p{color:var(--sub);margin:.46em 0 .8em;line-height:1.55}.tag{color:#acd2c0;font-size:11px;text-transform:uppercase;letter-spacing:.22em;font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,340px);gap:17px}.viewer,aside{border:1px solid var(--edge);background:#182126;border-radius:12px;overflow:hidden}.stage{min-height:410px;height:61vh;max-height:735px;position:relative;}canvas{display:block;width:100%;height:100%;touch-action:none}.bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:10px 12px;border-top:1px solid var(--edge)}aside{padding:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#c5c9c4}button,input,select{font:inherit;color:#e7ebe5;border:1px solid #526260;background:#273538;border-radius:6px;padding:7px 9px;min-width:0}button{cursor:pointer}button:hover{background:#41514d}button[aria-pressed=true]{background:#527161;color:white}button.prominent{border-color:#8ea991;background:#45634f}button:disabled{opacity:.5;cursor:wait}input[type=range]{padding:2px 0 0;width:100%;accent-color:#91bca3}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}summary{cursor:pointer;margin:3px 0 12px}summary strong{color:#f1eee5}small{color:var(--sub)}output{margin-left:auto;color:#b0b9b0;font-size:12px}aside p{font-size:12px}.export{display:flex;gap:7px;flex-wrap:wrap}.hidden{display:none}
+@media(max-width:860px){header,main{padding:14px}.layout{grid-template-columns:1fr}.stage{min-height:295px;height:47vh}}
+</style></head><body>
+<header><a href="./enemy-foundry.html">← Relics model library</a><p class="tag">Relics of Jotunheim · Adult Character Kit</p><h1>Character Foundry</h1><p>Build and replay a character. Choose a fictional lineage, then set the body, face, complexion, and styling independently.</p></header>
+<main class="layout"><section class="viewer"><div class="stage" id="stage"></div><div class="bar">
+<button id="lineup" type="button" aria-pressed="false">Compare lineages</button><button id="builds" type="button" aria-pressed="false">Compare builds</button><button id="ages" type="button" aria-pressed="false">Compare ages</button><button id="solo" type="button" aria-pressed="true">One character</button><button id="head" type="button" aria-pressed="false">Face close-up</button>
+<label>Motion<select id="motion"><option value="idle">Idle</option><option value="walk">Walk</option><option value="run">Run</option><option value="sprint">Sprint</option><option value="block">Guard</option><option value="light_attack">Strike</option><option value="dodge">Dodge</option><option value="jump">Jump</option><option value="land">Land</option></select></label><output id="status" aria-live="polite"></output>
+</div></section>
+<aside><div class="pair">
+<label>Seed<input id="seed" type="number" step="1" min="0" max="4294967295" value="29"></label>
+<label>Fantasy lineage<select id="lineage"></select></label>
+<label>Proportion model<select id="proportionModel"></select></label>
+<label>Age (years)<input id="age" type="number" min="20" max="90" step="any" value="20" required></label>
+<label>Body profile<select id="build"></select></label>
+<label>Skin tone<select id="skin"></select></label>
+<label>Hair style<select id="hair"></select></label>
+<label>Hair color<select id="hairColor"></select></label>
+<label>Eyes<select id="eyes"></select></label>
+<label>Clothing<select id="outfit"></select></label>
+</div>
+<div class="export"><button id="generate" class="prominent">Generate from seed</button><button id="next">Next seed</button></div>
+<p>Age changes the same character’s adult proportions, posture, face and hair. Seed rebuilds the underlying identity. Fictional lineages use human-equivalent years. Drag to orbit.</p>
+<details id="hairControls"><summary><strong>Hair sculpt</strong> · seeded by default</summary><div id="hair-axes" class="pair controls"></div><p><button type="button" id="reset-hair-axes">Use seeded hair settings</button></p></details>
+<details open><summary><strong>Shape controls</strong> · body and face</summary><div id="axes" class="pair controls"></div></details>
+<div class="export"><button id="exportModel">Export skinned GLB</button><button id="exportRecipe">Save recipe</button><button id="importRecipe">Load recipe</button><input id="recipeFile" type="file" accept="application/json,.json" class="hidden"></div>
+<p><a id="play" href="./?expedition=0">Try this character in Relics</a></p><small id="notice" aria-live="polite"></small>
+</aside></main><script type="module" src="/src/r17-character-foundry.js"></script></body></html>

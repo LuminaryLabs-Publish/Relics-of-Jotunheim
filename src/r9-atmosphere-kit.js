@@ -34,3 +34,27 @@ export function integrateOpticalColumn(densities,interval){
  for(const density of densities){const next=Math.exp(-Math.max(0,density)*Math.max(0,interval));scatter+=transmit*(1-next);transmit*=next;}
  return {transmit,scatter};
 }
+
+// Trim the light-grey veil instead of tinting or darkening the finished image.
+// Regional distance/near-clear remain separate from geometric visibility.
+const regionalReadability=[
+ {density:.90,height:1.09,extension:2.9,ambient:.25},
+ {density:.87,height:1.06,extension:3.0,ambient:.26},
+ {density:.83,height:1.04,extension:3.3,ambient:.27},
+ {density:.89,height:1.09,extension:3.0,ambient:.25},
+ {density:.86,height:1.10,extension:3.2,ambient:.27},
+ {density:.91,height:1.03,extension:3.0,ambient:.24}
+];
+export function routeReadability(region=0){
+ return {...(regionalReadability[region]??regionalReadability[0])};
+}
+
+// A review-only generation lane. Default and previous optical budgets remain unchanged.
+export const cinematicPass=value=>Math.max(0,Math.min(3,Math.floor(Number(value)||0)));
+export function cinematicRoute(region=0,edition=0){
+ const p=cinematicPass(edition),base=routeReadability(region);
+ if(!p)return {...base,edition:0,bankHeight:0,bankWidth:1};
+ const authored=[[1.4,2.9],[1.8,3.5],[1.3,2.8],[1.6,2.6],[2.1,3.7],[1.5,2.4]];
+ const [bankHeight,bankWidth]=authored[region]??authored[0];
+ return {...base,edition:p,density:base.density*(p<3?.98:.93),extension:base.extension+(p>=3?.65:.30),ambient:base.ambient*(p>=3?.89:.98),bankHeight,bankWidth};
+}

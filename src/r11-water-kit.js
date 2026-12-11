@@ -10,6 +10,9 @@ const smooth = (lo, hi, v) => {
   const u = clamp((v - lo) / (hi - lo), 0, 1);
   return u * u * (3 - 2 * u);
 };
+// Wavelength-dependent low pass. Near crossings retain all useful bands;
+ // distance and pixel footprint suppress subpixel highlights in motion.
+const fadeBand=(phaseFootprint)=>1-smooth(.52,2.35,phaseFootprint);
 const modPhase = v => ((v % TAU) + TAU) % TAU;
 const QUALITY = Object.freeze({ low: 2, balanced: 4, high: 5 });
 const PASSES = Object.freeze([
@@ -50,7 +53,7 @@ export function inspectR11Water({ x, z, depth = SHALLOW, time = 0, footprint = 0
   let virtualHeight = 0, gx = 0, gz = 0;
   for (const band of profile.bands) {
     const phase = band.x * x + band.z * z - modPhase(band.rate * time) + band.offset;
-    const aa = profile.filter ? 1 - smooth(.7, 3.1, Math.max(0, footprint) * Math.hypot(band.x, band.z)) : 1;
+    const aa = profile.filter ? fadeBand(Math.max(0, footprint) * Math.hypot(band.x, band.z)) : 1;
     virtualHeight += aa * band.amplitude * Math.sin(phase);
     const slope = aa * band.amplitude * Math.cos(phase);
     gx += slope * band.x; gz += slope * band.z;
@@ -90,7 +93,7 @@ export function createR11WaterKit({ depthAttribute = false, ...options } = {}) {
     const calculations = profile.bands.map(({ x, z, amplitude, offset }, i) => `
       vec2 k${i} = vec2(${decimal(x)}, ${decimal(z)});
       float a${i} = dot(k${i}, vR11WaterXZ) - r11WaterPhase${i} + ${decimal(offset)};
-      float w${i} = ${profile.filter ? `1.0 - smoothstep(0.7, 3.1, fwidth(a${i}))` : '1.0'};
+      float w${i} = ${profile.filter ? `1.0 - smoothstep(0.52, 2.35, fwidth(a${i}))` : '1.0'};
       r11Wave += w${i} * ${decimal(amplitude)} * sin(a${i});
       r11Gradient += w${i} * ${decimal(amplitude)} * cos(a${i}) * k${i};
     `).join('');
@@ -108,12 +111,15 @@ export function createR11WaterKit({ depthAttribute = false, ...options } = {}) {
         float r11Bank = ${profile.bank ? 'smoothstep(0.005, 0.26, vR11RiverDepth)' : '1.0'};
         float r11DepthMix = ${profile.bank ? 'smoothstep(0.02, 0.84, vR11RiverDepth)' : '1.0'};
         r11Gradient *= r11Bank * min(1.0, ${decimal(SLOPE_LIMIT)} / max(0.0001, length(r11Gradient)));
+        // Filter glint contrast separately from the underlying broad wave motion.
+        float r11DetailEnvelope = 1.0 - smoothstep(12.0, 48.0, length(vViewPosition));
         float r11Glint = clamp(r11Wave * 22.0, -1.0, 1.0) * r11Bank;
-        diffuseColor.rgb *= mix(r11WaterShallow, r11WaterDeep, r11DepthMix) * (1.0 + 0.18 * r11Glint);
-        ${profile.pass === 5 ? `float r11Riffle = smoothstep(0.24, 0.78, r11Glint) * (1.0 - r11DepthMix) * 0.18;
+        float r11Shimmer = r11Glint * mix(0.36, 1.0, r11DetailEnvelope);
+        diffuseColor.rgb *= mix(r11WaterShallow, r11WaterDeep, r11DepthMix) * (1.0 + 0.18 * r11Shimmer);
+        ${profile.pass === 5 ? `float r11Riffle = smoothstep(0.17, 0.70, r11Shimmer) * (1.0 - r11DepthMix) * (1.0 - smoothstep(9.0, 34.0, length(vViewPosition))) * 0.31;
         diffuseColor.rgb = mix(diffuseColor.rgb, r11WaterShallow * 1.65, r11Riffle);` : ''}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        ${profile.light ? 'roughnessFactor = mix(0.53, 0.26, r11DepthMix) + r11Glint * 0.055;' : ''}`)
+        ${profile.light ? 'roughnessFactor = mix(0.53, 0.28 + (1.0-r11DetailEnvelope)*0.10, r11DepthMix) + r11Shimmer * 0.035;' : ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         ${profile.light ? `vec3 r11WaterBump = mat3(viewMatrix) * vec3(-r11Gradient.x, 0.0, -r11Gradient.y);
         normal = normalize(normal + (gl_FrontFacing ? r11WaterBump : -r11WaterBump));` : ''}`);

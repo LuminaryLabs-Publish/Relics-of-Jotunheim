@@ -38,7 +38,9 @@ export function createRiverKit(seed,profile){
   const ratio=distance/width;
   const bed=waterHeight-depth+depth*Math.pow(Math.min(1.8,ratio),1.47)+bar+micro;
   const valley=profile.valley+(profile.floodplain??0)*smooth(-.2,.6,section);
-  return {band,center:c,distance,width,waterHeight,bed,valley,slope,ratio,bar};
+  // Same smoothed shoulder extent for the road approach and the wet-edge sampler.
+  const edgeWidth=width*1.07;
+  return {band,center:c,distance,width,waterHeight,bed,valley,slope,ratio,bar,edgeWidth};
  }
  return {center,section,period:PERIOD};
 }

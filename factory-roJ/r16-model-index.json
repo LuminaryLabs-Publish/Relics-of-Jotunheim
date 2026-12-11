@@ -1,0 +1,786 @@
+{
+  "revision": "R16",
+  "seedContract": "Integer 0–4294967295. Character seed 0 keeps the exact original. The environment review shelf previews seeds independently; seeded game only varies the explicitly integrated models and preserves placements.",
+  "entries": [
+    {
+      "id": "playable-fighter",
+      "modelClass": "player",
+      "kind": "humanoid",
+      "build": "createArticulatedFighter({seed})",
+      "mesh": "continuous skinned surface; fitted separate eyes",
+      "finish": "vertex-color dielectric PBR shader; not a new texture bake",
+      "proof": "100 actual builds; proportional 22-joint bind and IK"
+    },
+    {
+      "id": "hearth-votary",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bench-wall",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "trench-cup",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "candle-reeve",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "beam-rat",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "clapper-runner",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "mead-wheel",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "feast-cutter",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "oath-notary",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "scree-breaker",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "salt-ridge",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "saddle-minder",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "needle-ledge",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "flint-miller",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "goat-steps",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "quarry-cantor",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "avalanche-kin",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "cairn-herald",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "snow-track",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "fir-ghost",
+      "modelClass": "rival",
+      "kind": "quadruped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "snare-bearer",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ice-slinger",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "antler-harrow",
+      "modelClass": "rival",
+      "kind": "quadruped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "sable-shiver",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "hound-master",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "hideblind",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "high-track-whistle",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bridge-bolt",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ferry-widow",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "rust-lantern",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "split-deck",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "catch-chain",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "tide-debt",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "keel-splitter",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "wren-pile",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "old-tolls",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "brine-crawler",
+      "modelClass": "rival",
+      "kind": "quadruped",
+      "build": "buildBrineGlb(bytes,seed) / browser bound skin",
+      "mesh": "one continuous skin with separate eye/claw tissues",
+      "finish": "baked base, normal, AO, roughness; dielectric",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "kelp-dancer",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "foam-hunter",
+      "modelClass": "rival",
+      "kind": "quadruped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "salt-priest",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "reef-lug",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "shoal-splitter",
+      "modelClass": "rival",
+      "kind": "quadruped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "conch-echo",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ebb-scissor",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "pearl-nurse",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "sky-veil",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ragged-aurora",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "falcon-ash",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "white-torch",
+      "modelClass": "rival",
+      "kind": "heavy",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "thunder-echo",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "hollow-step",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "storm-sew",
+      "modelClass": "rival",
+      "kind": "spirit",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bell-weather",
+      "modelClass": "rival",
+      "kind": "caster",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ridge-measure",
+      "modelClass": "rival",
+      "kind": "biped",
+      "build": "createR13EnemyModel(recipe,{variantSeed:seed})",
+      "mesh": "fitted modular pieces; not welded as a new skin",
+      "finish": "existing MeshStandardMaterial with seeded finish; no new map bake",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "hero-spruce",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "makeSpruce",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "pine",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "makeSpruce (authored pine family)",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "forest-spruce",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "forestSpruce",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "shrub",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "shrubGeometry",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "rock",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "makeR7Rock",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "totem",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "makeR7Totem",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "mountain",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "makeR7Mountain",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "tundra-fescue",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "createGrassBladeGeometry",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ice-sedge",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "createGrassBladeGeometry",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bronze-rush",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "createGrassBladeGeometry",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "boulder",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "standing-stone",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "broken-pillar",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "basalt",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ice-spire",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "rune-stone",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "stone-arch",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "trail-marker",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "trail-board",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "rune-pedestal",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "survey-cairn",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "waystone",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bridge-pier",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bridge-deck",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "ford-plank",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "bridge-rail",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "training-dummy",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "relic",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "hunt-trophy",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "fitted assembly + R7 rock + R16 seed shape",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "terrain-patch",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "R9/R14 absolute field sampling",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    },
+    {
+      "id": "river-reach",
+      "modelClass": "world",
+      "kind": "environment or prop",
+      "build": "R9/R14 absolute field sampling",
+      "mesh": "factory geometry or fitted assembly",
+      "finish": "standard materials, vary through source adapters; not all texture-baked",
+      "proof": "100 actual builds"
+    }
+  ],
+  "batchTotals": {
+    "player": 100,
+    "rivals": 5400,
+    "environment": 3100,
+    "all": 8600
+  }
+}

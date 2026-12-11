@@ -86,24 +86,31 @@ export function makeSpruce(seed=3083,{stage=11,lod=0,controls}={}){
  const trunk=Array.from({length:rings+1},(_,i)=>center(i/rings));
  if(!welded)tube(bark,trunk,.103,.011,lod===0?9:6,trunkColor);
  const limbs=[];
- const targetTiers=lod===0?8:6;
+ const targetTiers=welded?8:lod===0?8:6;
+ // Give foliage detail its own random stream. Removing needles or branches at
+ // the far tier must not reroll the shape of the remaining crown.
+ const stable=(a,b)=>rng((seed^Math.imul(a+1,0x9e3779b1)^Math.imul(b+1,0x85ebca77))>>>0);
  const deposits=[];
  let branches=0,needles=0,omitted=0,patches=0,growthTips=0;
  const baseColors=['#456248','#4e6d52','#446757','#58785a','#526e47'].map(c=>new T.Color(c));
  if(stage>=2)for(let tier=0;tier<targetTiers;tier++){
-  const t=.19+tier*.097+(random()-.5)*.037+(natural?.057*settings.shape*N(3,tier*.73,1):0);
-  const radial=(1-t)**1.36*(1.84+random()*.19);
-  const count=(lod===0?6:4)-(tier>targetTiers-3?1:0);
-  const rotate=tier*1.11+random()*.78;
+  if(welded&&lod&&(tier===4||tier===6))continue;
+  const tierRng=welded?stable(tier,89):random;
+  const t=.19+tier*.097+(tierRng()-.5)*.037+(natural?.057*settings.shape*N(3,tier*.73,1):0);
+  const radial=(1-t)**1.36*(1.84+tierRng()*.19);
+  const count=(welded||lod===0?6:4)-(tier>targetTiers-3?1:0);
+  const rotate=tier*1.11+tierRng()*.78;
   for(let j=0;j<count;j++){
-   const omit=random(),jitter=random(),seedAngle=rotate+j*Math.PI*2/count+(jitter-.5)*.49;
-   const length=radial*(.65+random()*.43)*(natural?1+.32*settings.shape*N(4,Math.cos(seedAngle)*1.5+t*5,Math.sin(seedAngle)*1.5):1);
+   if(welded&&lod&&j%2===1)continue;
+   const randomBranch=welded?stable(tier,j):random;
+   const omit=randomBranch(),jitter=randomBranch(),seedAngle=rotate+j*Math.PI*2/count+(jitter-.5)*.49;
+   const length=radial*(.65+randomBranch()*.43)*(natural?1+.32*settings.shape*N(4,Math.cos(seedAngle)*1.5+t*5,Math.sin(seedAngle)*1.5):1);
    if(stage>=5&&omit<.19&&j>0&&tier>0){omitted++;continue;}
    const dir=V(Math.cos(seedAngle),0,Math.sin(seedAngle));
-   const offset=(random()-.5)*.035+(natural?.043*settings.shape*N(5,tier*.41,j*.67):0);
+   const offset=(randomBranch()-.5)*.035+(natural?.043*settings.shape*N(5,tier*.41,j*.67):0);
    const origin=center(t+offset*(welded?.38:1));
-   const dip=stage>=3?-(.12+.11*random())*(1-t):0;
-   const tipUp=stage>=3?(.06+.12*random())*t:0;
+   const dip=stage>=3?-(.12+.11*randomBranch())*(1-t)*(welded?1.16+.18*(1-t):1):0;
+   const tipUp=stage>=3?(.06+.12*randomBranch())*(welded?.36+.64*t:t):0;
    const at=u=>origin.clone().addScaledVector(dir,length*u).addScaledVector(Y,dip*Math.sin(u*Math.PI)+tipUp*u*u+(natural?.23*settings.shape*Math.sin(u*Math.PI/2)*N(6,tier*.44+j*.81,u*2):0));
    const limb={at,length,radius:.036*(1-t)+.004,tier,tierT:t,angle:seedAngle,twigs:[]};
    if(welded)limbs.push(limb);else tube(bark,[at(0),at(.37),at(.7),at(1)],limb.radius,.004,lod===0?5:4,branchColor);branches++;
@@ -112,25 +119,25 @@ export function makeSpruce(seed=3083,{stage=11,lod=0,controls}={}){
    for(let k=0;k<fanSteps;k++){
     const u=welded?.33+k/fanSteps*.63:.19+k/fanSteps*.78,a=at(u);
     for(const side of [-1,1]){
-     const angle=seedAngle+side*(.54+random()*.54),out=V(Math.cos(angle),.2+random()*.34,Math.sin(angle)).normalize();
-     const l=length*(.12+random()*.16)*(1-u*.53);
+     const angle=seedAngle+side*(.54+randomBranch()*.54),out=V(Math.cos(angle),.2+randomBranch()*.34,Math.sin(angle)).normalize();
+     const l=length*(.12+randomBranch()*.16)*(1-u*.53);
      const b=a.clone().addScaledVector(out,l);
      if(welded)limb.twigs.push({u,a,b});else if(lod===0)tube(bark,[a,b],.006,.002,4,branchColor);
      const ps=lod===0?9:5;
      for(let q=0;q<ps;q++){
-      const phase=angle+((q%2)?1:-1)*(1.18+random()*.38);
-      const direction=V(Math.cos(phase),.07+random()*.78,Math.sin(phase)).normalize();
-      const r=(.049+random()*.074)*(natural?1+.34*settings.shape*N(7,b.x*2,b.z*2+q*.24):1);
+      const phase=angle+((q%2)?1:-1)*(1.18+randomBranch()*.38);
+      const direction=V(Math.cos(phase),.07+randomBranch()*.78,Math.sin(phase)).normalize();
+      const r=(.049+randomBranch()*.074)*(natural?1+.34*settings.shape*N(7,b.x*2,b.z*2+q*.24):1);
       const clr=stage>=6?baseColors[(tier+j+q)%baseColors.length]:baseColors[0];
       const tint=clr.clone().multiplyScalar(.72+.32*u+(natural?.29*settings.roughness*N(8,b.x*3+b.y,b.z*3+q*.1):0));
-      if(stage>=6&&q>ps*.66&&u>.59){growthTips++;tint.lerp(new T.Color('#8fa86a'),.2+.29*random());}
-      leafFan(sprays,a.clone().lerp(b,.13+.87*q/ps),direction,r,lod===0?(natural?.006:.009):.015,tint);needles++;
+      if(stage>=6&&q>ps*.66&&u>.59){growthTips++;tint.lerp(new T.Color('#8fa86a'),.2+.29*randomBranch());}
+      leafFan(sprays,a.clone().lerp(b,.13+.87*q/ps),direction,r,lod===0?(natural?(welded?.0077:.006):.009):(welded?.017:.015),tint);needles++;
      }
      // Interlocking needle sprays retain negative space; no solid foliage cone.
      if(stage>=8&&u<.83&&(natural?(settings.snow>0&&N(9,a.x*3+a.y,a.z*3)>.47-settings.snow*.73&&(k+j)%2===0):((tier+j+k)%4===0&&j%3!==1))){
-      if(!natural){legacySnowPad(snow,a.clone().lerp(b,.56).addScaledVector(Y,.075),out,l*.4,.054+random()*.027,snowColor);patches++;continue;}
-      const p=a.clone().lerp(b,.56).addScaledVector(Y,.042);
-      const width=.028+random()*.026;
+      if(!natural){legacySnowPad(snow,a.clone().lerp(b,.56).addScaledVector(Y,.075),out,l*.4,.054+randomBranch()*.027,snowColor);patches++;continue;}
+      const p=a.clone().lerp(b,.56).addScaledVector(Y,welded?.023:.042);
+      const width=.028+randomBranch()*.026;
       deposits.push({p,out,length:Math.min(.14,l*.69),width,score:N(9,a.x*3+a.y,a.z*3)});
      }
     }
@@ -168,13 +175,13 @@ export function makeSpruce(seed=3083,{stage=11,lod=0,controls}={}){
   if(spread>1.94){const scale=1.94/spread;for(const {v} of [bark,sprays,snow])for(let i=0;i<v.length;i+=3){v[i]*=scale;v[i+2]*=scale;}}
  }
  const parts={bark:geometry(bark),needles:geometry(sprays),snow:geometry(snow)};
- let maxRadius=0;
+ let maxRadius=0,yMax=-Infinity;
  for(const g of Object.values(parts).filter(Boolean)){
   const p=g.attributes.position;
-  for(let i=0;i<p.count;i++)maxRadius=Math.max(maxRadius,Math.hypot(p.getX(i),p.getZ(i)));
+  for(let i=0;i<p.count;i++){maxRadius=Math.max(maxRadius,Math.hypot(p.getX(i),p.getZ(i)));yMax=Math.max(yMax,p.getY(i));}
  }
  return {parts,H,stage,lod,stats:{branches,needles,omitted,patches,growthTips,...welds,
-  barkPBR:stage>=7,wind:stage>=9,damped:stage>=10,maxRadius,yMin:trunk[0].y,
+  barkPBR:stage>=7,wind:stage>=9,damped:stage>=10,maxRadius,yMin:trunk[0].y,yMax,
   triangles:Object.fromEntries(Object.entries(parts).map(([k,g])=>[k,g?g.index.count/3:0]))}};
 }
 export function rootFlex(y,H){
@@ -191,7 +198,7 @@ export function spruceMaterial(kind,tree,uniforms,shift=0){
  if(kind==='bark'&&tree.stage>=11){mat=barkMaterial();
  }else if(kind==='bark'&&tree.stage>=7){
   mat=surfaceMaterial({kind:'rock',vertexColors:true,color:'#ffffff'});
- }else mat=new T.MeshStandardMaterial({vertexColors:true,roughness:kind==='needles'&&tree.stage>=7?.69:.88,metalness:0,side:kind==='bark'?T.FrontSide:T.DoubleSide});
+ }else mat=new T.MeshStandardMaterial({vertexColors:true,roughness:kind==='needles'&&tree.stage>=7?.75:.88,metalness:0,side:kind==='bark'?T.FrontSide:T.DoubleSide});
  mat.name='Spruce '+kind+' Stage '+tree.stage;
  if(tree.stage>=9){
   const prev=mat.onBeforeCompile.bind(mat),prior=mat.customProgramCacheKey.bind(mat);

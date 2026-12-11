@@ -1,0 +1,245 @@
+{
+  "id": "r20-hearthward-factories",
+  "onePass": true,
+  "baseline": "r19-landmark-growth",
+  "outcome": "A player opens Relics as the 20-year-old protagonist in an inhabited Nordic camp, can apply a character edit in place, talks to a resident, chooses and casts a relic, and walks into the unchanged expedition.",
+  "preserve": [
+    "existing expedition, rune and combat progression",
+    "existing legacy character recipes and explicit arena entry",
+    "Nexus Engine motion and contact authority",
+    "restorable saves",
+    "no publish or scheduled work"
+  ],
+  "plans": [
+    {
+      "id": "R20.01",
+      "area": "Age contract",
+      "dependsOn": [],
+      "plan": [
+        "Save adult age in years beside the identity seed.",
+        "Start at 20; reject anything outside 20–90. Preserve unaged recipes exactly.",
+        "Use human-equivalent ages for fantasy lineages; report age in the character UI and in GLB extras."
+      ],
+      "accept": [
+        "20 is default and minimum",
+        "saved identity round-trips",
+        "invalid ages fail"
+      ]
+    },
+    {
+      "id": "R20.02",
+      "area": "Body generation",
+      "dependsOn": [
+        "R20.01"
+      ],
+      "plan": [
+        "Use separate continuous curves for stature, long bones, upper/lower trunk, width, jaw and age detail.",
+        "Apply one map to welded skin and joint rest transforms; refit eyes, hair and clothing in the same coordinates.",
+        "Verify representative adult ages before and after profile switches."
+      ],
+      "accept": [
+        "no uniform-scale shortcut",
+        "same seed keeps design identity",
+        "all eight lineages retain finite, ordered 22-joint geometry"
+      ]
+    },
+    {
+      "id": "R20.03",
+      "area": "Procedural animation",
+      "dependsOn": [
+        "R20.02"
+      ],
+      "plan": [
+        "Drive cadence, stride, foot lift, torso swing, breathing and posture with the fitted rig and age profile.",
+        "Use the same pose generator for the viewer, gameplay and exported idle, walk, run, sprint, guard, strike, dodge, jump and land.",
+        "Round-trip the 72-year fixture through independent Blender and Nexus Authoring and compare the same walk pose."
+      ],
+      "accept": [
+        "nine generated clips",
+        "deterministic motion",
+        "input/contact authority unchanged",
+        "actual paired export/reimport"
+      ]
+    },
+    {
+      "id": "R20.04",
+      "area": "Main character",
+      "dependsOn": [
+        "R20.02",
+        "R20.03"
+      ],
+      "plan": [
+        "Promote the balanced R19 identity to a named age-20 default recipe.",
+        "Start the normal launch in the expedition with that character; keep the arena separately reachable.",
+        "Keep reset, character overrides and movement intact."
+      ],
+      "accept": [
+        "fresh launch is age 20",
+        "existing controls work",
+        "arena still opens"
+      ]
+    },
+    {
+      "id": "R20.05",
+      "area": "Character Creator menu",
+      "dependsOn": [
+        "R20.04"
+      ],
+      "plan": [
+        "Add an in-game entry and pause simulation while the creator is open.",
+        "Expose age, body, face, skin, outfit, key motions and an age comparison.",
+        "Apply and save the recipe without moving the player or resetting the expedition; retain recipe and skinned export."
+      ],
+      "accept": [
+        "actual accessible menu can apply a new age",
+        "original seed and position preserved",
+        "selection reloads"
+      ]
+    },
+    {
+      "id": "R20.06",
+      "area": "Spawn architecture",
+      "dependsOn": [],
+      "plan": [
+        "Compose measured bevel-section boards, timber, roofing, stone, lit windows and doors into reusable buildings.",
+        "Ground two cabins and an open workshop beside the existing route; make cabin footprints solid.",
+        "Keep the trail unobstructed and camera aware of the new geometry."
+      ],
+      "accept": [
+        "three visible structures",
+        "bounded material batches",
+        "solid cabins and clear path"
+      ]
+    },
+    {
+      "id": "R20.07",
+      "area": "Residents",
+      "dependsOn": [
+        "R20.02",
+        "R20.03",
+        "R20.06"
+      ],
+      "plan": [
+        "Generate four distinct residents from named jobs, adult ages and seeds.",
+        "Place three by the opening path/stations and animate the worker at the open workshop.",
+        "Offer conversation at a reachable spawn distance and keep ambient enemies out of camp."
+      ],
+      "accept": [
+        "four generated residents",
+        "visible in the settlement",
+        "guide can be reached from spawn"
+      ]
+    },
+    {
+      "id": "R20.08",
+      "area": "Generated decision tree",
+      "dependsOn": [
+        "R20.07"
+      ],
+      "plan": [
+        "Generate greeting, role hint, choice, bind, cast and leave transitions from one source of definitions.",
+        "Give each choice a defined outcome and allow backing out without mutation.",
+        "Export the complete graph with a reachability check."
+      ],
+      "accept": [
+        "all 11 nodes reachable",
+        "each of three choices casts",
+        "illegal transitions do not spend or award anything"
+      ]
+    },
+    {
+      "id": "R20.09",
+      "area": "Starter relic system",
+      "dependsOn": [
+        "R20.08"
+      ],
+      "plan": [
+        "Separate starter owned/active relic state from existing rune saves.",
+        "Let the player switch by speaking to a resident and cast G anywhere in the expedition.",
+        "Preserve legacy runes, echoes, replay and repeat casts; persist starter state across reload."
+      ],
+      "accept": [
+        "alternating all choices works",
+        "selection and inventory persist",
+        "original rune path remains available"
+      ]
+    },
+    {
+      "id": "R20.10",
+      "area": "Magic effects",
+      "dependsOn": [
+        "R20.09"
+      ],
+      "plan": [
+        "Create composable emitter, sprite falloff, path and light layers.",
+        "Waylight draws a forward trail and shows the route home; Hearthseal casts a soft warm light; Stormglass reveals nearby unclaimed rune information.",
+        "Expire effects cleanly and keep all particle counts bounded."
+      ],
+      "accept": [
+        "three distinct signatures",
+        "each cast and expiry verified",
+        "no combat timing changes"
+      ]
+    },
+    {
+      "id": "R20.11",
+      "area": "Factory asset delivery and integrated pass",
+      "dependsOn": [
+        "R20.03",
+        "R20.05",
+        "R20.06",
+        "R20.07",
+        "R20.08",
+        "R20.09",
+        "R20.10"
+      ],
+      "plan": [
+        "Expose reusable character, resident, architecture, decision and effects factories and register their interfaces.",
+        "Generate GLBs from the same recipes, including weighted actors and motion, plus the design tree and a manifest.",
+        "Replay opening, menu, choices, casting, travel and reset together. Record evidence per work item without claiming unrun checks."
+      ],
+      "accept": [
+        "eight reusable GLBs and the design tree",
+        "real browser checks plus native paired review",
+        "source, playable build and evidence packaged without publishing"
+      ]
+    },
+    {
+      "id": "R20.12",
+      "area": "Spawn route compatibility",
+      "dependsOn": [
+        "R20.06",
+        "R20.07"
+      ],
+      "plan": [
+        "Reproduce the blocked eastward route in real gameplay.",
+        "Move building envelopes clear of existing authored routes, without opening collision or cutting route content.",
+        "Replay Storm’s Latch after sampling every starting corridor."
+      ],
+      "accept": [
+        "all six route envelopes clear",
+        "runtime reaches, attunes and returns"
+      ]
+    },
+    {
+      "id": "R20.13",
+      "area": "Main menu and cinematic",
+      "dependsOn": [
+        "R20.04",
+        "R20.05",
+        "R20.06",
+        "R20.12"
+      ],
+      "plan": [
+        "Add a title screen with Begin, Continue, Character Creator and Training Arena.",
+        "Generate three eased, grounded shots that establish road, camp and destination; allow skip to the unchanged player spawn.",
+        "Verify menu controls natively and record the cinematics independently from the ten-minute gameplay clock."
+      ],
+      "accept": [
+        "title, creator, begin, skip, spawn",
+        "three actual in-engine shots",
+        "intro is not counted as gameplay"
+      ]
+    }
+  ]
+}

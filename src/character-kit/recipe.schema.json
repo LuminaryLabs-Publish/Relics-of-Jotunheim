@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:luminary:character:1",
+  "title": "Character Foundry Kit recipe",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "luminary.character/1"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "lineage": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,29}$",
+      "default": "human",
+      "examples": [
+        "human",
+        "elf",
+        "dwarf",
+        "giant",
+        "orc",
+        "troll",
+        "halfling",
+        "draugr"
+      ]
+    },
+    "build": {
+      "enum": [
+        "straight",
+        "lean",
+        "athletic",
+        "broad",
+        "soft",
+        "full",
+        "compact"
+      ]
+    },
+    "skin": {
+      "enum": [
+        "porcelain",
+        "fair",
+        "peach",
+        "beige",
+        "olive",
+        "copper",
+        "brown",
+        "deep",
+        "ebony",
+        "moss",
+        "slate",
+        "ashen",
+        "frost"
+      ]
+    },
+    "hair": {
+      "enum": [
+        "bald",
+        "crop",
+        "close-curls",
+        "waves",
+        "braid",
+        "topknot",
+        "shorn"
+      ]
+    },
+    "hairColor": {
+      "enum": [
+        "ink",
+        "black",
+        "brown",
+        "auburn",
+        "sandy",
+        "flax",
+        "silver",
+        "white"
+      ]
+    },
+    "eyes": {
+      "enum": [
+        "brown",
+        "hazel",
+        "amber",
+        "green",
+        "blue",
+        "grey",
+        "dark"
+      ]
+    },
+    "outfit": {
+      "enum": [
+        "scout",
+        "forge",
+        "warden",
+        "hearth",
+        "base"
+      ]
+    },
+    "axes": {
+      "type": "object",
+      "properties": {
+        "height": {
+          "type": "number",
+          "minimum": 1.15,
+          "maximum": 3.23
+        },
+        "shoulders": {
+          "type": "number",
+          "minimum": 0.72,
+          "maximum": 1.35
+        },
+        "waist": {
+          "type": "number",
+          "minimum": 0.73,
+          "maximum": 1.32
+        },
+        "hips": {
+          "type": "number",
+          "minimum": 0.73,
+          "maximum": 1.38
+        },
+        "mass": {
+          "type": "number",
+          "minimum": 0.74,
+          "maximum": 1.38
+        },
+        "legs": {
+          "type": "number",
+          "minimum": 0.74,
+          "maximum": 1.29
+        },
+        "faceWidth": {
+          "type": "number",
+          "minimum": 0.77,
+          "maximum": 1.26
+        },
+        "jaw": {
+          "type": "number",
+          "minimum": 0.74,
+          "maximum": 1.28
+        },
+        "cheek": {
+          "type": "number",
+          "minimum": 0.78,
+          "maximum": 1.24
+        },
+        "brow": {
+          "type": "number",
+          "minimum": 0.72,
+          "maximum": 1.32
+        },
+        "nose": {
+          "type": "number",
+          "minimum": 0.68,
+          "maximum": 1.35
+        },
+        "chin": {
+          "type": "number",
+          "minimum": 0.76,
+          "maximum": 1.25
+        },
+        "ears": {
+          "type": "number",
+          "minimum": 0.76,
+          "maximum": 1.31
+        },
+        "earPoint": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "trunkLength": {
+          "type": "number",
+          "minimum": 0.84,
+          "maximum": 1.18
+        },
+        "trunkFill": {
+          "type": "number",
+          "minimum": 0.82,
+          "maximum": 1.28
+        },
+        "limbFill": {
+          "type": "number",
+          "minimum": 0.78,
+          "maximum": 1.27
+        }
+      },
+      "additionalProperties": false
+    },
+    "proportionModel": {
+      "enum": [
+        "classic-v1",
+        "landmark-growth-v2",
+        "age-driven-v3"
+      ]
+    },
+    "age": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 90,
+      "description": "Adult age in years (human-equivalent for fictional lineages). Supplying age selects age-driven-v3 when no model is specified."
+    },
+    "hairAxes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "density": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.55
+        },
+        "curl": {
+          "type": "number",
+          "minimum": 0.45,
+          "maximum": 1.7
+        },
+        "part": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0.65,
+          "maximum": 1.45
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "age"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proportionModel": {
+            "const": "age-driven-v3"
+          }
+        }
+      }
+    }
+  ]
+}

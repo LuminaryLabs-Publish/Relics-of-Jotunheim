@@ -1,0 +1,103 @@
+{
+  "rangeMeters": 4550,
+  "interval": 0.5,
+  "method": "finite field/contact and crossing audit; not browser",
+  "rows": [
+    {
+      "chapter": 0,
+      "seed": 90121,
+      "maxGrade": 0.40387340512544156,
+      "distinctDistricts": [
+        "Glacial shelf",
+        "Willow basin",
+        "Ironpine ridge",
+        "Snowcut woods",
+        "Basalt rim",
+        "Pale heath"
+      ],
+      "bridges": 32,
+      "alternate": 21,
+      "wetSamples": 400
+    },
+    {
+      "chapter": 1,
+      "seed": 90230,
+      "maxGrade": 0.41352686394873217,
+      "distinctDistricts": [
+        "Glacial shelf",
+        "Willow basin",
+        "Ironpine ridge",
+        "Snowcut woods",
+        "Basalt rim",
+        "Pale heath"
+      ],
+      "bridges": 32,
+      "alternate": 27,
+      "wetSamples": 392
+    },
+    {
+      "chapter": 2,
+      "seed": 90339,
+      "maxGrade": 0.5190137834030963,
+      "distinctDistricts": [
+        "Snowcut woods",
+        "Basalt rim",
+        "Pale heath",
+        "Glacial shelf",
+        "Willow basin",
+        "Ironpine ridge"
+      ],
+      "bridges": 32,
+      "alternate": 20,
+      "wetSamples": 396
+    },
+    {
+      "chapter": 3,
+      "seed": 90448,
+      "maxGrade": 0.3876656311000204,
+      "distinctDistricts": [
+        "Ironpine ridge",
+        "Snowcut woods",
+        "Basalt rim",
+        "Pale heath",
+        "Glacial shelf",
+        "Willow basin"
+      ],
+      "bridges": 32,
+      "alternate": 23,
+      "wetSamples": 382
+    },
+    {
+      "chapter": 4,
+      "seed": 90557,
+      "maxGrade": 0.5178005447652261,
+      "distinctDistricts": [
+        "Willow basin",
+        "Ironpine ridge",
+        "Snowcut woods",
+        "Basalt rim",
+        "Pale heath",
+        "Glacial shelf"
+      ],
+      "bridges": 32,
+      "alternate": 26,
+      "wetSamples": 407
+    },
+    {
+      "chapter": 5,
+      "seed": 90666,
+      "maxGrade": 0.5101154128504088,
+      "distinctDistricts": [
+        "Snowcut woods",
+        "Basalt rim",
+        "Pale heath",
+        "Glacial shelf",
+        "Willow basin",
+        "Ironpine ridge"
+      ],
+      "bridges": 32,
+      "alternate": 25,
+      "wetSamples": 399
+    }
+  ]
+}

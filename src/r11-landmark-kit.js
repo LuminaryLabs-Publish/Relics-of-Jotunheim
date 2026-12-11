@@ -63,7 +63,10 @@ export function applyR11Landmark(geometry,recipe){
   const slippage=recipe.facet*(1-smooth(.025,.22,Math.abs(cut-.2)))*exposed;
   const mineral=recipe.strata?Math.sin((t+u*.24+v*.15)*32+grain)*recipe.strata:0;
   const upper=kind==='rock'?crown*.7+t*.3:kind==='totem'?crown:t;
-  const deform=1+k*(recipe.facet*angleFlutes*(.45+.44*grain)-slippage+mineral*.55);
+  // Leave the directional silhouette to the broad rock/ridge field;
+  // grazing fragments become color/surface detail, not jagged profiles.
+  const detail=kind==='totem'?.32:kind==='mountain'?.36:.49;
+  const deform=1+k*(recipe.facet*angleFlutes*(.45+detail*grain)-slippage+mineral*detail);
   let nx=(u*mix(1,recipe.spread,k)*deform+recipe.lean*upper*k)*ax-(v*mix(1,recipe.depth,k)*deform)*az;
   let nz=(u*mix(1,recipe.spread,k)*deform+recipe.lean*upper*k)*az+(v*mix(1,recipe.depth,k)*deform)*ax;
   const f=Math.min(1,maxRadius/Math.max(1e-7,Math.hypot(nx,nz))); nx*=f;nz*=f;

@@ -97,7 +97,9 @@ export function createPlayerActionController(config = {}) {
         !attacking && !busyDodge && !dodgePressed && !!input.jumpPressed,
       lockFacing: blocking || attacking || !!input.lockFacing
     };
-    return { intent, strike, blocking, action, reason, phaseChanged: attackPhase !== previousPhase };
+    const phaseDuration=attackPhase==='windup'?rules.attackWindup:attackPhase==='active'?rules.attackActive:rules.attackRecovery;
+    const attack=attacking?{phase:attackPhase,progress:clamp(attackTime/Math.max(phaseDuration,1e-6),0,1)}:null;
+    return { intent, strike, blocking, action, attack, reason, phaseChanged: attackPhase !== previousPhase };
   }
   function animation(motion = {}, input = {}, heavyLanding = false) {
     if (action === 'dead' || action === 'stunned') return 'idle'; // until dedicated clips exist

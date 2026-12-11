@@ -1,3 +1,8 @@
+import {hillFinish,applyHillColor} from './r21-hill-finish.js';
+import {makeR7Rock} from './r7-rock-kit.js';
+import {fittedEnemyGeometry} from './r14-fitted-mesh.js';
+import {createLongStations,longStage} from './r14-long-geography.js';
+import {peekSpruceCards,spruceCardBatch} from './r14-spruce-cards.js';
 // Stream kit: the world is sampled by stateless absolute keys. This module owns
 // resident render groups, not saved progression or the authoritative physics tick.
 import * as T from 'three';
@@ -90,10 +95,13 @@ function builtin(region){
  return {ground:bed.clone().lerp(new T.Color(palette.moss),.64),stone:new T.Color(palette.stone),winter,
  trail:new T.Color(palette.trail),gravel:new T.Color('#98856c'),bank:new T.Color(palette.sand),bankPebble:new T.Color('#657479'),wet:new T.Color(palette.wet)};
 }
-function terrainColor(s,x,z,colors,profile,stage,seed){
+const districtColors=new Map(),mixTint=new T.Color();
+const tintHex=hex=>{if(!districtColors.has(hex))districtColors.set(hex,new T.Color(hex));return districtColors.get(hex);};
+function terrainColor(s,x,z,colors,profile,stage,seed,longPass){
  const f=.5+.5*octaveNoise(519,x*.23,z*.23,3);
  const snow=clamp(.10+s.height*.038,0,.48),scar=clamp((s.erosion??0)*.19,0,.55);
  const c=colors.ground.clone().lerp(colors.stone,scar).lerp(colors.winter,snow);
+ if(longPass>=4&&s.districtTintA)c.lerp(mixTint.copy(tintHex(s.districtTintA)).lerp(tintHex(s.districtTintB),s.districtTintPhase),s.districtTintBlend);
  const strip=1-smooth((s.pathDistance-(s.pathWidth-.43))/.85);
  const groundDetail=stage?r11GroundAppearance({x,z,seed,bladeHeight:s.height,biome:s.biome,riverDistance:s.riverDistance,riverWidth:s.riverWidth,pathDistance:s.pathDistance,pathWidth:s.pathWidth},stage):null;
  if(profile.shore&&Number.isFinite(s.riverDistance)){
@@ -128,12 +136,15 @@ function clipTri(a,b,c,key,canonical){
  }
  return poly;
 }
-export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,streamPass=5,waterQuality}){
- pass=clamp(Math.trunc(Number(pass)||10),1,10);field=field??createWorldFields({seed,pass});
+export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,streamPass=5,waterQuality,longPass=0}){
+ pass=clamp(Math.trunc(Number(pass)||10),1,10);longPass=longStage(field?.longPass??longPass);field=field??createWorldFields({seed,pass,longPass});
  const profile=streamProfile(pass),limit=region.terrain.lim,size=PATCH_SIZE;
  const stage=pass===10?stageFor(streamPass):0,warm=makeWarmCache(stage>=3?8:0);
  if(limit%size)throw Error('R9 patch grid and authored region must share a boundary lattice');
  const boundary=sampleR9Boundary({limit,authoredHeight,entry:region.routes[0].points.at(-1),field,profile}),at=boundary.at;
+ const routes=createLongStations({seed:field.seed,at,field,stage:longPass});
+ const hillPass=typeof location==='undefined'?0:Math.max(0,Math.min(3,Number(new URLSearchParams(location.search).get('landforms'))||0));
+ const hillColors={stone:new T.Color('#6e7069'),moss:new T.Color('#535945'),frost:new T.Color(region.colors[2])};
  const style=builtin(region),holder=new T.Group();holder.name='R9 • streamed wilderness';root.add(holder);
  const groundMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,metalness:0});
  const waterMat=new T.MeshStandardMaterial({color:'#50878e',roughness:.36,metalness:.23,side:T.DoubleSide,vertexColors:true,
@@ -160,14 +171,20 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
  const wood=new T.Color(palette.wood);
  const markMat=new T.MeshStandardMaterial({color:0x74685a,roughness:.96});
  const beadMat=new T.MeshStandardMaterial({color:0xffd990,emissive:0x996528,emissiveIntensity:1.2,roughness:.62});
+ const ridgeBeadMat=new T.MeshStandardMaterial({color:0x9eddd8,emissive:0x397977,emissiveIntensity:.9,roughness:.62});
  const flagMat=new T.MeshStandardMaterial({color:0x997b4d,emissive:0x3f2511,emissiveIntensity:.45,roughness:.88});
  const rockMat=new T.MeshStandardMaterial({color:'#697b83',roughness:.92});
  const plants=thicketMaterial(),post=new T.CylinderGeometry(.12,.22,.69,5),bead=new T.IcosahedronGeometry(.092,0);
  const stone=new T.DodecahedronGeometry(.8,0),tree=forestSpruce((seed??8)%10,true),shrub=shrubGeometry((seed??3)%15,true);
  const sign=new T.BoxGeometry(.60,.24,.085),pierGeo=new T.BoxGeometry(.16,1,.18);
+ const stationPlinth=longPass>=4?makeR7Rock(31,1):null;
+ const stationShaft=longPass>=4?makeR7Rock(19,1):null;
+ const stationRing=longPass>=4?fittedEnemyGeometry('panel','waystone.inlay').clone():null;
+ const stationLamp=longPass>=4?fittedEnemyGeometry('diamond','waystone.lamp').clone():null;
+ const stationGlow=longPass>=4?new T.MeshStandardMaterial({color:region.colors[3],emissive:region.colors[3],emissiveIntensity:.33,roughness:.63}):null;
  const cases=new Map(),registeredColliders=new Set(),tmp=new T.Object3D();
  let pose=null,queue=[],newCount=0,removed=0,riverPatches=0,bridgePatches=0,markerCount=0,plantCount=0,peak=0,
-  previous=null,heading=null,waterTriangles=0,wetTiles=0,latticeMisses=0,rebatches=0;
+  previous=null,heading=null,lastPlan=null,distantStations=0,replans=0,spruceCards=0,waterTriangles=0,wetTiles=0,latticeMisses=0,rebatches=0;
  if(profile.gateway){
   const p=[],c=[],id=[],color=style.trail.clone(),n=30,offset=.045,z0=boundary.entry[2]-.55,z1=-limit;
   for(let j=0;j<=n;j++){
@@ -210,18 +227,22 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
  function setFoliageTier(rec,tier){
   if(rec.foliageTier===tier)return;
   rec.foliageTier=tier;
+  spruceCards-=rec.spruceCards??0;rec.spruceCards=0;
   if(rec.foliageVisual)ownedGroup(rec.foliageVisual);
   const visual=new T.Group();visual.name='R11 wilderness foliage tier '+tier;rec.group.add(visual);rec.foliageVisual=visual;
   for(const [kind,rows] of [['tree',rec.fir],['shrub',rec.brush]]){
    if(!rows.length)continue;
    // One draw per kind and tile, no randomized geometry ownership during LOD changes.
    const recipe=kind==='tree'?(seed??8)%10:(seed??3)%15;
-   const geo=foliageGeometry(kind,recipe,tier,1),batch=new T.InstancedMesh(geo,plants,rows.length);
+   const packed=kind==='tree'&&tier===2&&longPass>=3?peekSpruceCards():null;
+   const card=packed?spruceCardBatch(packed,recipe):null;
+   const geo=card?.geometry??foliageGeometry(kind,recipe,tier,1),batch=new T.InstancedMesh(geo,card?.material??plants,rows.length);
+   if(card){batch.userData.r14Card=true;rec.spruceCards=rows.length;spruceCards+=rows.length;}
    for(const [i,p] of rows.entries()){
     const instance={...p,kind,recipe},traits=standTraits({...instance,x:p.x+rec.ix*size,z:p.z+rec.iz*size},stage);
     applyFoliagePose(tmp,instance,traits);tmp.updateMatrix();batch.setMatrixAt(i,tmp.matrix);batch.setColorAt(i,traits.tint);
    }
-   batch.computeBoundingSphere();batch.receiveShadow=true;batch.castShadow=tier===0;visual.add(batch);
+   batch.computeBoundingSphere();batch.receiveShadow=!card;batch.castShadow=!card&&tier===0;visual.add(batch);
   }
   rebatches++;
  }
@@ -243,7 +264,8 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
    const x=ox+i*step,z=oz+j*step,s=fetch(i,j);
    const y=s.renderedGround;
    const dx=(surface(i+1,j)-surface(i-1,j))/(2*step),dz=(surface(i,j+1)-surface(i,j-1))/(2*step),ny=Math.hypot(dx,1,dz);
-   const color=terrainColor(s,x,z,style,profile,stage,seed);
+   const color=terrainColor(s,x,z,style,profile,stage,seed,longPass);
+   if(hillPass)applyHillColor(color,hillColors,hillFinish(seed,x,z,{...s,height:y,dx,dz},hillPass));
    points.push(i*step,y,j*step);rgb.push(...color);normals.push(-dx/ny,1/ny,-dz/ny);
    const water=Number.isFinite(s.waterHeight)?s.waterHeight:y-.1,half=Math.max(0,s.riverWidth??0),dist=s.riverDistance??1000;
    samples.push({x:i*step,z:j*step,water,top:s.renderedGround,waterMask:profile.water?Math.min(half-dist,water-s.renderedGround-.03,(s.edge-.42)*5):-1});
@@ -328,18 +350,19 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
     columns.computeBoundingSphere();columns.receiveShadow=true;group.add(columns);
    }
   }
-  const marks=[],buds=[];
+  const marks=[],buds=[],ridgeBuds=[];
   if(profile.marks)for(let z=Math.ceil(oz/profile.marks)*profile.marks;z<oz+size;z+=profile.marks){
    for(let route=0;route<(pass>=9?2:1);route++){
+    if(route&&field.branch?.(z)&&!field.branch(z).distinct)continue;
     const px=field.pathCenter(z,route);if(!Number.isFinite(px))continue;
     const side=ownHash(Math.floor(z/profile.marks),route,17)>.5?1:-1;
     const p=at(px,z),x=px+side*(p.pathWidth+.38);
     if(p.pathDistance>p.pathWidth||x<ox||x>=ox+size||p.region==='authored'||p.edge<.39||at(x,z).wet)continue;
     const y=at(x,z).height;
-    marks.push({x:x-ox,y:y+.33,z:z-oz});buds.push({x:x-ox,y:y+.72,z:z-oz});
+    marks.push({x:x-ox,y:y+.33,z:z-oz});(route?ridgeBuds:buds).push({x:x-ox,y:y+.72,z:z-oz});
    }
   }
-  drawBatch(group,marks,post,markMat);drawBatch(group,buds,bead,beadMat);
+  drawBatch(group,marks,post,markMat);drawBatch(group,buds,bead,beadMat);drawBatch(group,ridgeBuds,bead,ridgeBeadMat);
   const fir=[],brush=[],stones=[];
   if(profile.scatter)for(let j=0;j<profile.scatter;j++)for(let i=0;i<profile.scatter;i++){
    const l=profile.scatter;
@@ -349,14 +372,28 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
    if(s.pathDistance<s.pathWidth+1.5||s.wet||s.edge<.64||Math.abs(low-high)>.92)continue;
    const f=octaveNoise((seed??1)^796,ax*.058,az*.058,4),r=ownHash(ix*l+i,iz*l+j,6501),
     position={x,y:s.height-.073,z,turn:r*6.28318,scale:.6+r*.78};
-   if(f>.06&&r<.65)fir.push(position);
+   if(f>.06+(longPass>=4?(1-(s.treeDensity??1))*.18:0)&&r<.65)fir.push(position);
    else if(f>-.19&&r<.78)brush.push(position);
    else if(r>.86)stones.push({...position,y:s.height-.09,scale:position.scale*.58});
   }
   if(stage<5){drawBatch(group,fir,tree,plants);drawBatch(group,brush,shrub,plants);}
   drawBatch(group,stones,stone,rockMat);
+  const stations=longPass>=4?routes.near(oz+size*.5,size*.5)
+   .filter(q=>Math.floor(q.postX/size)===ix&&Math.floor(q.z/size)===iz):[];
+  for(const q of stations){
+   const marker=new T.Group();marker.name='R14 waystone '+q.km.toFixed(2)+' km';
+   marker.position.set(q.postX-ox,q.postY,q.z-oz);
+   const foot=new T.Mesh(stationPlinth,rockMat),shaft=new T.Mesh(stationShaft,rockMat);
+   const band=new T.Mesh(stationRing,stationGlow),lamp=new T.Mesh(stationLamp,stationGlow);
+   foot.position.y=.28;foot.scale.set(1.17,.55,.86);shaft.position.y=2.08;shaft.scale.set(.73,2.1,.59);
+   // Fully formed slab, tapered inlay and fitted lamp rather than exposed default primitives.
+   band.position.set(.03,2.86,.43);band.scale.set(.66,1.2,.13);
+   lamp.position.y=4.12;lamp.scale.set(.31,.42,.31);
+   marker.add(foot,shaft,band,lamp);group.add(marker);
+  }
+  distantStations+=stations.length;
   holder.add(group);registeredColliders.add(ground);newCount++;
-  const rec={id,ix,iz,group,ground,lattice,fir,brush,river:Boolean(localWater.length),bridge:Boolean(deck.length),markers:marks.length,plants:fir.length+brush.length+stones.length};
+  const rec={id,ix,iz,group,ground,lattice,fir,brush,river:Boolean(localWater.length),bridge:Boolean(deck.length),markers:marks.length,stations:stations.length,plants:fir.length+brush.length+stones.length};
   if(stage>=5)setFoliageTier(rec,tierAt(ix,iz,px,pz));
   if(rec.river)riverPatches++;if(rec.bridge)bridgePatches++;markerCount+=rec.markers;plantCount+=rec.plants;
   cases.set(rec.id,rec);peak=Math.max(peak,cases.size);
@@ -364,7 +401,7 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
  function unload(id,rec){
   if(stage>=3)warm.put(id,rec.lattice);
   rec.group.traverse(o=>registeredColliders.delete(o));ownedGroup(rec.group);cases.delete(id);removed++;
-  if(rec.river)riverPatches--;if(rec.bridge)bridgePatches--;markerCount-=rec.markers;plantCount-=rec.plants;
+  if(rec.river)riverPatches--;if(rec.bridge)bridgePatches--;markerCount-=rec.markers;plantCount-=rec.plants;distantStations-=rec.stations;spruceCards-=rec.spruceCards??0;
  }
  function update(x,z,{eager=false,delta=0}={}){
   if(!Number.isFinite(x)||!Number.isFinite(z))return;
@@ -374,7 +411,11 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
   if(Math.hypot(dx,dz)>size*2)heading=null;
   else if(Math.hypot(dx,dz)>.001)heading={dx,dz};
   const intent=heading??{dx:0,dz:0};
-  if(pose!==address||(stage>=4&&queue.length&&heading)){
+  const norm=Math.hypot(intent.dx,intent.dz)||1,ux=intent.dx/norm,uz=intent.dz/norm;
+  const meaningful=!lastPlan||Math.hypot(lastPlan.x-x,lastPlan.z-z)>3.2||
+   lastPlan.ux*ux+lastPlan.uz*uz<.60&&(ux!==0||uz!==0);
+  if(pose!==address||(stage>=4&&queue.length&&heading&&(longPass<5||meaningful))){
+   lastPlan={x,z,ux,uz};replans++;
    const changed=pose!==address;
    pose=address;
    const {allowed,work}=planPatches({ix,iz,radius:profile.radius,skip:(cx,cz)=>skipAuthored(cx,cz,limit),
@@ -382,7 +423,9 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
    queue=work;
    if(changed)for(const [id,rec] of cases){if(!allowed.has(id))unload(id,rec);else if(stage>=5)setFoliageTier(rec,tierAt(rec.ix,rec.iz,ix,iz));}
   }
-  let budget=eager?queue.length:profile.budget;
+  // Keep the public 25-tile cap; build at most one fresh heavy patch per
+  // moving frame. Idle and explicit fixture/capture work can fill faster.
+  let budget=eager?queue.length:stage>=4&&Math.hypot(dx,dz)>.001?1:profile.budget;
   while(queue.length&&budget-->0){
    const {cx,cz}=queue.shift();build(cx,cz,ix,iz);
   }
@@ -390,11 +433,11 @@ export function createR9Stream({root,region,authoredHeight,seed,pass=10,field,st
  function dispose(){
   for(const [id,rec] of cases)unload(id,rec);
   ownedGroup(holder);
-  for(const m of [groundMat,waterMat,treadMat,deckMat,pierMat,pierGeo,markMat,beadMat,flagMat,rockMat,plants,post,bead,stone,tree,shrub,sign])m.dispose();
+  for(const m of [groundMat,waterMat,treadMat,deckMat,pierMat,pierGeo,markMat,beadMat,ridgeBeadMat,flagMat,rockMat,plants,post,bead,stone,tree,shrub,sign,stationPlinth,stationShaft,stationRing,stationLamp,stationGlow])m?.dispose();
   queue.length=0;registeredColliders.clear();warm.clear();riverKit?.material.dispose();
  }
- return {update,at,field,boundary,dispose,cameraMeshes:()=>[...registeredColliders],
+ return {update,at,field,boundary,dispose,longRouteState:routes.state,waystationsNear:routes.near,waystation:routes.station,cameraMeshes:()=>[...registeredColliders],
   travel(x,z){return walk(wildernessPace(at(x,z)),1);},
   stats:()=>({patch:pose,resident:cases.size,pending:queue.length,loaded:newCount,removed,peak,
-   riverPatches,bridgePatches,trailMarkers:markerCount,scatter:plantCount,pass,stage,warm:warm.stats(),waterTriangles,wetTiles,latticeMisses,rebatches,limit:((2*profile.radius)+1)**2})};
+   riverPatches,bridgePatches,trailMarkers:markerCount,scatter:plantCount,pass,stage,longPass,distantStations,spruceCards,longStationCache:routes.cacheSize(),replans,warm:warm.stats(),waterTriangles,wetTiles,latticeMisses,rebatches,limit:((2*profile.radius)+1)**2})};
 }

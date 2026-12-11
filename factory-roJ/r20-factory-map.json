@@ -1,0 +1,140 @@
+{
+  "scope": "R20 · Hearthward opening",
+  "startingOutcome": "Arrive in a lived-in settlement as the 20-year-old protagonist, create a new appearance if desired, choose a relic, see its magic and follow the existing expedition road.",
+  "factories": [
+    {
+      "id": "character.identity",
+      "implementation": "src/character-kit/recipe.js",
+      "inputs": [
+        "seed",
+        "profile",
+        "age",
+        "style",
+        "reference adult build"
+      ],
+      "outputs": [
+        "canonical recipe"
+      ],
+      "check": "20–90, stable seed, legacy recipes unchanged"
+    },
+    {
+      "id": "character.growth",
+      "implementation": "src/character-kit/life-stage.js and surface.js",
+      "inputs": [
+        "canonical recipe",
+        "adult stage curves",
+        "source topology"
+      ],
+      "outputs": [
+        "welded fitted skin",
+        "fit landmarks",
+        "22 bone rest transforms",
+        "age-sensitive pigment"
+      ],
+      "check": "ordered landmarks, continuous curves, shared skin topology"
+    },
+    {
+      "id": "character.motion",
+      "implementation": "src/character-kit/motion-kit.js and src/animation/anatomical-pose.js",
+      "inputs": [
+        "age",
+        "seed",
+        "fitted rig",
+        "Nexus time/contact",
+        "action"
+      ],
+      "outputs": [
+        "live procedural pose",
+        "nine reusable clips"
+      ],
+      "check": "deterministic bake, finite tracks and native readback"
+    },
+    {
+      "id": "settlement.architecture",
+      "implementation": "src/settlement-kit/architecture-kit.js",
+      "inputs": [
+        "seed",
+        "site dimensions",
+        "grounding samples"
+      ],
+      "outputs": [
+        "two timber cabins, one open workshop",
+        "bevel-section wall, snow, door and window batches",
+        "solid cabin footprints"
+      ],
+      "check": "isolated boundaries, finite mesh, native player stop and unobstructed road"
+    },
+    {
+      "id": "settlement.residents",
+      "implementation": "src/settlement-kit/index.js",
+      "inputs": [
+        "settlement seed",
+        "character growth and motion kits",
+        "role stations"
+      ],
+      "outputs": [
+        "four distinct adult characters",
+        "resident prompts",
+        "workshop patrol"
+      ],
+      "check": "residents render and guide conversation can be entered at spawn"
+    },
+    {
+      "id": "settlement.decisions",
+      "implementation": "src/settlement-kit/camp-plan.js",
+      "inputs": [
+        "resident roles",
+        "relic definitions"
+      ],
+      "outputs": [
+        "reachable conversation/bind/cast graph"
+      ],
+      "check": "all nodes reachable and terminal outcomes defined"
+    },
+    {
+      "id": "relic.binding",
+      "implementation": "src/settlement-kit/index.js",
+      "inputs": [
+        "reachable conversation",
+        "relic selection",
+        "existing expedition actions"
+      ],
+      "outputs": [
+        "separate local relic inventory",
+        "active relic",
+        "cast events"
+      ],
+      "check": "selection, cast, reload; existing wilderness sites unchanged"
+    },
+    {
+      "id": "relic.magic",
+      "implementation": "src/settlement-kit/relic-effects-kit.js",
+      "inputs": [
+        "active relic",
+        "actor origin and heading",
+        "elapsed time"
+      ],
+      "outputs": [
+        "waylight trail",
+        "hearthseal ring",
+        "stormglass helix"
+      ],
+      "check": "effect selected, visible, expiring; does not change combat rules"
+    },
+    {
+      "id": "opening.sequence",
+      "implementation": "src/runtime/opening-kit.js",
+      "inputs": [
+        "eased shot plans",
+        "Hearthward ground samples",
+        "live scene and resident poses"
+      ],
+      "outputs": [
+        "main-menu cover",
+        "three rendered cinematic shots",
+        "skip-to-spawn transition"
+      ],
+      "check": "title, creator, skip, original spawn; clip kept out of gameplay timing"
+    }
+  ]
+}

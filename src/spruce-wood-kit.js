@@ -10,7 +10,7 @@ function cap(out,row,center,color,axis,bottom=false){
  for(let i=0;i<row.length;i++){const j=(i+1)%row.length;out.ix.push(id,...(bottom?[row[j],row[i]]:[row[i],row[j]]));}
 }
 function ring(out,center,axis,u,v,r,num,color,fiber=axis){
- return Array.from({length:num},(_,i)=>{const a=i*TAU/num;return add(out,center.clone().addScaledVector(u,r*Math.cos(a)).addScaledVector(v,r*Math.sin(a)),color,fiber);});
+ return Array.from({length:num},(_,i)=>{const a=i*TAU/num;const flare=axis.y>.97?1+Math.exp(-Math.max(0,center.y+.10)*2.85)*(.078*Math.cos(5*a+.55)+.047*Math.sin(3*a)):1;return add(out,center.clone().addScaledVector(u,r*flare*Math.cos(a)).addScaledVector(v,r*flare*Math.sin(a)),color,fiber);});
 }
 const makeAxis=(a,b)=>b.clone().sub(a).normalize();
 const facing=(axis,d)=>d.clone().addScaledVector(axis,-d.dot(axis)).normalize();
@@ -41,12 +41,17 @@ function growLimb(out,hole,limb,trunkColor,branchColor){
  rows[0].row=first.row;
  const used=twigs.filter(t=>t.u>begin+.09);
  // Leave a narrow band for each shoot. Near and far meshes both keep the same kind of weld.
- const us=[.42,.68,1];
+ const collarEnd=begin+Math.min(.065,.032/length);
+ const us=[collarEnd,.42,.68,1];
  for(const u of new Set(used.map(t=>t.u)))us.push(u-.023,u+.023);
  const params=[...new Set(us.filter(t=>t>begin+.015).sort((a,b)=>a-b))];
  for(const t of params){
   const d=makeAxis(curve(Math.max(0,t-.011)),curve(Math.min(1,t+.011)));
-  const u=facing(d,first.u),v=new T.Vector3().crossVectors(d,u),r=radius*(1-t)**1.17+.002;
+  const u=facing(d,first.u),v=new T.Vector3().crossVectors(d,u);
+  const body=radius*(1-t)**1.17+.002;
+  const collar=Math.max(0,1-(t-begin)/.18);
+  const r=body+(radius*1.16-(radius*(1-begin)**1.17+.002))*collar*collar;
+
   rows.push({t,row:ring(out,curve(t),d,u,v,r,8,branchColor)});
  }
  const holes=new Map();

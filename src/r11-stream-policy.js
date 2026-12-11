@@ -19,7 +19,10 @@ export function planPatches({ix,iz,radius,skip,has,dx=0,dz=0,x,z,size=48,directi
   allowed.add(k);if(has(k))continue;
   const proj=i*vx+j*vz, approach=clamp((fx*vx+fz*vz+.1)*3,0,1);
   const distance=i*i+j*j;
-  const priority=distance===0?-1e6:distance-(interesting?proj*(.65+approach*1.15):0);
+  // A reversal should not deprioritize the new forward neighbor behind a
+  // far diagonal. Boost the first tile ahead when close to its shared edge.
+  const edgeAhead=interesting&&proj>.65&&distance<=1&&approach>.65;
+  const priority=distance===0?-1e6:edgeAhead?-2-approach:distance-(interesting?proj*(.65+approach*1.15):0);
   work.push({cx,cz,priority});
  }
  work.sort((a,b)=>a.priority-b.priority||a.cz-b.cz||a.cx-b.cx);

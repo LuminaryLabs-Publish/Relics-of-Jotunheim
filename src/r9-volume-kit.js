@@ -1,7 +1,7 @@
 import {cloudGLSL} from './r11-sky-kit.js';
-import {r11RenderProfile} from './r11-render-profile.js';
+import {r11RenderProfile,r12VolumeBudget} from './r11-render-profile.js';
 import * as T from 'three';
-import {atmosphereRecipe} from './r9-atmosphere-kit.js';
+import {atmosphereRecipe,cinematicRoute,cinematicPass} from './r9-atmosphere-kit.js';
 const plate=`
 out vec2 r9Uv;
 void main(){r9Uv=uv;gl_Position=vec4(position.xy,0.,1.);}
@@ -14,7 +14,7 @@ uniform mat4 fromClip,fromEye,solarMatrix;
 uniform vec3 eye,sunDir,sunColor,airColor;
 uniform float density,heightScale,phaseShape,pockets,motionTime,nearClear,range,canopyAmount,hasShadow;
 uniform int samples;
-uniform float cloudTier,cloudShadow,skyClock;
+uniform float cloudTier,cloudShadow,skyClock,detail,ambientShare,stableMarch,cine,bankHeight,bankWidth;
 ${cloudGLSL}
 float h(vec3 p){p=fract(p*.3183099+vec3(.1,.39,.63));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float smoothNoise(vec3 p){
@@ -31,17 +31,29 @@ void main(){
  float cosTheta=dot(sunDir,direction),g=phaseShape;
  float hg=(1.-g*g)/pow(max(.022,1.+g*g-2.*g*cosTheta),1.5);
  float phase=clamp(hg*.23,.12,2.55);
- float jitter=.43+.14*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+ float dither=.43+.14*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+ // Do not reassign the sample phase to a different screen pixel when a fixed
+ // world feature moves under the camera in the driving/playback profile.
+ float jitter=mix(dither,.5,stableMarch);
+ if(cloudTier>0.)phase=clamp(hg*.29+.24*pow(max(0.,cosTheta),12.),.11,3.15);
  for(int i=0;i<24;i++){
   if(i>=samples||tau<.045) break;
   float s=(float(i)+jitter)*stepDistance;
   vec3 p=eye+direction*s;
   float groundLayer=exp(-max(0.,p.y+.7)/heightScale);
   vec3 drift=vec3(motionTime*.12,0.,motionTime*.055);
-  float macro=smoothNoise(p*.047+drift),fine=smoothNoise(p*.108-drift*.62);
+  float macro=smoothNoise(p*.047+drift);
+  float fine=detail>.5?smoothNoise(p*.108-drift*.62):macro;
   float bank=smoothstep(.28,.68,macro*.76+fine*.24);
-  if(cloudTier>0.)phase=clamp(hg*.29+.24*pow(max(0.,cosTheta),12.),.11,3.15);
   float base=density*(.18+.82*groundLayer)*mix(1.,.41+1.32*bank,pockets);
+  if(cine>1.5){
+   // Continuous drift in world space, not animated screen-space grain.
+   // Confine the thicker air to low, gently warped banks and retain the field above.
+   float ridgeHeight=bankHeight+(macro-.5)*1.56;
+   float band=exp(-abs(p.y-ridgeHeight)/bankWidth);
+   float ribbon=smoothstep(.25,.77,macro*.86+fine*.14);
+   base*=.79+.55*band*ribbon;
+  }
   base*=mix(.29,1.,smoothstep(0.,nearClear,s));
   vec2 probe=p.xz+sunDir.xz*max(0.,4.7-p.y)/max(.24,sunDir.y);
   vec2 uv=probe/192.+.5;
@@ -59,11 +71,13 @@ void main(){
   }
   if(cloudShadow>0.){
    vec2 cp=p.xz+sunDir.xz*max(0.,48.-p.y)/max(.085,sunDir.y);
-   float lightGap=1.-r11Cloud(cp,skyClock,cloudTier);
+   float lightGap=1.-r11Cloud(cp,skyClock,cloudTier,cine);
    shade*=mix(1.,.07+.93*smoothstep(.13,.80,lightGap),cloudShadow);
   }
   float extinction=1.-exp(-max(0.,base)*stepDistance);
-  integral+=tau*extinction*(airColor*(cloudTier>=4.?.29:.39)+sunColor*(.021+shade*(cloudTier>=4.?.80:.63))*phase);
+  float soff=cine>2.5?.70:.80;
+  float forward=cine>2.5?mix(1.,1.11,smoothstep(.65,.95,cosTheta)*shade):1.;
+  integral+=tau*extinction*(airColor*ambientShare+sunColor*(.021+shade*(cloudTier>=4.?soff:.63))*phase*forward);
   tau*=1.-extinction;
  }
  rayColor=vec4(integral,tau);
@@ -84,16 +98,20 @@ void main(){
  vec4 scatter=texture2D(volume,vUv);
  if(edgeAware>.5){
   vec2 cell=vUv*lowSize-.5,base=floor(cell),f=fract(cell);
-  float ref=linearDepth(texture2D(sceneDepth,vUv).r),total=0.;vec4 sum=vec4(0.);
+  float fullDepth=texture2D(sceneDepth,vUv).r;
+  float ref=linearDepth(fullDepth),total=0.;vec4 sum=vec4(0.);
+  bool isSky=fullDepth>=.999999;
   for(int y=0;y<2;y++)for(int x=0;x<2;x++){
-   vec2 p=vec2(float(x),float(y)),uv=(base+p+.5)/lowSize;
-   float d=linearDepth(texture2D(sceneDepth,uv).r);
+   vec2 p=vec2(float(x),float(y)),uv=(clamp(base+p,vec2(0.),lowSize-1.)+.5)/lowSize;
+   float sampleDepth=texture2D(sceneDepth,uv).r;
+   float d=linearDepth(sampleDepth);
+   bool sameLayer=(sampleDepth>=.999999)==isSky;
    float spatial=(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y);
-   float w=spatial*exp(-abs(d-ref)/max(1.2,ref*.073));
+   float w=sameLayer?spatial*exp(-abs(d-ref)/max(.85,ref*.06)):0.;
    sum+=w*texture2D(volume,uv);total+=w;
   }
   if(total>.0005)scatter=sum/total;
-  else scatter=mix(vec4(0.,0.,0.,1.),scatter,.17);
+  else scatter=mix(vec4(0.,0.,0.,1.),scatter,isSky?.28:.06);
  }
  vec3 base=texture2D(image,vUv).rgb;
  if(contactAmount>0.){
@@ -103,7 +121,7 @@ void main(){
     vec2 axis=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);
     float nearDepth=linearDepth(texture2D(sceneDepth,vUv+axis*fullTexel*2.5).r);
     float delta=ref-nearDepth;
-    shade+=smoothstep(.065,.42,delta)*(1.-smoothstep(.74,2.1,delta));
+    shade+=smoothstep(.075,.40,delta)*(1.-smoothstep(.62,1.54,delta));
    }
    base*=1.-contactAmount*(shade*.25)*(1.-smoothstep(10.,33.,ref));
   }
@@ -135,9 +153,14 @@ function canopyTexture(trees=[]){
  const tex=new T.DataTexture(out,size,size,T.RedFormat,T.UnsignedByteType);
  tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearFilter;tex.needsUpdate=true;return tex;
 }
-export async function createExpeditionVolume(renderer,sun,region,{pass=10,quality='balanced',base='',r11Pass=0}={}){
+export async function createExpeditionVolume(renderer,sun,region,{pass=10,quality='balanced',base='',r11Pass=0,edition=cinematicPass(globalThis.location?.search?new URLSearchParams(globalThis.location.search).get('lighting'):0)}={}){
+ edition=cinematicPass(edition);
  const legacy=atmosphereRecipe(region,pass,quality),next=r11Pass?r11RenderProfile(r11Pass):null;
- const profile=next?{...legacy,density:legacy.density*(next.cloud>=4?1.05:1.12),steps:quality==='low'?11:quality==='high'?24:next.steps,scale:quality==='low'?.33:quality==='high'?.55:next.scale,distance:next.distance}:legacy;
+ let profile=next?{...legacy,density:legacy.density*(next.cloud>=4?1.05:1.12),steps:quality==='low'?11:quality==='high'?24:next.steps,scale:quality==='low'?.33:quality==='high'?.55:next.scale,distance:next.distance}:legacy;
+ const route=r11Pass>=5?cinematicRoute(region,edition):null;
+ const budget=route?r12VolumeBudget(quality,r11Pass):null;
+ if(route)profile={...profile,...budget,density:legacy.density*route.density,
+  height:legacy.height*route.height,nearClear:legacy.nearClear+route.extension};
  let tree=[];
  try{const r=await fetch(base+'expedition/r8-thicket.json');if(r.ok){const data=await r.json();tree=(Object.values(data)[region]??{}).trees??[];}}catch{}
  const tex=canopyTexture(tree),gl=renderer.getContext();
@@ -151,15 +174,15 @@ export async function createExpeditionVolume(renderer,sun,region,{pass=10,qualit
  const u={sceneDepth:V(depth),canopySheet:V(tex),solarDepth:V(fallbackDepth),fromClip:V(new T.Matrix4()),fromEye:V(new T.Matrix4()),
   solarMatrix:V(new T.Matrix4()),eye:V(new T.Vector3()),sunDir:V(new T.Vector3()),sunColor:V(new T.Color(profile.key)),
   airColor:V(new T.Color(profile.air)),density:V(profile.density),heightScale:V(profile.height),phaseShape:V(profile.phase),pockets:V(profile.pocket),
-  motionTime:V(0),nearClear:V(profile.nearClear),range:V(profile.distance),canopyAmount:V(profile.canopy),hasShadow:V(0),samples:V(profile.steps),cloudTier:V(next?.cloud??0),cloudShadow:V(next?.cloudShadow??0),skyClock:V(0)};
+  motionTime:V(0),nearClear:V(profile.nearClear),range:V(profile.distance),canopyAmount:V(profile.canopy),hasShadow:V(0),samples:V(profile.steps),cloudTier:V(next?.cloud??0),cloudShadow:V(next?.cloudShadow??0),skyClock:V(0),detail:V(budget?.detail??1),ambientShare:V(route?.ambient??(next?.cloud>=4?.29:.39)),stableMarch:V(route?1:0),cine:V(edition),bankHeight:V(route?.bankHeight??1.4),bankWidth:V(route?.bankWidth??3)};
  const geo=new T.PlaneGeometry(2,2),cam=new T.Camera();
  const marching=new T.ShaderMaterial({glslVersion:T.GLSL3,uniforms:u,vertexShader:plate,fragmentShader:marcher,depthTest:false,depthWrite:false,toneMapped:false});
  const compositing=new T.ShaderMaterial({uniforms:{image:V(rt.texture),sceneDepth:V(depth),volume:V(volume.texture),lowSize:V(new T.Vector2()),
-  cameraPlanes:V(new T.Vector2()),edgeAware:V(profile.edgeAware?1:0),contactAmount:V(next?.occlusion??0),contrast:V(next?.contrast??0),grade:V(next?.grade??0),skyRetention:V(next?.cloud>=4?.56:0),fullTexel:V(new T.Vector2())},vertexShader:quadVertex,fragmentShader:combine,depthTest:false,depthWrite:false});
+  cameraPlanes:V(new T.Vector2()),edgeAware:V(profile.edgeAware?1:0),contactAmount:V(budget?.contact??next?.occlusion??0),contrast:V(next?.contrast??0),grade:V(next?.grade??0),skyRetention:V(next?.cloud>=4?.56:0),fullTexel:V(new T.Vector2())},vertexShader:quadVertex,fragmentShader:combine,depthTest:false,depthWrite:false});
  const marchScene=makeScene(geo,marching),combineScene=makeScene(geo,compositing),dpr=new T.Vector2();
  let fallback=false,checked=false;
  return {profile,stats:()=>({width:rt.width,height:rt.height,integralWidth:volume.width,integralHeight:volume.height,canopyPlants:tree.length,
-  shadows:!!u.hasShadow.value,halfFloat:!!extended,fallback,pass:profile.pass,renderPass:r11Pass,steps:profile.steps,cloudShadows:next?.cloudShadow??0}),
+  shadows:!!u.hasShadow.value,halfFloat:!!extended,fallback,pass:profile.pass,renderPass:r11Pass,cinematicPass:edition,steps:profile.steps,cloudShadows:next?.cloudShadow??0,stableMarch:!!route,detail:budget?.detail??1,contact:budget?.contact??next?.occlusion??0}),
   render(scene,camera,secs){
    if(fallback){renderer.render(scene,camera);return;}
    camera.updateMatrixWorld();renderer.getDrawingBufferSize(dpr);
@@ -178,7 +201,7 @@ export async function createExpeditionVolume(renderer,sun,region,{pass=10,qualit
    u.fromClip.value.copy(camera.projectionMatrixInverse);u.fromEye.value.copy(camera.matrixWorld);u.eye.value.copy(camera.position);
    u.sunDir.value.copy(sun.position).sub(sun.target.position).normalize();
    u.sunColor.value.set(profile.key).multiplyScalar(Math.min(1.55,.75+.20*sun.intensity));
-   u.motionTime.value=(secs%600)*profile.drift;u.skyClock.value=next?.skyDrift?(secs%1200):0;
+   u.motionTime.value=secs*profile.drift;u.skyClock.value=next?.skyDrift?secs:0;
    compositing.uniforms.fullTexel.value.set(1/w,1/h);
    compositing.uniforms.lowSize.value.set(volume.width,volume.height);compositing.uniforms.cameraPlanes.value.set(camera.near,camera.far);
    renderer.setRenderTarget(volume);renderer.render(marchScene,cam);

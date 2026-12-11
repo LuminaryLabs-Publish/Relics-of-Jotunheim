@@ -68,7 +68,12 @@ export function makeR7Rock(index,lod=0){
      (w*spec.depth-y*spec.tilt*.23)*weather+geometryBedding*w];
   for(const [n,d,f] of cuts)projectCut(p,n,d,f);
   // Flatten only the bottom, retaining a closed contact disk for placement.
-  p[1]=Math.max(-.70+.04*geoSeedPhase(spec.seed),p[1]);
+  // Convex shoulder goes into a broader, flatter buried contact zone.
+  // Do not increase radial footprint or move the authored pivot.
+  const foot=-.65+.035*geoSeedPhase(spec.seed);
+  const support=clamp((-p[1]-.44)/.22,0,1);
+  const s=support*support*(3-2*support);
+  p[1]=Math.max(foot,p[1]-.036*s);
   const px=p[0]*co+p[2]*si,pz=-p[0]*si+p[2]*co;
   position.setXYZ(i,px,p[1],pz);
   minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);maxR=Math.max(maxR,Math.hypot(px,pz));

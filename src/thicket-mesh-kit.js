@@ -29,9 +29,9 @@ function stem(mesh,ends,r0,r1,color,n=5){
  }
 }
 function leaf(mesh,a,d,len,w,col,fold){
- const s=vector(-d.z,0,d.x).normalize(),center=a.clone().addScaledVector(d,len*.43);
+ const s=vector(-d.z,0,d.x).normalize(),center=a.clone().addScaledVector(d,len*.43).addScaledVector(up,-fold*.22);
  const base=mesh.v(a,col.clone().multiplyScalar(.72)),l=mesh.v(center.clone().addScaledVector(s,w),col),
- right=mesh.v(center.clone().addScaledVector(s,-w),col),crest=mesh.v(center.clone().addScaledVector(up,fold),col.clone().multiplyScalar(1.1)),
+ right=mesh.v(center.clone().addScaledVector(s,-w*.89).addScaledVector(up,-fold*.16),col.clone().multiplyScalar(.89)),crest=mesh.v(center.clone().addScaledVector(up,fold),col.clone().multiplyScalar(1.1)),
  tip=mesh.v(a.clone().addScaledVector(d,len),col);
  mesh.tri(base,l,crest);mesh.tri(l,tip,crest);mesh.tri(base,crest,right);mesh.tri(right,crest,tip);
 }
@@ -50,7 +50,7 @@ export function forestSpruce(recipe,far=false){
    if(!far)stem(m,[a,mid,tip],.023*(1-t)+.005,.0021,col,3);
    // Solid layered boughs read from the path; side fans preserve perforated silhouettes.
    leaf(m,a.clone().lerp(tip,.15),d.clone().addScaledVector(up,-.12).normalize(),length*.92,
-    .062+length*.203,base.clone().multiplyScalar(.78+r*.033),.044+length*.057);
+    .062+length*(far?.219:.203),base.clone().multiplyScalar(.78+r*.033),far?.036+length*.040:.044+length*.057);
    leaf(m,a.clone().lerp(tip,.29).addScaledVector(up,.045),d.clone().addScaledVector(up,.17).normalize(),length*.73,
     .053+length*.17,base.clone().multiplyScalar(.89+r*.034),.05);
    for(let k=1;k<=(far?2:3);k++){
@@ -63,8 +63,10 @@ export function forestSpruce(recipe,far=false){
    }
   }
  }
- const leader=center(.88);
- for(let i=0;i<4;i++){const a=i*tau/4+.13;leaf(m,leader,vector(Math.cos(a)*.39,.93,Math.sin(a)*.39),h*.13,.085,base,.05);}
+ for(let i=0;i<4;i++){
+  const a=i*2.39996+recipe*.21,anchor=center(.862+.031*i),reach=(.16+.015*(3-i));
+  leaf(m,anchor,vector(Math.cos(a)*.64,.77,Math.sin(a)*.64).normalize(),reach,.034+.010*(3-i),base.clone().multiplyScalar(1.09+.055*i),.023);
+ }
  return m.geometry(1.16);
 }
 export function shrubGeometry(recipe,far=false){
@@ -82,7 +84,7 @@ export function shrubGeometry(recipe,far=false){
     const ang=t+side*(.39+rnd()*1.24);
     const dir=vector(Math.cos(ang),.20+rnd()*.67,Math.sin(ang)).normalize();
     const c=colors[Math.floor(rnd()*colors.length)].clone().multiplyScalar(.77+.34*s);
-    leaf(m,p,dir,(kind===2?.29:.22)*(1.09-s*.44)*(.75+.48*rnd()),kind===2?.069:kind===1?.061:.091,c,.027);
+    leaf(m,p,dir,(kind===2?.29:.22)*(1.09-s*.44)*(.75+.48*rnd()),(kind===2?.069:kind===1?.061:.091)*(far?1.12:1),c,far?.018:.027);
    }
   }
  }

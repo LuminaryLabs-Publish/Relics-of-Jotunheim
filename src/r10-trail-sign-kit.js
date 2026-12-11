@@ -16,7 +16,7 @@ export function mountTrailSigns(root,route,world){
   const mat=new T.MeshBasicMaterial({map:tex,side:T.FrontSide});faces.set(key,mat);return mat;
  }
  const face=new T.PlaneGeometry(.87,.45);
- for(const p of route.boards){
+ for(const p of [...route.boards,...(route.downstreamBoards??[])]){
   const isGate=p.role==='timberline',sign=new T.Group();sign.name='Return marker • '+p.role;
   sign.position.set(p.x,p.y-.025,p.z);
   sign.quaternion.setFromAxisAngle(groupAxis,p.angle);
@@ -24,7 +24,7 @@ export function mountTrailSigns(root,route,world){
   stem.position.y=.92;back.position.y=1.52;gem.position.y=1.98;
   sign.add(stem,back,gem);
   // The campward label is read by a player arriving from north; the reverse names the wilds.
-  for(const [signZ,title,detail] of [[-1,'CAMP',isGate?'TIMBERLINE':'CROSSING'],[1,'WILDS',isGate?'NORTH TRAIL':'CROSSING']]){
+  for(const [signZ,title,detail] of [[-1,'CAMP',isGate?'TIMBERLINE':'CROSSING'],[1,'WILDS',isGate?'NORTH TRAIL':p.route?'RIDGE TRAIL':'CROSSING']]){
    const m=new T.Mesh(face,label(title,detail));
    m.position.set(0,1.52,.064*signZ);m.rotation.y=signZ<0?Math.PI:0;sign.add(m);
   }

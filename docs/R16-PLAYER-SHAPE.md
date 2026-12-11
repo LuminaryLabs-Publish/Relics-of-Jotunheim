@@ -1,0 +1,8 @@
+# R16 seeded playable shape
+
+Original is unchanged for omitted seed, null, numeric 0, and string "0". Other seeds feed deterministic bounded dimensions for head/face, hips, shoulders, ribcage, torso length, tibia and femur. This changes actual proportions rather than tint or a single object scale. In the 100-seed QA window (1000–1099), nominal stature varied from 2.057 to 2.296 m, shoulders from 0.904× to 1.110× rest width, and legs from 0.868 to 1.016 m.
+
+The warp is monotone, symmetric, ground-anchored and smooth through the anatomical height landmarks. It maps mesh vertices, normals, all neutral joints and the inset eyes. The existing briefs are part of the same welded skin topology as the underlying surface and therefore stay fitted. The procedural gameplay model has no swappable equipment; existing imported fighter models are independent and unchanged by this seed option. Native locomotion/contact remains authoritative. The animation adapter uses actual seeded tibia/femur lengths and hip positions in its existing IK, plus the same already-tested motion and combat states.
+
+- `tests/r16-player-variant.test.mjs` verifies 100 distinct geometry fingerprints, unchanged topology, paint and skin weights, ground-plane stability and normalized finite normals. It also covers Original exact equality and selected fitting/pose/reset probes.
+- `scripts/r16-player-lab.html` and `scripts/verify-r16-player-native.mjs` render the real production rig in a software-WebGL browser. The receipt and images in `artifacts/r16-player/` cover Original plus five selected variants in front, turned, and stride views. These are geometry and visual fixture checks, not target-device FPS or a full gameplay certification.

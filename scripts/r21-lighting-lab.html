@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset=utf-8><title>R21 procedural light review</title><style>body{margin:0;background:#1a252d}canvas{display:block}</style></head><body>
+<script type=module>
+import * as T from "three";
+import {createR11Sky} from "/src/r11-sky-kit.js";
+import {createExpeditionVolume} from "/src/r9-volume-kit.js";
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(478,270);renderer.setPixelRatio(1);
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+document.body.append(renderer.domElement);
+const color=(s)=>new T.MeshStandardMaterial({color:s,roughness:.91});
+const stem=color('#51472f'),green=color('#384d40'),granite=color('#6e7879'),snow=color('#c4ced1'),soil=color('#677970'),path=color('#989280'),amber=color('#be8d51');
+const tilt=.38;
+function mesh(scene,geo,mat,x,y,z,angle=0){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.y=angle;m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+function land(scene,weather){
+ const g=new T.PlaneGeometry(185,185,48,48),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=-p.getY(i);p.setZ(i,.5*Math.sin(x*.19+z*.12)+.24*Math.cos(z*.25-x*.16));}
+ g.computeVertexNormals();const ground=mesh(scene,g,weather?snow:soil,0,-.42,-36);ground.rotation.x=-Math.PI*.5;ground.castShadow=false;
+ const lane=mesh(scene,new T.PlaneGeometry(4.9,100),path,0,.31,-44);lane.rotation.x=-Math.PI*.5;lane.castShadow=false;
+ for(let j=0;j<18;j++){
+  const side=j%2?1:-1,x=side*(6.1+(j%5)*3)+Math.sin(j*51.)*1.6,z=-7-j*3.52;
+  const h=3.0+(j%6)*.82;
+  mesh(scene,new T.CylinderGeometry(.11,.24,h,7),stem,x,h*.5,z);
+  for(let b=0;b<3;b++){const f=1-b*.23;mesh(scene,new T.ConeGeometry((.85+h*.17)*f,h*.57*f,7),green,x,h*(.57+b*.17),z,j*.43+b*.3);}
+ }
+ for(let i=0;i<8;i++){const z=-8-i*5.2;const m=mesh(scene,new T.DodecahedronGeometry(.72+(i%3)*.27,0),granite,(i%2?1:-1)*(3.5+i*.36),.26,z,i*.73);m.scale.set(1.4,.54,.85);}
+ if(weather)for(let i=0;i<5;i++){const m=mesh(scene,new T.DodecahedronGeometry(3.8+(i%2),1),granite,(-2+i)*9,1.5,-52-i*3);m.scale.set(1,2.4,1.1);}
+ else {
+  for(const x of [-2.8,2.8])mesh(scene,new T.BoxGeometry(.85,5.3,1),granite,x,2.65,-25);
+  mesh(scene,new T.BoxGeometry(6.4,1,1),granite,0,5.35,-25);
+  mesh(scene,new T.BoxGeometry(.23,.4,.2),amber,2.32,2.1,-23.7);
+ }
+}
+const cache=new Map();
+async function setup(kit,edition){
+ const key=kit+edition;if(cache.has(key))return cache.get(key);
+ const weather=kit==='weather',skyOnly=kit==='sky',zone=weather?1:0;
+ const scene=new T.Scene();scene.background=new T.Color('#75a0b2');
+ const sun=new T.DirectionalLight(weather?'#d3dafa':'#ffe0ad',2.05);sun.position.set(-15,21,-30);sun.castShadow=true;
+ Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,far:95});sun.shadow.mapSize.set(512,512);
+ scene.add(sun,new T.HemisphereLight(weather?'#a4bcd7':'#ccdbef','#4f4c45',1.06));
+ if(!skyOnly)land(scene,weather);
+ const sky=createR11Sky(scene,sun,zone,5,{edition}), camera=new T.PerspectiveCamera(59,478/270,.1,130);
+ const volume=skyOnly?null:await createExpeditionVolume(renderer,sun,zone,{quality:'low',r11Pass:5,base:'/',edition});
+ const k={scene,sun,sky,camera,volume};cache.set(key,k);return k;
+}
+window.r21LightShot=async(kit,edition,angle=0,secs=28)=>{
+ const {scene,camera,sky,volume}=await setup(kit,edition);
+ if(kit==='sky'){camera.position.set(2,4,11);camera.lookAt(-13+angle*16,11+angle*18,-32);}
+ else {camera.position.set(3+angle*10,2.38+angle*2.7,9-angle*9);camera.lookAt(-3+angle*6,2.56,-47);}
+ sky.update(camera,secs);
+ if(volume)volume.render(scene,camera,secs);else renderer.render(scene,camera);
+ return {png:renderer.domElement.toDataURL('image/png').split(',')[1],sky:sky.stats(),volume:volume?.stats()};
+};
+</script></body></html>
