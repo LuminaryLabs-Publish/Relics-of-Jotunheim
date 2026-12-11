@@ -1,0 +1,412 @@
+{
+  "width": 1024,
+  "height": 512,
+  "views": 26,
+  "alpha": "mesh-rasterized",
+  "pngSHA256": "51aad2e708c8a2dac8e8b604d7f86b5f32244654601d8431adf8b42c6b81c659",
+  "entries": [
+    {
+      "id": "forest-0",
+      "source": "foliageGeometry(tree,0,0,1)",
+      "meshHash": "5a7013c187281ed142af6f8f8d72a66dd4c0500177939e7e90cbd517b184910d",
+      "views": [
+        {
+          "x": 0,
+          "y": 0,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.117653799057007,
+          "minY": -0.2904884614050388,
+          "maxY": 3.5263779781758786,
+          "opaquePixels": 3051,
+          "alphaSHA256": "730a0461188cf351840f8a7c8451052c74ab2f3f67a46434c73f6910faf3fbbd",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 128,
+          "y": 0,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.0254368662834168,
+          "minY": -0.2904884614050388,
+          "maxY": 3.5263779781758786,
+          "opaquePixels": 3153,
+          "alphaSHA256": "bc5ab613d4b334f4e796b0654f4113f5227685390472dbce57775e6562158bdf",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-1",
+      "source": "foliageGeometry(tree,1,0,1)",
+      "meshHash": "5aae6ab21c29bc22af2fcd85757af4479c2f534a389a034f08b4e4b8ca7cf746",
+      "views": [
+        {
+          "x": 256,
+          "y": 0,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.062105792760849,
+          "minY": -0.2972330828011036,
+          "maxY": 3.693370610922575,
+          "opaquePixels": 2805,
+          "alphaSHA256": "440471a1adf0db83f24cf36a7b31f897363f9463a3c2eab504f2a9953b65f68b",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 384,
+          "y": 0,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 0.9515839338302613,
+          "minY": -0.2972330828011036,
+          "maxY": 3.693370610922575,
+          "opaquePixels": 3234,
+          "alphaSHA256": "67a7ebd5a0164f64b1b21dccfa597bae2ee4219e7a2f9676981d8cc0035aed8b",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-2",
+      "source": "foliageGeometry(tree,2,0,1)",
+      "meshHash": "2cec0f79cb4d83adc36d424af880f303a012f802b8241b3d56f05e6e2ffe1074",
+      "views": [
+        {
+          "x": 512,
+          "y": 0,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.0357387185096742,
+          "minY": -0.3115298621356487,
+          "maxY": 3.8607907243072987,
+          "opaquePixels": 2912,
+          "alphaSHA256": "2d37ee6be0df8525919b89509cbca78a57eafd95af8edfe2703495eb78f81de4",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 640,
+          "y": 0,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 0.8883665800094606,
+          "minY": -0.3115298621356487,
+          "maxY": 3.8607907243072987,
+          "opaquePixels": 3433,
+          "alphaSHA256": "986c3f31afc68a9ef04e529cb5211d517ccc6bf2b922aa6c7a5a5df799da5fb2",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-3",
+      "source": "foliageGeometry(tree,3,0,1)",
+      "meshHash": "ce07761795758eabdf65674f9fc11c1e02e3b9ec652a0ea2984e733f111d709e",
+      "views": [
+        {
+          "x": 768,
+          "y": 0,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 0.9523446857929231,
+          "minY": -0.3184117914736271,
+          "maxY": 4.027791129201651,
+          "opaquePixels": 3260,
+          "alphaSHA256": "5be67db7d50195b1b463802e04868f030ff9af749442c22853110305e59a6700",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 896,
+          "y": 0,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.0766802608966828,
+          "minY": -0.3184117914736271,
+          "maxY": 4.027791129201651,
+          "opaquePixels": 3032,
+          "alphaSHA256": "0976511aa8958e5954b588ad664065ff08ed01236b11ffdee834102d7d8d389c",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-4",
+      "source": "foliageGeometry(tree,4,0,1)",
+      "meshHash": "35181b32bbae922bd866dedb64222e9a3c1dacda8703cad3a2559b4c4e792b1e",
+      "views": [
+        {
+          "x": 0,
+          "y": 128,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 0.9652924180030824,
+          "minY": -0.32549266174435615,
+          "maxY": 4.1948027949035165,
+          "opaquePixels": 2925,
+          "alphaSHA256": "d3486cec442b7cad392aabcca69696f22e79691d6cf9d2a2690f4dc5dcf2c7ed",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 128,
+          "y": 128,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.0744572758674622,
+          "minY": -0.32549266174435615,
+          "maxY": 4.1948027949035165,
+          "opaquePixels": 2701,
+          "alphaSHA256": "c3b2ce7f596e89d5d1045306ef64dbda2d310a13c472a6139bb71ebd03fb09ff",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-5",
+      "source": "foliageGeometry(tree,5,0,1)",
+      "meshHash": "6bc4a5607042be64ba9dec338a76493059bbe45968dc4446cf60cab92ec675de",
+      "views": [
+        {
+          "x": 256,
+          "y": 128,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.0803907871246339,
+          "minY": -0.33924927726387977,
+          "maxY": 4.362192081063986,
+          "opaquePixels": 2758,
+          "alphaSHA256": "5e9d304315e0b4c5f2c5f5f893e24c2320f9d86e4ff703615003254c81ec1161",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 384,
+          "y": 128,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.0273917555809022,
+          "minY": -0.33924927726387977,
+          "maxY": 4.362192081063986,
+          "opaquePixels": 2917,
+          "alphaSHA256": "ebe8ba901743d3851acbedd608c70535267fbaf7c4b9f383ce2e498f38eb7b0b",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-6",
+      "source": "foliageGeometry(tree,6,0,1)",
+      "meshHash": "623b7a889616ae780ee75d64222d0b88f5607f86a04b95dcc61cbaa86f179ea1",
+      "views": [
+        {
+          "x": 512,
+          "y": 128,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.0862410306930543,
+          "minY": -0.3464350989460945,
+          "maxY": 4.529209687411785,
+          "opaquePixels": 2648,
+          "alphaSHA256": "427e327ff605a673648ee02f541c1206cbe5b1562abf97c782f0efad02f7c8bc",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 640,
+          "y": 128,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 0.972265923023224,
+          "minY": -0.3464350989460945,
+          "maxY": 4.529209687411785,
+          "opaquePixels": 2928,
+          "alphaSHA256": "f1681ea6bedc495b0fbf212973a0c11c45ebc59decbee9ee89ce8e6c6854185e",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-7",
+      "source": "foliageGeometry(tree,7,0,1)",
+      "meshHash": "06a62523ec253b5f88c508be0a4fc95ff7569d9f3ea224fbc51841f83b9a25f6",
+      "views": [
+        {
+          "x": 768,
+          "y": 128,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.1213403940200806,
+          "minY": -0.29112163811922076,
+          "maxY": 3.5822573515772818,
+          "opaquePixels": 3006,
+          "alphaSHA256": "9949d575302d0d8a6a35d336631bf63d9f7217a67780ce60e5e02f8cafd1a557",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 896,
+          "y": 128,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.067139881849289,
+          "minY": -0.29112163811922076,
+          "maxY": 3.5822573515772818,
+          "opaquePixels": 3273,
+          "alphaSHA256": "ee2f2560ccbd05370e6d5d505844bb8b8a18de0bb821ae20a8196df3f2404d8c",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-8",
+      "source": "foliageGeometry(tree,8,0,1)",
+      "meshHash": "a725dedf4cf691c0c67351e1c3a41b390c6c4409f1c5fa71fe11f33fa2518cd7",
+      "views": [
+        {
+          "x": 0,
+          "y": 256,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.0999343037605287,
+          "minY": -0.3055502760410309,
+          "maxY": 3.749684928655624,
+          "opaquePixels": 2912,
+          "alphaSHA256": "47054dbd8c525189c62e529ea5c2f571fcb03015c6d7de37bb9c770a327ac9e4",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 128,
+          "y": 256,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.0041901648044587,
+          "minY": -0.3055502760410309,
+          "maxY": 3.749684928655624,
+          "opaquePixels": 3266,
+          "alphaSHA256": "f5c71b8632c415a95dd3f785f3443405fb923190bb8f6a326c5b18f3ee126ed2",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "forest-9",
+      "source": "foliageGeometry(tree,9,0,1)",
+      "meshHash": "84902c49d3ddf0d0f474f90d3c25e7a6b422849d4f2493a5a6e039e2c211e587",
+      "views": [
+        {
+          "x": 256,
+          "y": 256,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 0.938793557882309,
+          "minY": -0.31234798520803453,
+          "maxY": 3.9166805663704873,
+          "opaquePixels": 3289,
+          "alphaSHA256": "e463a9a8551b2aa0b71be89242b61b239d4911ce9ce106ec25cea4cafb72a866",
+          "sourceTriangles": 2158
+        },
+        {
+          "x": 384,
+          "y": 256,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.0745040237903596,
+          "minY": -0.31234798520803453,
+          "maxY": 3.9166805663704873,
+          "opaquePixels": 2973,
+          "alphaSHA256": "eef9c04f437c9ae883a9c270d0a16321f2ffa4e8a8f043eaab895227fe8566a0",
+          "sourceTriangles": 2158
+        }
+      ]
+    },
+    {
+      "id": "hero-3083",
+      "source": "makeSpruce(3083,lod=1)",
+      "meshHash": "1dc099d2a3c77a2f272ce5bfd532df8a2cac3893d221fe781bd07c00df589259",
+      "views": [
+        {
+          "x": 512,
+          "y": 256,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.227953064441681,
+          "minY": -0.3591135397553444,
+          "maxY": 3.7310058578848837,
+          "opaquePixels": 1166,
+          "alphaSHA256": "199a272f5d614e85ceaaed12815c7328c0ac7ac6321978b046342628d4ff11b4",
+          "sourceTriangles": 6442
+        },
+        {
+          "x": 640,
+          "y": 256,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.1681416869163515,
+          "minY": -0.3591135397553444,
+          "maxY": 3.7310058578848837,
+          "opaquePixels": 1275,
+          "alphaSHA256": "b492eb5e5da39a3e22e9a73bfec609a54ad6fabe37f51a8326bb39465126ed3e",
+          "sourceTriangles": 6442
+        }
+      ]
+    },
+    {
+      "id": "hero-4149",
+      "source": "makeSpruce(4149,lod=1)",
+      "meshHash": "1aa0be8daf181a1e1ab6f26c0ba77735282039f189c5da303e515f13e4a5f013",
+      "views": [
+        {
+          "x": 768,
+          "y": 256,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.3577718496322633,
+          "minY": -0.3697403374314308,
+          "maxY": 3.918745950162411,
+          "opaquePixels": 1220,
+          "alphaSHA256": "e79c97c3ed5e11a298abcd8bb7eea70ad7ca7b043551a037b7046851827fcd01",
+          "sourceTriangles": 7090
+        },
+        {
+          "x": 896,
+          "y": 256,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.689282023906708,
+          "minY": -0.3697403374314308,
+          "maxY": 3.918745950162411,
+          "opaquePixels": 948,
+          "alphaSHA256": "138c12bb6b2d043fb126bdc1c832f356f4f205a831848b6423a5179cc0d916c6",
+          "sourceTriangles": 7090
+        }
+      ]
+    },
+    {
+      "id": "hero-8317",
+      "source": "makeSpruce(8317,lod=1)",
+      "meshHash": "af0dd443d66a439cfc6cd64164d13e89ffdbb85bc94c53a3c17f47be8b6496d8",
+      "views": [
+        {
+          "x": 0,
+          "y": 384,
+          "size": 128,
+          "yaw": 0.0,
+          "halfWidth": 1.327864980697632,
+          "minY": -0.3598453322052956,
+          "maxY": 3.7439341911673547,
+          "opaquePixels": 1126,
+          "alphaSHA256": "9bc9fa52b086d5757d7a1c6c9957ae1bac07af2b659ada7fa05bbf157c8f4008",
+          "sourceTriangles": 6348
+        },
+        {
+          "x": 128,
+          "y": 384,
+          "size": 128,
+          "yaw": 1.5707963267948966,
+          "halfWidth": 1.852374315261841,
+          "minY": -0.3598453322052956,
+          "maxY": 3.7439341911673547,
+          "opaquePixels": 785,
+          "alphaSHA256": "5ae3af18e47c96c32c0575d61418c4cda5d1a27b7850cccbf93bf65ad46b4362",
+          "sourceTriangles": 6348
+        }
+      ]
+    }
+  ]
+}

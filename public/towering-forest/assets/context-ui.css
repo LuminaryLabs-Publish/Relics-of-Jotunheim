@@ -1,0 +1,49 @@
+:root{--rui-ink:#0b1519;--rui-ice:#eae7dc;--rui-fir:#263d3b;--rui-gilt:#bfaa76;--rui-sage:#a4bdb3}
+#rui[hidden],#rui [hidden]{display:none!important}
+#rui{position:fixed;inset:0;pointer-events:none;z-index:9;color:var(--rui-ice)}
+#rui button,#rui dialog{pointer-events:auto}
+#rui dialog,.rui-panel,#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]){color:var(--rui-ice)!important;background:linear-gradient(146deg,#081316fa,#182923ee)!important;border:1px solid #8d7c55!important;border-radius:4px!important;box-shadow:0 15px 44px #0008}
+#rui dialog{inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;margin:0;width:min(370px,calc(100vw - 32px));max-height:86dvh;padding:clamp(16px,4vw,28px);box-sizing:border-box;font:16px/1.45 system-ui;overflow:auto}
+#rui dialog::backdrop{background:#070e1170}
+#rui h2,#settlement strong,#character-menu header b,#roj-hunt>strong{font:500 26px/1.15 Georgia,serif!important;color:#f6ebcd!important;margin:6px 0 12px}
+.rui-kicker{font:600 11px/1.2 system-ui;text-transform:uppercase;letter-spacing:.2em;color:#c6ad79;margin:0}
+#rui .rui-action,#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]) button,#roj-hunt button,#character-menu button{min-height:46px!important;color:#eae7dc!important;border:0!important;border-bottom:1px solid #bda1654a!important;background:#111b1c!important;border-radius:3px!important;cursor:pointer;font:500 18px/1.16 Georgia,serif!important}
+#rui .rui-action{display:flex;align-items:center;gap:13px;box-sizing:border-box;text-align:left;padding:8px 13px}
+#rui .rui-action:hover,#rui .rui-action:focus-visible,#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]) button:hover,#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]) button:focus-visible{background:#2a4240!important;outline:2px solid #cdb573;outline-offset:2px}
+#rui .rui-action svg,#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]) svg{width:29px;height:29px;flex:none}
+.rui-stone{fill:#233b36;stroke:#b19861;stroke-width:1.25}.rui-inscription{fill:none;stroke:#eee0ad;stroke-width:1.15}
+[data-kind=hearthseal] .rui-stone,[data-relic=hearthseal] .rui-stone{fill:#683b27;stroke:#edb27d}
+[data-kind=stormglass] .rui-stone,[data-relic=stormglass] .rui-stone{fill:#413955;stroke:#c2b4e7}
+.rui-list{display:grid;gap:7px}.rui-regions{display:grid;gap:6px}.rui-regions select,#roj-hunt select{min-height:46px;background:#1b322e;color:var(--rui-ice);font:16px system-ui;border:1px solid #847959;border-radius:3px}
+#rui .rui-menu-button{position:absolute;bottom:max(13px,env(safe-area-inset-bottom));right:max(13px,env(safe-area-inset-right));min-height:48px!important;background:#0a1719dc!important}
+#rui-context{position:absolute;left:var(--rx);top:var(--ry);transform:translate(-50%,-110%);max-width:min(450px,calc(100vw - 20px));color:#f3eddb!important;background:#0b181aed!important;border:1px solid #b6a16e!important;white-space:normal}
+.rui-pill{position:absolute;left:50%;transform:translateX(-50%);max-width:min(520px,calc(100vw - 22px));padding:8px 13px;border:1px solid #a98d5f78;background:#0c191de8;border-radius:3px;font:15px/1.35 Georgia,serif;box-shadow:0 3px 15px #0006;text-align:center}
+#rui-trail{top:max(14px,env(safe-area-inset-top))}#rui-message{bottom:24px}
+body[data-context-ui=expedition] [data-context-expedition],body[data-context-ui=expedition] [data-context-diagnostics],body[data-context-ui=expedition] [data-context-mouse],body[data-context-ui=expedition] #settlement:not([data-context-camp=talk],[data-context-camp=ambient-talk]),body[data-context-ui=expedition]:not([data-context-trials-open=yes]) #roj-hunt:not([data-context-trial-active=yes]){display:none!important}
+#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]){right:50%!important;transform:translateX(50%);bottom:max(80px,12vh)!important;width:min(460px,calc(100vw - 28px));max-width:unset!important;box-sizing:border-box;padding:16px 19px!important;z-index:8!important;font-size:15px!important;}
+#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]) button{display:flex;align-items:center;column-gap:11px;width:100%;box-sizing:border-box;margin:5px 0!important;padding:7px 10px!important;text-align:left}
+#character-menu{background:linear-gradient(145deg,#081316,#192a25)!important;border:1px solid #8d7c55!important;color:var(--rui-ice)!important}
+#character-menu header{background:#14251f!important;border-bottom:1px solid #8d7c55;margin:0;padding:8px 13px!important}
+#character-menu iframe{height:calc(100% - 64px)!important}#character-menu button{padding:8px 14px!important}
+#roj-hunt{background:#0c191bf5!important;border-color:#8d7c55!important}#roj-hunt select,#roj-hunt button{min-height:46px!important}
+@media(max-width:520px){#settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk]){bottom:74px!important;max-height:65dvh;overflow:auto}#rui-context{font-size:16px!important;max-width:calc(100vw - 18px)}#rui-message{bottom:74px}#rui dialog{right:12px;bottom:12px}}
+.rui-keys{font:13px/1.5 system-ui;color:#b6c8c3;margin:15px 0 0}
+body.rui-foundry{color:#eee8d8;background:#12201e;--edge:#7f7256;--accent:#e5c88b;--sub:#aebdb1}
+body.rui-foundry :is(h1,h2,summary){font-family:Georgia,serif;color:#f3e5c6}
+body.rui-foundry :is(button,select,input:not([type=range]):not([type=file])){min-height:44px!important;border-color:#8b7951!important;color:#ede7d9}
+body.rui-foundry button:focus-visible,body.rui-foundry summary:focus-visible{outline:2px solid #dbc27d;outline-offset:2px}
+
+#rui .rui-action img,#settlement [data-context-button] img{display:block;object-fit:contain;width:34px;height:34px;flex:none}
+#rui:has(dialog[open]) :is(#rui-context,#rui-trail,#rui-message,.rui-menu-button){visibility:hidden}
+@media(min-width:860px){
+ #settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk])[data-context-side=right]{right:22px!important;left:auto!important;transform:none;bottom:80px!important}
+ #settlement:is([data-context-camp=talk],[data-context-camp=ambient-talk])[data-context-side=left]{left:22px!important;right:auto!important;transform:none;bottom:80px!important}
+}
+
+body[data-context-ui=expedition] #roj-hunt{display:none!important}
+#rui .rui-trials{gap:9px}
+#rui .rui-trials .rui-kicker{margin:10px 0 2px}
+#rui .rui-rival{min-height:51px!important}
+#rui .rui-gallery{text-decoration:none;color:var(--rui-ice)}
+#rui .rui-gallery:focus-visible{outline:2px solid #dbc27d;outline-offset:2px}
+#rui[data-cue=hunt] #rui-trail{border-color:#ceaa71;color:#fff0d2}

@@ -100,3 +100,8 @@ Start the included build with `node serve-preview.mjs`. Open the printed expedit
 ## R14 · The Long Road
 
 Open the URL from `node serve-preview.mjs`. Follow the marked trail beyond the original expedition edge. H changes the waystone guidance toward camp. Wild rivals are optional; stay on the road to pass. See [R14 results](docs/R14-RESULTS.md) for the five builds and exact checks.
+
+### Towering Forest (R48)
+
+[Play the Towering Forest build](https://luminarylabs-publish.github.io/Relics-of-Jotunheim/towering-forest/).
+This versioned Pages release preserves the existing home page and playable build.
