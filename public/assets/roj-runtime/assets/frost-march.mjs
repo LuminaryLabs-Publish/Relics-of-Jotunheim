@@ -93,10 +93,11 @@ let playing=false,revealed=false,time=0,broken=0,walk=0,mode='town',safe=false,l
 const rally=new T.Group;scene.add(rally);rally.position.set(-126,height(-126,182),182);
 const beacon=setupMesh(cone,amber,rally,0,5.4,0,1.2,2.3,1.2);setupMesh(cube,rock,rally,0,2.4,0,1.1,4.8,1.1);
 function setHud(){
+ $('#coast-quest').hidden=!(safe&&alive&&!match);
  const mins=Math.floor(time/60).toString().padStart(2,'0'),sec=Math.floor(time%60).toString().padStart(2,'0');
  $('#phase').textContent=revealed?`The march · ${mins}:${sec} / 40:00`:'Hearthward';
  $('#order').textContent=!alive?'Caught by the march':mode==='complete'?'The last giant has passed':safe?'Shelter reached':revealed?'Reach the amber shelter at the bend':'Follow the road to the ridge';
- $('#info').textContent=!alive?'Press Restart to try another route.':revealed?(safe?'Watch the march from shelter.':`${broken} trees felled · Keep clear of the footfalls.`):'WASD or arrows · Shift to sprint';
+ $('#info').textContent=!alive?'Press Restart to try another route.':revealed?(safe?'Watch from shelter or sail to lure the vanguard.':`${broken} trees felled · Keep clear of the footfalls.`):'WASD or arrows · Shift to sprint';
 }
 function pop(x,z){
  const y=height(x,z);

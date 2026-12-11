@@ -13,14 +13,19 @@ export function makeWaveKit(){
  }
  const chop=new T.DataTexture(normal,res,res,T.RGBAFormat,T.UnsignedByteType);
  chop.minFilter=chop.magFilter=T.LinearFilter;chop.wrapS=chop.wrapT=T.RepeatWrapping;chop.needsUpdate=true;
- const uniforms={wakeTrace:{value:tex},chop:{value:chop},bow:{value:new T.Vector4()},time:{value:0},sun:{value:new T.Vector3(-.55,.31,-.76).normalize()}};
+ const uniforms={wakeTrace:{value:tex},chop:{value:chop},bow:{value:new T.Vector4()},poolShape:{value:new T.Vector4()},poolDrain:{value:0},intake:{value:new T.Vector4()},intakeHeading:{value:0},time:{value:0},sun:{value:new T.Vector3(-.55,.31,-.76).normalize()}};
  const mat=new T.ShaderMaterial({uniforms,vertexShader:`
-  uniform float time; varying vec3 w;
+  uniform float time; uniform vec4 poolShape; uniform float poolDrain; varying vec3 w;
   float tide(vec2 p){return .68*sin(.064*p.x+.034*p.y+time*.66)+.42*sin(-.028*p.x+.082*p.y-time*.83)+.23*sin(.16*p.x+.104*p.y+time*1.3);}
-  void main(){vec4 q=modelMatrix*vec4(position,1.);q.y+=tide(q.xz);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}
+  float pool(vec2 p){
+    if(poolShape.z<=0.)return 0.;
+    float r=length(p-poolShape.xy)/poolShape.z;
+    return poolShape.w*(1.-smoothstep(.45,1.03,r))-48.*poolDrain*(1.-smoothstep(.02,.80,r));
+   }
+   void main(){vec4 q=modelMatrix*vec4(position,1.);q.y+=tide(q.xz)+pool(q.xz);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}
  `,fragmentShader:`
   uniform float time; uniform vec3 sun; varying vec3 w;
-  uniform sampler2D chop; uniform sampler2D wakeTrace; uniform vec4 bow;
+  uniform sampler2D chop; uniform sampler2D wakeTrace; uniform vec4 bow; uniform vec4 poolShape; uniform float poolDrain; uniform vec4 intake; uniform float intakeHeading;
   vec2 field(vec2 p,vec4 b,float age){
    vec2 f=vec2(sin(b.z),cos(b.z)),side=vec2(f.y,-f.x),rel=p-b.xy;
    float d=-dot(rel,f),l=dot(rel,side);
@@ -33,6 +38,14 @@ export function makeWaveKit(){
    return vec2(crest*diverging*lifetime+nearBow*.44,lane*.59+crest*lifetime*.29+nearBow*.48);
   }
   void main(){vec2 p=w.xz;
+  vec2 radial=p-poolShape.xy;float rr=length(radial)/max(1.,poolShape.z);
+  float cut=poolDrain*.66;
+  vec2 move=p-intake.xy;
+  float cH=cos(intakeHeading),sH=sin(intakeHeading);
+  vec2 iN=abs(vec2(cH*move.x-sH*move.y,sH*move.x+cH*move.y))/max(vec2(1.),intake.zw);
+  float oral=pow(pow(iN.x,4.)+pow(iN.y,4.),.25);
+  float expose=.94*poolDrain;
+  if(poolShape.z>0.&&poolDrain>.23&&intake.z>2.&&oral<expose*(.98+.02*sin(atan(radial.y,radial.x)*7.+time*1.5)))discard;
   float a=.064*p.x+.034*p.y+time*.66,b=-.028*p.x+.082*p.y-time*.83,c0=.16*p.x+.104*p.y+time*1.3;
   float h=.68*sin(a)+.42*sin(b)+.23*sin(c0);
   vec2 slope=vec2(.064,.034)*(.68*cos(a))+vec2(-.028,.082)*(.42*cos(b))+vec2(.16,.104)*(.23*cos(c0));
@@ -50,6 +63,16 @@ export function makeWaveKit(){
    vec2 across=vec2(cos(bow.z),-sin(bow.z));
    slope+=across*sign(dot(p-bow.xy,across))*.29*k.x;
   }
+  float waterwall=0.;
+  if(intake.z>2.&&poolDrain>.13){float fallBank=smoothstep(expose,expose+.02,oral)*(1.-smoothstep(expose+.02,expose+.055,oral));k.y+=.63*fallBank*poolDrain;}
+  if(poolShape.z>0.&&rr<1.15){
+   vec2 rdir=normalize(radial+vec2(.0001));
+   float lifted=smoothstep(.46,.69,rr)*(1.-smoothstep(.78,1.03,rr));
+   float outlet=smoothstep(cut,cut+.055,rr)*(1.-smoothstep(cut+.065,cut+.19,rr));
+   slope+=rdir*(-.51*lifted*poolShape.w/86.+.85*outlet*poolDrain);
+   waterwall=lifted*.27+outlet*poolDrain*.48;
+   k.y+=waterwall*(.64+.32*sin(55.*rr+time*(2.6+poolDrain*4.7)));
+  }
   vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
   vec3 eye=normalize(cameraPosition-w);float f=pow(1.-max(0.,dot(eye,n)),4.);
   float gloss=pow(max(0.,dot(reflect(-sun,n),eye)),45.);
@@ -65,6 +88,7 @@ export function makeWaveKit(){
   }`});const mesh=new T.Mesh(geom,mat);mesh.name='Ocean with boat-space wake field';
  return {mesh,clear:()=>{trail.clear();tex.needsUpdate=true;uniforms.bow.value.set(0,0,0,0);},wake:trail.inspect,tick:(t,ship)=>{
   uniforms.time.value=t;
+  const o=ship.pool;uniforms.poolShape.value.set(o?.x??0,o?.z??0,o?.radius??0,o?.lift??0);uniforms.poolDrain.value=o?.drain??0;const i=ship.intake;uniforms.intake.value.set(i?.x??0,i?.z??0,i?.halfX??0,i?.halfZ??0);uniforms.intakeHeading.value=i?.heading??0;
   if(trail.update(t,ship))tex.needsUpdate=true;
   uniforms.bow.value.set(ship.x+Math.sin(ship.heading)*BOW_WATERLINE,ship.z+Math.cos(ship.heading)*BOW_WATERLINE,ship.heading,ship.active?Math.max(0,Math.min(1,ship.speed/16)):0);
  }};

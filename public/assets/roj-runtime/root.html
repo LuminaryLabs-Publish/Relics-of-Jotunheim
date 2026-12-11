@@ -26,6 +26,7 @@ if(Object.hasOwn(routes,mode)){
   frame.setAttribute('allow','fullscreen; autoplay');
   frame.style.cssText='display:block;border:0;width:100%;height:100dvh';
   let url=new URL('./assets/roj-runtime/'+routes[mode],location.href);
+  if(mode==='sea'&&new URL(location.href).searchParams.get('objective')==='vanguard')url.searchParams.set('objective','vanguard');
   frame.src=url.href;document.body.append(frame);
 }else{
   import('./assets/roj-runtime/assets/game-r48-towering-forest.js').catch(error=>{console.error(error);window.dispatchEvent(new Event('unhandledrejection'));});

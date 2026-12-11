@@ -106,3 +106,5 @@ Open the URL from `node serve-preview.mjs`. Follow the marked trail beyond the o
 The root menu has the expedition, Frost March, World Serpent, and a match room.
 The match room shares a crew and world state. It is an early multiplayer preview;
 connections across restrictive networks may require a configured TURN relay.
+
+The World Serpent waits offshore. In the coastal quest, lure the lead Frost Giant into the drain while keeping your ship clear. The expedition and Frost March remain on the same menu.
