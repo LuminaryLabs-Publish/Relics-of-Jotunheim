@@ -1,0 +1,164 @@
+{
+  "kit": "Mesh SDF Factory",
+  "version": 1,
+  "origin": [
+    -66.5155835358993,
+    -65.51439335035242,
+    -107.26558353589934
+  ],
+  "dims": [
+    48,
+    45,
+    55
+  ],
+  "step": 2.878895883974823,
+  "signed": true,
+  "units": "input model units",
+  "bounds": {
+    "min": [
+      -55,
+      -53.998809814453125,
+      -95.75000000000004
+    ],
+    "max": [
+      55,
+      47.99212646484375,
+      36.6792106628418
+    ]
+  },
+  "diagnostics": {
+    "inputVertices": 1864,
+    "weldedVertices": 1826,
+    "triangles": 3648,
+    "degenerate": 0,
+    "duplicates": 0,
+    "boundaryEdges": 0,
+    "nonmanifoldEdges": 0,
+    "inconsistentWindingEdges": 0,
+    "closedEdges": true,
+    "selfIntersections": "not checked",
+    "weldEpsilon": 0.000013242921066284184,
+    "sign": "signed",
+    "retriedRows": 0
+  },
+  "bakeMilliseconds": 665.366489,
+  "atlas": {
+    "version": 1,
+    "origin": [
+      -66.5155835358993,
+      -65.51439335035242,
+      -107.26558353589934
+    ],
+    "dims": [
+      48,
+      45,
+      55
+    ],
+    "step": 2.878895883974823,
+    "signed": true,
+    "units": "input model units",
+    "format": "rg8-atlas",
+    "band": 17.273375303848937,
+    "tileW": 50,
+    "tileH": 47,
+    "columns": 8,
+    "rows": 7,
+    "width": 400,
+    "height": 329,
+    "gutter": 1,
+    "filter": "nearest then interpolate decoded distances"
+  },
+  "bricks": {
+    "version": 1,
+    "origin": [
+      -66.5155835358993,
+      -65.51439335035242,
+      -107.26558353589934
+    ],
+    "dims": [
+      48,
+      45,
+      55
+    ],
+    "step": 2.878895883974823,
+    "signed": true,
+    "units": "input model units",
+    "format": "r16-bricks-le",
+    "band": 17.273375303848937,
+    "brickSize": 6,
+    "brickDims": [
+      8,
+      8,
+      10
+    ],
+    "activeBricks": 430,
+    "totalBricks": 640
+  },
+  "slices": {
+    "version": 1,
+    "origin": [
+      -66.5155835358993,
+      -65.51439335035242,
+      -107.26558353589934
+    ],
+    "dims": [
+      48,
+      45,
+      55
+    ],
+    "step": 2.878895883974823,
+    "signed": true,
+    "units": "input model units",
+    "format": "z-slices-r16-le",
+    "band": 17.273375303848937,
+    "zIndices": [
+      0,
+      7,
+      14,
+      20,
+      27,
+      34,
+      41,
+      47,
+      54
+    ],
+    "zPositions": [
+      -107.26558353589934,
+      -87.11331234807558,
+      -66.96104116025182,
+      -49.68766585640287,
+      -29.535394668579116,
+      -9.383123480755359,
+      10.769147707068413,
+      28.042523010917336,
+      48.19479419874111
+    ]
+  },
+  "axisOrder": "X fastest, then Y, then Z. Coordinates in input model units. Negative is interior.",
+  "outputs": [
+    {
+      "name": "field-f32le.bin",
+      "bytes": 475200
+    },
+    {
+      "name": "atlas-rg8.bin",
+      "bytes": 263200
+    },
+    {
+      "name": "brick-index-i32le.bin",
+      "bytes": 2560
+    },
+    {
+      "name": "brick-samples-i16le.bin",
+      "bytes": 185760
+    },
+    {
+      "name": "z-slices-i16le.bin",
+      "bytes": 38880
+    },
+    {
+      "name": "isosurface-preview.obj",
+      "bytes": 2027249
+    }
+  ]
+}

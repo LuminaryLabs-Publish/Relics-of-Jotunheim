@@ -1,0 +1,51 @@
+{
+  "id": "object/world-serpent/mouth",
+  "domain": "Object",
+  "sourceRevision": "Relics P35, seed 511",
+  "mesh": {
+    "render": {
+      "reference": "Relics P35 assets/roj-runtime/sea/mouth-kit.mjs",
+      "role": "real animated mouth, never replaced by the field"
+    },
+    "cappedLiquidCavity": [
+      {
+        "file": "partly-open-source.json",
+        "sha256": "89da4696287f6a1599c00b9827c939a85bc49255a7db5639544a84b73a634f55",
+        "kind": "explicitly capped local triangle proxy"
+      },
+      {
+        "file": "fully-open-source.json",
+        "sha256": "b445a4a00894c9d727cbe30f713aac80ced146424cff93c15b60a3578ea92335",
+        "kind": "explicitly capped local triangle proxy"
+      }
+    ],
+    "axes": "+X right; +Y anatomical up; +Z outward muzzle until sea rig rotates the head"
+  },
+  "motion": {
+    "rig": "mouth-kit.mjs and jaw-hinge-kit.mjs",
+    "sampledGapes": [
+      0.6,
+      1
+    ]
+  },
+  "appearance": {
+    "reference": "existing Relics PBR; not encoded in the SDF"
+  },
+  "physics": {
+    "collisionReference": "existing gameplay aperture and ingress (separate)",
+    "bake": [
+      {
+        "gape": 0.6,
+        "manifest": "partly-open/manifest.json",
+        "runtimeSlices": "partly-open/game-height-slices.json"
+      },
+      {
+        "gape": 1,
+        "manifest": "fully-open/manifest.json",
+        "runtimeSlices": "fully-open/game-height-slices.json"
+      }
+    ]
+  },
+  "validation": "../../../evidence/real-mouth-bake.json",
+  "consumerStatus": "example only; waterline not yet integrated"
+}

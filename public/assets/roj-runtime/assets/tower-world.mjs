@@ -51,12 +51,14 @@ export function mountTowers({root,region,heightAt,lots,seed,THREE}){
   if(!sectors.has(id))sectors.set(id,{trees:[],x:(x+.5)*cell,z:(z+.5)*cell,meshes:new Map()});
   sectors.get(id).trees.push(t);
  }
- let ticks=0,triangles=0;
+ let ticks=0,triangles=0,vines=0,boughs=0,minVineTip=Infinity;
  function mesh(s,tier){
   if(s.meshes.has(tier))return s.meshes.get(tier);
   const vertices=[],colors=[],indices=[];
+  let vineCount=0,boughCount=0,lowest=Infinity;
   for(const t of s.trees){
    const part=buildTower(t,tier),offset=vertices.length/3;
+   vineCount+=part.vegetation.vines;boughCount+=part.vegetation.boughs;lowest=Math.min(lowest,part.vegetation.minTip);
    for(let k=0;k<part.position.length;k+=3)vertices.push(part.position[k]+t.x,part.position[k+1]+t.y,part.position[k+2]+t.z);
    for(const c of part.color)colors.push(c);
    for(const q of part.index)indices.push(q+offset);
@@ -64,21 +66,22 @@ export function mountTowers({root,region,heightAt,lots,seed,THREE}){
   const g=new Geometry().setAttribute('position',new Attribute(vertices,3)).setAttribute('color',new Attribute(colors,3));
   g.setIndex(indices);g.computeVertexNormals();g.computeBoundingSphere();
   const m=new Mesh(g,mat);m.name='Old-growth crown and trunk LOD '+tier;m.receiveShadow=true;
-  m.userData.towerTriangles=indices.length/3;root.add(m);s.meshes.set(tier,m);return m;
+  m.userData.towerTriangles=indices.length/3;m.userData.canopy={vineCount,boughCount,lowest};root.add(m);s.meshes.set(tier,m);return m;
  }
  function view(x,z,force=false){
   if(!force&&ticks++%8)return;
-  triangles=0;
+  triangles=vines=boughs=0;minVineTip=Infinity;
   for(const s of sectors.values()){
    const d=Math.hypot(x-s.x,z-s.z),next=d<(s.active===1?49:41)?1:0;
    const current=mesh(s,next);for(const m of s.meshes.values())m.visible=m===current;
    s.active=next;triangles+=current.userData.towerTriangles;
+   const c=current.userData.canopy;vines+=c.vineCount;boughs+=c.boughCount;minVineTip=Math.min(minVineTip,c.lowest);
   }
  }
  view(0,0,true);
  return {
   view,
   constrain:(p,v,s)=>constrainTowers(plan.trees,p,v,s),
-  probe:()=>({region:plan.region,reference:plan.reference,trees:plan.trees,activeTriangles:triangles,batches:sectors.size})
+  probe:()=>({region:plan.region,reference:plan.reference,trees:plan.trees,activeTriangles:triangles,batches:sectors.size,canopy:{vines,boughs,minVineTip}})
  };
 }

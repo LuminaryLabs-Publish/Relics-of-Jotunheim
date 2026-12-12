@@ -1,3 +1,21 @@
+import {shapeOuterJaw,solveJawHinge,recessVisibleCorner,silhouetteOralProfile,seatDeepGullet,seatClosedLip} from './jaw-hinge-kit.mjs';
+import {shapeCheek,shapeCranialPlanes} from './cheek-volume-kit.mjs';
+// Stable skin parameterization: axial distance follows the deformed spine, not world space.
+const plateGLSL = `
+vec2 rojPlate(float s, float a, float wrapFootprint, float packing) {
+ float row = s * packing + .095*sin(s*.19+5.*a)+.073*sin(s*.373-3.*a);
+ float across = a * 5.411268 + .11*sin(s*.11-3.*a)+.052*sin(s*.43+7.*a);
+ float parity = mod(floor(row),2.);
+ vec2 cell = vec2(fract(across+.5*parity)-.5,fract(row)-.50);
+ float x=abs(cell.x);
+ float rim = x / (.50-.19*smoothstep(-.26,.50,cell.y));
+ float plate = 1.-smoothstep(.77,1.04,max(rim,abs(cell.y)*2.));
+ float overlap = plate*(.12+.88*smoothstep(-.44,.40,cell.y));
+ float aa=max(fwidth(row),wrapFootprint*5.411268);
+ float fade=1.-smoothstep(.15,.50,aa);
+ return vec2(mix(.67,plate,fade),overlap*fade);
+}
+`;
 import {T as T} from '../assets/three.module-C0lSiERE.js';
 const tau=2*Math.PI, rail=48, thickness=9, maxAlpha=1.08;
 const {Group,Mesh,MeshStandardMaterial:Mat,Vector3:V}=T;
@@ -41,9 +59,9 @@ export function containsOralPoint(q,pose=1,margin=0){
 const spow=(a,p)=>Math.sign(a)*Math.pow(Math.abs(a)<1e-11?0:Math.abs(a),p);
 function lip(a,p){const rx=spow(Math.cos(p),2/a.exponent),ry=spow(Math.sin(p),2/a.exponent);return [a.x+a.halfWidth*rx,a.centerY+.5*(a.yMax-a.yMin)*ry,a.z];}
 const outerKeys=[
- [34,58,1,51,-60,20],[31,62,2,57,-62,15],[22,63,3,63,-60,18],[10,65,5,67,-63,20],
- [-4,67,7,71,-63,21],[-19,65,10,69,-59,20],[-34,60,13,60,-51,18],
- [-49,53,16,54,-41,16],[-65,44,17,46,-28,10],[-77,37,19,40,-9,7],[-87,34,19,38,0,0],
+ [34,56,0,46,-59,18],[31,60,1,49,-61,15],[22,62,2,55,-60,16],[10,65,4,64,-63,19],
+ [-4,67,7,71,-63,21],[-19,65,10,69,-59,20],[-34,60,13,60,-47,18],
+ [-49,55,17,53,-35,16],[-65,45,18,43,-24,10],[-77,38,19,39,-10,7],[-87,34,19,38,0,0],
 ];
 // From neck seam out across the external skull, converge at rolled lip, then carry
 // same ring indices down the mouth, cheek walls and finally around the gullet bend.
@@ -53,15 +71,15 @@ const rings=[
  ...Array.from({length:49},(_,i)=>({z:mix(34,-139,i/48),kind:'inner'}))
 ];
 function surfacePoint(r,a,g,seed,profile){
- if(r.kind==='inner')return lip(profile?.oral??clearanceAt(r.z,g),a);
+ if(r.kind==='inner')return seatDeepGullet(seatClosedLip(recessVisibleCorner(lip(silhouetteOralProfile(profile?.oral??clearanceAt(r.z,g),r.z),a),a,g,r.z),a,g,r.z),a,g,r.z);
  if(r.kind==='rim'){
-  const ext=surfacePoint({kind:'outer',z:34},a,g,seed,profile),inner=lip(profile?.oral??clearanceAt(34,g),a),k=sm(r.k);
-  return [mix(ext[0],inner[0],k),mix(ext[1],inner[1],k),r.z+(ext[2]-34)*(1-k)];
+  const ext=surfacePoint({kind:'outer',z:34},a,g,seed,profile),inner=seatClosedLip(recessVisibleCorner(lip(silhouetteOralProfile(profile?.oral??clearanceAt(34,g),34),a),a,g,34),a,g,34),k=sm(r.k);
+  return [mix(ext[0],inner[0],k),mix(ext[1],inner[1],k),r.z+(ext[2]-34)*(1-k)+(inner[2]-34)*k];
  }
  const [_,w,c,top,floor,drop]=profile?.outer??sample(outerKeys,r.z),s=Math.sin(a),co=Math.cos(a);
  let low=floor+drop*(1-g), high=top;
  const n=unit((r.z+86)/18);
- const exponent=mix(2,3.3,sm(n)),xAngle=spow(co,2/exponent),yAngle=spow(s,2/exponent);
+ const exponent=mix(mix(2,3.3,sm(n)),2.12,sm(unit((r.z+28)/62))),xAngle=spow(co,2/exponent),yAngle=spow(s,2/exponent);
  const ridge=.6*n*Math.sin(r.z*.112+seedUnit(seed,1)*2)*Math.sin(a*5)**2;
  if(r.z>-76){
   const f=profile?.oral??clearanceAt(Math.min(34,r.z),g),blend=sm(unit((r.z+76)/70));
@@ -71,34 +89,52 @@ function surfacePoint(r,a,g,seed,profile){
  const dorsal=Math.max(0,s), muzzle=sm(unit((r.z-6)/28))*7.8*dorsal**1.9;
  const cheekBrow=Math.exp(-((r.z+14)**2)/1120)*Math.exp(-((Math.abs(co)-.70)**2)/.052)*dorsal*7.7;
  const skullKeel=Math.exp(-((r.z-7)**2)/920)*dorsal**4*4.9;
- return [xAngle*(w+ridge),y+ridge*(.15+.8*dorsal)+n*(cheekBrow+skullKeel),r.z+muzzle];
+ const cheekMuscle=5.3*n*Math.exp(-((r.z+38)**2)/620)*(1-Math.abs(s))**2;
+ const [jx,jy,jz]=shapeOuterJaw(xAngle*(w+ridge+cheekMuscle),y+ridge*(.15+.8*dorsal)+n*(cheekBrow+skullKeel),r.z+muzzle,a,g);
+ return shapeCranialPlanes(shapeCheek(jx,jy,jz,a,g,r.z),a,r.z);
 }
 function makeLining(neutral){
  if(neutral)return new Mat({color:0xaab1af,side:T.DoubleSide,roughness:.9});
  const material=new Mat({color:0xffffff,side:T.DoubleSide,vertexColors:true,roughness:.57,metalness:.02});
  material.onBeforeCompile=s=>{
-  s.vertexShader='varying vec2 vOralUv;varying vec3 vOralLocal;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOralUv=uv;vOralLocal=position;');
-  s.fragmentShader='varying vec2 vOralUv;varying vec3 vOralLocal;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+  s.vertexShader='varying vec2 vOralUv;varying vec3 vOralLocal;varying float realScale;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOralUv=uv;vOralLocal=position;realScale=length(modelMatrix[0].xyz);');
+  s.fragmentShader=('varying vec2 vOralUv;varying vec3 vOralLocal;varying float realScale;\n'+plateGLSL)+'\n'+s.fragmentShader.replace('#include <color_fragment>',`
    #include <color_fragment>
-   float inside=smoothstep(.37,.45,vOralUv.x);
-   float cranialScale=sin(vOralLocal.z*.79+sin(vOralLocal.y*.34))*sin((vOralLocal.x+vOralLocal.y*.5)*.78);
-   float palatalFold=.5+.5*sin(vOralLocal.z*.66+2.1*cos(vOralUv.y*12.566));
-   float wetGrain=sin(vOralLocal.z*1.94+vOralLocal.y*.98)*sin(vOralLocal.x*1.13+vOralLocal.y*.83);
-   float detail=mix(.26*cranialScale,.15*palatalFold+.07*wetGrain,inside);
-   diffuseColor.rgb*=1.+detail;
+   float inside=smoothstep(.363,.436,vOralUv.x);
+   float a=vOralUv.y*6.283185;
+   float headS=-(vOralLocal.z+87.);
+   float cheekBend=smoothstep(.1,.66,-sin(a))*(1.-smoothstep(17.,56.,abs(vOralLocal.z+43.)));
+   vec2 shellPlate=rojPlate(headS,a,length(fwidth(vec2(cos(a),sin(a)))),.24);
+   float baseRidge=vOralLocal.z*.36+1.65*cos(a*2.)+.33*sin(vOralLocal.x*.31);
+   float palatalFold=pow(.5+.5*sin(baseRidge),3.)*(1.-smoothstep(.40,1.25,fwidth(baseRidge)));
+   float wetGrain=.5+.5*cos(vOralLocal.z*.31+sin(vOralLocal.x*.49))*cos(vOralLocal.y*.36);
+   float headRelief=shellPlate.y*mix(.30,.18,cheekBend);
+   diffuseColor.rgb*=mix(.86+shellPlate.x*.18,1.+.045*palatalFold,inside);
+   float vegetal=.52+.48*sin(headS*.081+sin(a*7.))*cos(a*5.-sin(headS*.049));
+   diffuseColor.rgb*=mix(mix(vec3(.30,.50,.80),vec3(.57,.87,1.22),vegetal),vec3(1.),inside);
+   float skullBrow=exp(-pow(abs(vOralLocal.z-5.)/31.,2.)-pow(abs(abs(cos(a))-.68)/.23,2.))*max(0.,sin(a));
+   float jawBone=smoothstep(.18,.85,-sin(a))*smoothstep(-71.,15.,vOralLocal.z);
+   float pigment=.5+.5*sin(vOralLocal.z*.22+13.1*sin(a))*cos(vOralLocal.z*.071+21.4*cos(a));
+   diffuseColor.rgb*=mix(mix(vec3(1.)+.045*pigment,vec3(.64,.81,1.0),skullBrow),vec3(1.),inside);
+   diffuseColor.rgb+=vec3(.007,.016,.023)*(1.-inside)*jawBone;
+   float throat=smoothstep(4.,88.,34.-vOralLocal.z);
+   float vessels=.5+.5*cos(vOralLocal.x*.17+sin(vOralLocal.z*.09)+2.3*cos(a));
+   vec3 tissue=mix(vec3(.84,.82,1.05),vec3(.23,.33,.51),throat);
+   tissue*=.97+.07*vessels+.023*wetGrain;
+   diffuseColor.rgb*=mix(vec3(1.),tissue,inside);
   `).replace('#include <roughnessmap_fragment>',`
    #include <roughnessmap_fragment>
-   roughnessFactor=mix(.80,.33+.19*palatalFold,inside);
+   roughnessFactor=mix(.60+.22*(1.-shellPlate.x)-.105*pow(max(0.,cos(a+.63)),4.),.48-.14*palatalFold+.08*wetGrain,inside);
   `).replace('#include <normal_fragment_maps>',`
    #include <normal_fragment_maps>
-   float tissueRelief=mix(cranialScale*.40,palatalFold*.29+wetGrain*.055,inside);
+   float tissueRelief=mix(headRelief,palatalFold*.24+wetGrain*.018,inside)*realScale;
    vec3 ea=dFdx(-vViewPosition),eb=dFdy(-vViewPosition);
    vec3 ra=cross(eb,normal),rb=cross(normal,ea);
    float det=dot(ea,ra);
    normal=normalize(normal*max(abs(det),1e-6)-sign(det)*(dFdx(tissueRelief)*ra+dFdy(tissueRelief)*rb));
   `);
  };
- material.customProgramCacheKey=()=> 'roj-connected-mouth-v2';
+ material.customProgramCacheKey=()=> 'roj-ice-serpent-mouth-p18';
  return material;
 }
 function makeFang(seed,index,length,radius,neutral){
@@ -109,7 +145,7 @@ function makeFang(seed,index,length,radius,neutral){
   }
  }
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
- const m=new Mesh(geo,neutral?new Mat({color:0xc9ccc4,roughness:.83}):new Mat({color:0xe0c9a6,roughness:.37}));
+ const m=new Mesh(geo,neutral?new Mat({color:0xc9ccc4,roughness:.83}):new Mat({color:index%3===1?0xbba882:0xc8b48e,roughness:.44+(index%3)*.045}));
  return m;
 }
 function shell(seed,neutral){
@@ -120,12 +156,12 @@ function shell(seed,neutral){
    const a=tau*(j%rail)/rail,v=j/rail;uv.push(u,v);
    if(r.kind==='outer'){
     const b=.6+.4*Math.max(0,-Math.sin(a)),x=seedUnit(seed,i*rail+j%rail);
-    c.push(.075*b+.029*x,.22*b+.036*x,.198*b+.027*x);
+    c.push(.046*b+.027*x,.144*b+.032*x,.246*b+.032*x);
    }else{
     const d=sm(unit((34-r.z)/161)),roof=Math.max(0,Math.sin(a)),floor=Math.max(0,-Math.sin(a)),n=seedUnit(seed,i*rail+j%rail);
     const patch=.046*floor+.036*(.5+.5*Math.sin(r.z*.61+Math.cos(a)*2));
     const rim=r.kind==='rim'?sm(unit((r.k-.33)*1.5)):1;
-    c.push(mix(.080,mix(.287,.065,d)+patch+n*.021,rim),mix(.183,mix(.092,.025,d)+.049*roof,rim),mix(.146,mix(.079,.039,d)+.016*n,rim));
+    c.push(mix(.035,mix(.205,.035,d)+patch*.65+n*.017,rim),mix(.095,mix(.071,.015,d)+.035*roof,rim),mix(.150,mix(.090,.028,d)+.014*n,rim));
    }
    if(i&&j){
     const off=(i-1)*(rail+1)+j-1,vv=off+rail+1;
@@ -139,6 +175,8 @@ function shell(seed,neutral){
  c.push(.025,.011,.018);uv.push(1,0);
  for(let j=0;j<rail;j++)indices.push(rim+j,tip,rim+j+1);
  for(const [key,data,item] of [['position',p,3],['color',c,3],['uv',uv,2]])geom.setAttribute(key,new T.Float32BufferAttribute(data,item));
+ // Match the axial surface winding: outward on the skull, toward the lumen inside.
+ for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2],indices[i+1]];
  geom.setIndex(indices);geom.attributes.position.setUsage(T.DynamicDrawUsage);
  const lining=new Mesh(geom,makeLining(neutral));lining.name='ORAL-01 one continuous occiput / lip / roof / cheeks / floor / throat surface';
  return {lining,update(g,contraction=0){
@@ -167,20 +205,20 @@ const points={
 export const ORAL_SOCKETS=Object.freeze(Object.fromEntries(Object.entries(points).map(([k,p])=>[k,Object.freeze({id:k,position:Object.freeze(p),axis:Object.freeze([0,0,1]),mirror:k.endsWith('L')||k.startsWith('ML')?'left':k.endsWith('R')||k.startsWith('MR')?'right':'center'})])));
 function orbitAssemblies(head,neutral,seed){
  const mat=(color,roughness=.85,opts={})=>new Mat({color:neutral?0xb9bfba:color,roughness,...opts});
- const ensemble=[mat(0x132d2a),mat(0x34594c),mat(0x25352b,.32),mat(0xd7dd6f,.21,{emissive:neutral?0:0xa7b937,emissiveIntensity:.23}),mat(0x100e08,.32)];
+ const ensemble=[mat(0x0e233b,.62),mat(0x173b57,.71),mat(0x25352b,.32),mat(0x9ee5f6,.18,{emissive:0,emissiveIntensity:0}),mat(0x17160f,.22)];
  const ellipsoid=(parent,name,mt,xyz,size,r)=>{const m=new Mesh(new T.SphereGeometry(1,24,14),mt);m.position.set(...xyz);m.scale.set(...size);if(r)m.rotation.set(...r);m.name=name;parent.add(m);return m;};
  for(const side of [-1,1]){
   const group=new Group(),eyeAt=side<0?Math.PI-.84:.84;
-  const eyeSocket=surfacePoint({kind:'outer',z:-6},eyeAt,1,seed);
-  group.position.set(eyeSocket[0]+side*.45,eyeSocket[1]+.24,eyeSocket[2]+.28);group.rotation.set(-.35,side*.72,0,'YXZ');head.add(group);
-  ellipsoid(group,'SK03 Socket and sclera '+side,ensemble[0],[0,0,0],[7.2,3.7,4.1]);
-  ellipsoid(group,'SK03 Iris '+side,ensemble[3],[0,-.38,3.22],[3,2.43,1.08]);
-  ellipsoid(group,'SK03 Slit pupil '+side,ensemble[4],[0,-.32,4.24],[.65,2.13,.17]);
-  ellipsoid(group,'SK03 Brow arch '+side,ensemble[1],[0,2.72,-.52],[8.8,2.21,4.61],[0,0,side*.13]);
-  ellipsoid(group,'SK03 Lower lid '+side,ensemble[1],[0,-2.76,1.07],[6.4,1.14,2.37]);
+  const eyeSocket=surfacePoint({kind:'outer',z:2},eyeAt,1,seed);
+  group.position.set(eyeSocket[0]+side*1.34,eyeSocket[1]+.47,eyeSocket[2]+.82);group.rotation.set(-.32,side*.79,0,'YXZ');head.add(group);
+  ellipsoid(group,'SK03 Socket and sclera '+side,ensemble[0],[0,0,0],[8.4,4.0,4.4]);
+  ellipsoid(group,'SK03 Iris '+side,ensemble[3],[0,-.38,3.22],[3.66,2.57,1.15]);
+  ellipsoid(group,'SK03 Slit pupil '+side,ensemble[4],[0,-.32,4.24],[.54,2.18,.20]);
+  ellipsoid(group,'SK03 Brow arch '+side,ensemble[1],[0,2.72,-.52],[9.25,1.92,4.08],[0,0,side*.19]);
+  ellipsoid(group,'SK03 Lower lid '+side,ensemble[1],[0,-2.76,1.07],[6.22,1.05,2.12]);
   const noseAt=side<0?Math.PI-1.12:1.12;
   const nose=surfacePoint({kind:'outer',z:29},noseAt,1,seed);
-  ellipsoid(head,'SK05 Nostril '+side,ensemble[0],[nose[0]+side*.42,nose[1]+.28,nose[2]+.42],[4.6,1.6,.91],[-.39,side*.35,side*.26]);
+  ellipsoid(head,'SK05 Nostril '+side,ensemble[0],[nose[0]+side*.42,nose[1]+.28,nose[2]+.42],[3.8,1.13,.64],[-.39,side*.35,side*.26]);
  }
 }
 // One continuous tongue blanket emerging from the hyoid floor, deliberately not an upright spike.
@@ -188,43 +226,88 @@ function tongue(seed,neutral){
  const n=20,w=14,pos=new Float32Array(n*(w+1)*3),ids=[];
  for(let r=1;r<n;r++)for(let j=1;j<=w;j++){const a=(r-1)*(w+1)+j-1,b=a+w+1;ids.push(a,b,a+1,a+1,b,b+1);}
  const geometry=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pos,3));geometry.setIndex(ids);
- const mesh=new Mesh(geometry,new Mat({color:neutral?0xbab2aa:0x653632,roughness:.48,side:T.DoubleSide}));mesh.name='HY tongue ribbon';
+ const mesh=new Mesh(geometry,new Mat({color:neutral?0xbab2aa:0x323040,roughness:.57,side:T.DoubleSide}));mesh.name='HY tongue ribbon';
  return {mesh,update(g){
-  for(let r=0;r<n;r++){const t=r/(n-1),z=mix(-67,11,t),p=clearanceAt(z,g),width=.25+Math.pow(Math.sin(Math.PI*t),.62)*9.7;
+  for(let r=0;r<n;r++){const t=r/(n-1),z=mix(-67,11,t),p=clearanceAt(z,g),width=.12+Math.pow(Math.sin(Math.PI*t),.91)*7.3;
    for(let j=0;j<=w;j++){const x=j/w*2-1,floor=.5*(p.yMax-p.yMin)*(-Math.pow(Math.max(0,1-Math.pow(Math.abs((width*x)/p.halfWidth),p.exponent)),1/p.exponent));
-    geometry.attributes.position.setXYZ(r*(w+1)+j,p.x+x*width,p.centerY+floor+(.4+g*2.4)*Math.sin(Math.PI*t)*Math.pow(1-x*x,1.2),z);}
+    geometry.attributes.position.setXYZ(r*(w+1)+j,p.x+x*width,p.centerY+floor+Math.sin(Math.PI*t)*(.75+(1.1+g)*Math.pow(1-x*x,1.42)),z-5.8*Math.exp(-x*x*21)*Math.pow(t,12));}
   }
   geometry.attributes.position.needsUpdate=true;geometry.computeVertexNormals();
  }};
+}
+// Low ice plates that break the crest where the existing upward sea pose shows
+// the skull before the axial crest. Roots are reconformed to the real outer skin.
+export function makeCranialShardKit({head,seed,neutral}){
+ const locations=[[12,.41,17.4,4.6],[21,.55,12.6,3.5],[27,.61,8.8,2.9],[17,.73,9.2,2.6]];
+ const profiles=[];
+ for(const side of [-1,1])for(const [i,[z,a,h,r]] of locations.entries()){
+   profiles.push({z:z+(seedUnit(seed,65+i+side*5)-.5)*2.8,angle:side>0?a:Math.PI-a,
+    h:h*(.83+.30*seedUnit(seed,83+i+side*3)),r,side});
+ }
+ const count=profiles.length,pts=new Float32Array(count*11*3),cols=new Float32Array(pts.length),tri=[];
+ const levels=[0,.51], geometry=new T.BufferGeometry();
+ for(let i=0;i<count;i++){
+  const off=i*11;
+  for(let k=0;k<5;k++){
+   const q=(k+1)%5,shade=[1,.75,.42,.89,.55][k];
+   for(const [j,p] of [[off+k,[.041,.14,.27]],[off+5+k,[.13,.44,.67]]]){
+    const c=j*3;cols.set(p.map(y=>y*shade),c);
+   }
+   tri.push(off+k,off+q,off+5+k,off+q,off+5+q,off+5+k,off+5+k,off+5+q,off+10);
+  }
+  cols.set([.46,.73,1.],(off+10)*3);
+ }
+ geometry.setIndex(tri);
+ geometry.setAttribute('position',new T.BufferAttribute(pts,3));geometry.setAttribute('color',new T.BufferAttribute(cols,3));
+ const material=new Mat({color:neutral?0xbac0c4:0xffffff,vertexColors:!neutral,roughness:.39,metalness:.055,flatShading:true,side:T.DoubleSide});
+ const mesh=new Mesh(geometry,material);mesh.name='Cranial glacial plates / posed brow sockets';mesh.frustumCulled=false;head.add(mesh);
+ const B=new V(),U=new V(),F=new V(),R=new V(),P=new V(),rootLocal=[];
+ function update(g){
+  for(let i=0;i<count;i++){
+   const a=profiles[i], station=a.z,skin=surfacePoint({kind:'outer',z:station},a.angle,g,seed);
+   U.set(Math.cos(a.angle)*.86,Math.sin(a.angle),.20).normalize();
+   F.set(0,0,1).addScaledVector(U,-U.z).normalize();R.crossVectors(U,F).normalize();B.fromArray(skin).addScaledVector(U,-1.7);
+   rootLocal[i]=B.toArray();const off=i*11;
+   for(let j=0;j<2;j++)for(let k=0;k<5;k++){
+    const u=k*Math.PI*.4+seedUnit(seed,i+23)*Math.PI, f=levels[j], wr=a.r*[1,.68,.88,.58,.81][k]*(j?.78:1);
+    P.copy(B).addScaledVector(U,a.h*f).addScaledVector(R,Math.cos(u)*wr).addScaledVector(F,Math.sin(u)*wr*(j?.93:1.19)-a.h*.22*f);
+    geometry.attributes.position.setXYZ(off+j*5+k,P.x,P.y,P.z);
+   }
+   P.copy(B).addScaledVector(U,a.h).addScaledVector(F,-a.h*.42).addScaledVector(R,a.side*a.h*.14);
+   geometry.attributes.position.setXYZ(off+10,P.x,P.y,P.z);
+  }
+  geometry.attributes.position.needsUpdate=true;geometry.computeVertexNormals();
+ }
+ return {mesh,update,inspect:()=>({rootLocal:rootLocal.map(row=>[...row]),count})};
 }
 export function mountMouthKit({root,seed=511,neutral=false}){
  const head=new Group();head.name='01–05 Skull and continuous oral assembly';
  const mandible=new Group();mandible.name='ML/MR synchronized pivot';mandible.position.set(0,9,-51);
  root.add(head);head.add(mandible);
  const anatomy=shell(seed,neutral);head.add(anatomy.lining);
- const hy=tongue(seed,neutral);head.add(hy.mesh);orbitAssemblies(head,neutral,seed);
+ const hy=tongue(seed,neutral);head.add(hy.mesh);orbitAssemblies(head,neutral,seed);const cranialIce=makeCranialShardKit({head,seed,neutral});
  const dentition=[];
  for(const side of [-1,1])for(const upper of [true,false])for(let i=0;i<9;i++){
-  const z=29-i*6.3,length=(i===1||i===4?9.5:5.5)+seedUnit(seed,i+5*side)*1.8;
-  const tooth=makeFang(seed,i,length,i===1||i===4?2.15:1.37,neutral);tooth.name=(upper?'UT':'LT')+(side===-1?'-L-':'-R-')+(i+1);
-  head.add(tooth);dentition.push({tooth,z,side,upper,i,length});
+  const tusk=upper&&(i===1||i===4);const z=29-i*6.3+(tusk&&i===1?5:0),length=(tusk?(i===1?27:18):i===1||i===4?9.5:5.5)+seedUnit(seed,i+5*side)*1.8;
+  const tooth=makeFang(seed,i,length,tusk?(i===1?3.35:2.6):i===1||i===4?2.15:1.37,neutral);tooth.userData.heroFang=tusk;tooth.name=(upper?'UT':'LT')+(side===-1?'-L-':'-R-')+(i+1);
+  head.add(tooth);dentition.push({tooth,z,side,upper,i,length,tusk});
  }
  let active=-1,previousContraction=-1;
  function pose(open,contraction=0){
-  const g=unit(open);mandible.rotation.x=g*maxAlpha;
+  const g=unit(open);mandible.rotation.x=solveJawHinge(g).r;
   if(Math.abs(g-active)<.0001&&Math.abs(contraction-previousContraction)<.002)return;
-  active=g;previousContraction=contraction;anatomy.update(g,contraction);hy.update(g);
-  for(const {tooth,z,side,upper,i,length} of dentition){
-   const a=clearanceAt(z,g),p=upper?.98+(.19*i/8):-.98-(.18*i/8),theta=side===1?p:Math.PI-p,at=lip(a,theta);
+  active=g;previousContraction=contraction;anatomy.update(g,contraction);hy.update(g);cranialIce.update(g);
+  for(const {tooth,z,side,upper,i,length,tusk} of dentition){
+   const a=silhouetteOralProfile(clearanceAt(z,g),z),p=tusk?.78+.015*i:upper?.98+(.19*i/8):-.98-(.18*i/8),theta=side===1?p:Math.PI-p,at=seatClosedLip(recessVisibleCorner(lip(a,theta),theta,g,z),theta,g,z);
    // Bury the ring root into lining, stagger upper/lower jaw z to avoid overlap during closure.
    const angle=upper?0:Math.PI;
    const visibility=sm(unit((g-.056)/.33));
-   tooth.position.set(at[0]+side*.88,at[1]+(upper?1.65:-1.65)+length*(upper?-.03:.03),at[2]+(upper?0:-1.25));
-   tooth.rotation.set(upper?-.15:.16,0,angle+(upper?-side:side)*.10);
+   tooth.position.set(at[0]+side*(tusk?-2.15:.88),at[1]+(upper?1.65:-1.65)+length*(upper?-.03:.03),at[2]+(upper?0:-1.25));
+   tooth.rotation.set(upper?-.15:.16,0,angle+(tusk?side*.075:(upper?-side:side)*.10));
    tooth.scale.y=.10+visibility*.90;
   }
  }
  pose(0);
- return {head,mandible,lining:anatomy.lining,pose,aperture:()=>clearanceAt(LIP_PLANE,active),clearanceAt:z=>clearanceAt(z,active),
+ return {head,mandible,lining:anatomy.lining,cranialIce,pose,aperture:()=>clearanceAt(LIP_PLANE,active),clearanceAt:z=>clearanceAt(z,active),
   containsOralPoint:(v,m=0)=>containsOralPoint(v,active,m),oralSockets:ORAL_SOCKETS,neckSeam:CRANIAL_NECK_SEAM};
 }

@@ -1,0 +1,16 @@
+{
+  "id": "luminary.mesh-sdf-factory",
+  "name": "Mesh SDF Factory",
+  "version": "0.1.0",
+  "entry": "src/mesh-sdf.mjs",
+  "cli": "src/cli.mjs",
+  "domains": {
+    "Object": {"entry":"src/domains/object/index.mjs","owns":["source geometry","bake recipes","mesh and field derivatives"]},
+    "Environment": {"entry":"src/domains/environment/index.mjs","owns":["asset references","rigid placement","field combinations","simulation consumers"]},
+    "Terrain": {"entry":"src/domains/terrain/index.mjs","owns":["world-aligned height tiles","sparse field patch references"]}
+  },
+  "sourceInputs": ["indexed triangle JSON", "triangulated OBJ", "Three-style BufferGeometry"],
+  "outputs": ["dense F32 little endian", "RG8 2D slice atlas", "sparse signed R16 bricks", "selected R16 planes", "triangulated OBJ zero surface"],
+  "networkDependencies": [],
+  "integration": "Sandbox reference bake only. No Nexus Studio registration or change to the running Relics runtime."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "terrain/coast",
+  "domain": "Terrain",
+  "storage": "fixed world height lattice; separate sparse patches for caves, overhangs, or cutouts",
+  "chunks": [
+    {
+      "id": "terrain/coast/-1/0",
+      "tile": [
+        -1,
+        0
+      ],
+      "spacing": 1,
+      "cells": 32
+    },
+    {
+      "id": "terrain/coast/0/0",
+      "tile": [
+        0,
+        0
+      ],
+      "spacing": 1,
+      "cells": 32
+    }
+  ],
+  "physicsOwner": "no serpent field embedded in terrain",
+  "fixtureOnly": true
+}

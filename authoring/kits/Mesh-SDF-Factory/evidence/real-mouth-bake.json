@@ -1,0 +1,92 @@
+[
+  {
+    "gape": 0.6,
+    "key": "partly-open",
+    "dims": [
+      47,
+      34,
+      55
+    ],
+    "origin": [
+      -64.90000351615575,
+      -39.12445839591649,
+      -107.26564224906595
+    ],
+    "step": 2.8789105622664755,
+    "center": -22.97183052518592,
+    "outside": 3.015221619765305,
+    "elapsedMs": 661.489519,
+    "cappedHull": true,
+    "diagnostics": {
+      "inputVertices": 1864,
+      "weldedVertices": 1826,
+      "triangles": 3648,
+      "degenerate": 0,
+      "duplicates": 0,
+      "boundaryEdges": 0,
+      "nonmanifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "closedEdges": true,
+      "selfIntersections": "not checked",
+      "weldEpsilon": 0.000013242988586425786,
+      "sign": "signed",
+      "retriedRows": 0
+    },
+    "slices": [
+      -81.35544718866767,
+      -61.20307325280234,
+      -46.808520441469966,
+      -26.65614650560464,
+      -15.140504256538733,
+      -0.7459514452063587,
+      13.648601366126016,
+      25.16424361519192,
+      30.92206473972486
+    ]
+  },
+  {
+    "gape": 1,
+    "key": "fully-open",
+    "dims": [
+      48,
+      45,
+      55
+    ],
+    "origin": [
+      -66.5155835358993,
+      -65.51439335035242,
+      -107.26558353589934
+    ],
+    "step": 2.878895883974823,
+    "center": -16.013478540566012,
+    "outside": 1.118801550473281,
+    "elapsedMs": 665.366489,
+    "cappedHull": true,
+    "diagnostics": {
+      "inputVertices": 1864,
+      "weldedVertices": 1826,
+      "triangles": 3648,
+      "degenerate": 0,
+      "duplicates": 0,
+      "boundaryEdges": 0,
+      "nonmanifoldEdges": 0,
+      "inconsistentWindingEdges": 0,
+      "closedEdges": true,
+      "selfIntersections": "not checked",
+      "weldEpsilon": 0.000013242921066284184,
+      "sign": "signed",
+      "retriedRows": 0
+    },
+    "slices": [
+      -81.35552058012593,
+      -61.20324939230217,
+      -46.80876997242805,
+      -26.656498784604295,
+      -15.140915248705,
+      -0.746435828830883,
+      13.648043591043233,
+      25.163627126942515,
+      30.921418894892156
+    ]
+  }
+]

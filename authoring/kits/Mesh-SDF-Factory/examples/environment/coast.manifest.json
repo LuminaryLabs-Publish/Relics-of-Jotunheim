@@ -1,0 +1,14 @@
+{
+  "id": "environment/coastal-serpent-lure",
+  "domain": "Environment",
+  "instances": [
+    {
+      "assetId": "object/world-serpent/mouth",
+      "bind": "posed head socket",
+      "localReference": "../object/serpent-mouth/asset.manifest.json"
+    }
+  ],
+  "consumer": "water surface fit and gravity-aligned support",
+  "runtimeArtifactNeeded": "selected mouth-local planes only",
+  "status": "proposed consumer, no runtime change"
+}

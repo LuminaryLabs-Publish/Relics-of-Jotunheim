@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Mesh SDF Factory: native atlas witness</title><canvas width="64" height="1"></canvas>
+<script type="module">
+import {sdfAtlasGLSL,uploadSDFAtlas} from '../src/atlas-webgl2.mjs';
+import {sampleAtlas} from '../src/mesh-sdf.mjs';
+const gl=document.querySelector('canvas').getContext('webgl2',{antialias:false,preserveDrawingBuffer:true});
+if(!gl)throw Error('No native WebGL2 context');
+const a0='../examples/object/serpent-mouth/fully-open/';
+const manifest=await(await fetch(a0+'manifest.json')).json();
+const a={...manifest.atlas,bytes:new Uint8Array(await(await fetch(a0+'atlas-rg8.bin')).arrayBuffer())};
+const n=64,pts=[];
+for(let i=0;i<n;i++){
+ const q=i/63;
+ pts.push((i%8-3.5)*15.7,(Math.floor(i/8)-3.5)*12.8,23-102*((q*17)%1));
+}
+function shader(type,source){
+ const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ return s;
+}
+const pr=gl.createProgram();
+gl.attachShader(pr,shader(gl.VERTEX_SHADER,`#version 300 es
+ void main(){
+  vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));
+  gl_Position=vec4(p*2.-1.,0.,1.);
+ }`));
+gl.attachShader(pr,shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float; precision highp int; out vec4 outColor;
+ uniform vec3 query[64];
+ ${sdfAtlasGLSL}
+ void main(){int i=int(gl_FragCoord.x);
+  float d=sdfDistance(query[i]);
+  float q=floor(clamp(d/sdfBand,-1.,1.)*32767.+32768.5);
+  outColor=vec4(mod(q,256.)/255.,floor(q/256.)/255.,0.,1.);
+ }`));
+gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+const lux=(k)=>gl.getUniformLocation(pr,k);
+gl.activeTexture(gl.TEXTURE0);const tx=uploadSDFAtlas(gl,a);
+gl.uniform1i(lux('sdfAtlas'),0);gl.uniform3iv(lux('sdfSize'),a.dims);gl.uniform2iv(lux('sdfTile'),[a.tileW,a.tileH]);gl.uniform1i(lux('sdfColumns'),a.columns);
+gl.uniform3fv(lux('sdfOrigin'),a.origin);gl.uniform1f(lux('sdfStep'),a.step);gl.uniform1f(lux('sdfBand'),a.band);
+gl.uniform3fv(lux('query[0]'),pts);gl.disable(gl.DITHER);gl.viewport(0,0,n,1);gl.bindVertexArray(gl.createVertexArray());gl.drawArrays(gl.TRIANGLES,0,3);
+const bytes=new Uint8Array(n*4);gl.readPixels(0,0,n,1,gl.RGBA,gl.UNSIGNED_BYTE,bytes);gl.finish();
+let maxError=0,inside=0,outside=0;
+const samples=[];
+for(let i=0;i<n;i++){
+ const xyz=pts.slice(i*3,i*3+3),cpu=sampleAtlas(a,...xyz),gpu=(bytes[4*i]+bytes[4*i+1]*256-32768)*a.band/32767;
+ maxError=Math.max(maxError,Math.abs(cpu-gpu));inside+=gpu<0;outside+=gpu>0;samples.push({xyz,cpu,gpu});
+}
+window.sdfWitness={n,inside,outside,maxError,maxQuantUnit:a.band/32767,glError:gl.getError(),texture:[a.width,a.height],samples};
+gl.deleteTexture(tx);
+</script>

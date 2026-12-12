@@ -1,3 +1,4 @@
+import {canopyLayout,appendCanopy} from './tower-canopy-kit.mjs';
 export const TOWER_SCALE=Object.freeze({referencePlayerMeters:1.8, targetRatio:100, nominalHeight:180});
 const tau=Math.PI*2;
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -33,7 +34,8 @@ export function towerPlan(region,heightAt,lots=[],seed=90121){
   let radius=mix(2.8,4.7,rng());attempts++;
   const e=valid(x,z,radius);if(!e)continue;
   const height=result.length===0?TOWER_SCALE.nominalHeight:mix(139,188,rng());
-  result.push({id:'r48-'+region.id+'-'+result.length,x,z,height,radius,seed:(rng()*4294967295)>>>0,...e});
+  const stretched=result.length>0&&towerSeed(region.id+':crown:'+result.length)%5===0?height*1.21:height;
+  result.push({id:'r48-'+region.id+'-'+result.length,x,z,height:stretched,radius,seed:(rng()*4294967295)>>>0,...e});
  }
  return {region:region.id,reference:TOWER_SCALE,attempts,trees:result};
 }
@@ -83,7 +85,7 @@ export function buildTower(tree,detail=1){
   const envelope=Math.pow(Math.max(.02,1-t),.76)*Math.sin(((t-.20)/.81)*Math.PI*.82+.48);
   const limbs=(detail?5:3)+(rng()>.65?1:0);
   for(let j=0;j<limbs;j++){
-   const a=th+j*tau/limbs+(rng()-.5)*.37, dx=Math.cos(a),dz=Math.sin(a),L=H*.117*envelope*mix(.68,1.13,rng());
+   const a=th+j*tau/limbs+(rng()-.5)*.37, dx=Math.cos(a),dz=Math.sin(a),L=H*.130*envelope*mix(.68,1.13,rng());
    const start=[p[0]+dx*rad(t)*.63,y+(rng()-.5)*2.8,p[1]+dz*rad(t)*.63];
    const mid=[start[0]+dx*L*.54,start[1]-L*.09,start[2]+dz*L*.54];
    const end=[start[0]+dx*L,start[1]+L*.035,start[2]+dz*L];
@@ -101,7 +103,9 @@ export function buildTower(tree,detail=1){
  }
  // Keep the crown a tapered aerial silhouette even at the far LOD.
  for(let k=0;k<6;k++){const t=.945+k*.009,p=center(t);needles(p[0],H*t,p[1],phase+k*2.4,H*(.025-.002*k),H*.006,H*.035,rng());}
- return {position:pos,color,index:tris,height:H,triangles:tris.length/3};
+ const canopy=canopyLayout(tree,{center,radius:rad});
+ const vegetation=appendCanopy({layout:canopy,detail,add,tri:tris,branch});
+ return {position:pos,color,index:tris,height:H,triangles:tris.length/3,vegetation:{...vegetation,boughs:canopy.boughs.length}};
 }
 export function constrainTowers(trees,position,velocity,previous){
  let p=position,v=velocity;

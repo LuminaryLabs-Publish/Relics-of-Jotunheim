@@ -260,7 +260,48 @@ export function frostGiantKit(seed=48,detail=1,opts={}){
    });
    const contactSide=i=>((i===0?1:-1)*positionHipX)*root.scale.x;
    const contactFoot=()=>({width:28*ft*root.scale.x,length:55*ft,centre:23*ft});
-   return {root,pose,measure,contactSide,contactFoot};
+   // Optional sea-physics adapter over the kit's existing skeleton. The inland
+   // creator, animation, bone lengths and material bindings are untouched.
+   const pivotAt=new T.Vector3(0,H,0), delta=new T.Vector3(), bootNow=new T.Vector3(),
+    invRoot=new T.Matrix4(), plantTarget=[new T.Vector3(),new T.Vector3()], previousPlant=[false,false];
+   function resetPhysics(){
+    resetTransforms();previousPlant.fill(false);
+   }
+   function physics(motion,baseline){
+    resetTransforms();
+    pose(baseline);
+    if(!motion?.blend||motion.phase==='neutral'){previousPlant.fill(false);return;}
+    const value=(k)=>Number.isFinite(motion[k])?motion[k]:0;
+    // Rotate the visible chassis around the pelvis, not the seabed.
+    body.rotation.set(value('pitch'),value('twist'),value('roll'),'YXZ');
+    delta.copy(pivotAt).sub(bootNow.copy(pivotAt).applyQuaternion(body.quaternion));
+    body.position.add(delta);body.position.y-=value('sink');
+    for(let i=0;i<2;i++){
+     const suffix=i===0?'L':'R', hand=a[i],leg=l[i],side=i===0?-1:1;
+     hand.upper.rotation.x+=value('arm'+suffix);hand.upper.rotation.z=value('spread'+suffix);
+     hand.upper.rotation.y=side*.11+value('twist')*.51;
+     hand.lower.rotation.x+=value('elbow'+suffix);hand.end.rotation.x-=value('elbow'+suffix)*.09;
+     leg.upper.rotation.x+=value('hip'+suffix);leg.lower.rotation.x+=value('knee'+suffix);leg.end.rotation.x+=value('ankle'+suffix);
+    }
+    // A boot that remains planted has a spatial target in the authoritative
+    // root frame. Correct the body locally, capped so island control stays visual.
+    root.updateMatrixWorld(true);invRoot.copy(root.matrixWorld).invert();
+    delta.set(0,0,0);let count=0;
+    for(let i=0;i<2;i++){
+     const planted=!!motion.plant?.[i];l[i].end.getWorldPosition(bootNow).applyMatrix4(invRoot);
+     if(planted&&!previousPlant[i])plantTarget[i].copy(bootNow);
+     if(planted){delta.x+=plantTarget[i].x-bootNow.x;delta.z+=plantTarget[i].z-bootNow.z;count++;}
+     previousPlant[i]=planted;
+    }
+    if(count){body.position.x+=Math.max(-24,Math.min(24,delta.x/count))*.67;
+      body.position.z+=Math.max(-24,Math.min(24,delta.z/count))*.67;}
+   }
+   function resetTransforms(){
+    body.rotation.set(0,0,0);body.position.x=body.position.z=0;
+    for(let i=0;i<2;i++){a[i].upper.rotation.z=0;a[i].upper.rotation.y=(i===0?-1:1)*.11;}
+   }
+   return {root,pose,measure,contactSide,contactFoot,physics,resetPhysics};
+
   },
   triangles: [torso,arm,fore,leg,calf,boot,head,nose,brow,eyes,beard,shoulderIce,collar,straps,claw].filter(Boolean).reduce((a,g)=>a+g.index.count/3,0)
  };

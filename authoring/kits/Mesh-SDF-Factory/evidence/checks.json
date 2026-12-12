@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Box analytical agreement and byte repeat",
+    "voxelSamples": 59319,
+    "maxError": 1.3279439770030876e-8
+  },
+  {
+    "name": "Duplicate position weld, open mesh unsigned, force-signed rejects open mesh",
+    "weldedVertices": 8,
+    "unsigned": true
+  },
+  {
+    "name": "Atlas, sparse bricks and slices agree",
+    "atlas": [
+      287,
+      246
+    ],
+    "band": 0.08125,
+    "maxQuantizationError": 9.537034211248852e-7,
+    "activeBricks": 387,
+    "totalBricks": 512,
+    "slices": 5
+  },
+  {
+    "name": "Optional extracted preview is a closed triangulated OBJ",
+    "vertices": 5954,
+    "triangles": 11904
+  },
+  {
+    "name": "Environment placements reuse immutable object field with transform and composition",
+    "references": 2
+  },
+  {
+    "name": "Terrain neighbors sample identical global tile boundaries",
+    "edgeSamples": 33
+  },
+  {
+    "name": "Real game mouth cavity is capped, then baked without changing runtime",
+    "dimensions": [
+      48,
+      45,
+      55
+    ],
+    "edges": 0,
+    "objects": 2
+  }
+]

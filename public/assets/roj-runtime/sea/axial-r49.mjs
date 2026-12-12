@@ -1,3 +1,20 @@
+import {makeDorsalCrestKit} from './dorsal-crest-kit.mjs';
+// Stable skin parameterization: axial distance follows the deformed spine, not world space.
+const plateGLSL = `
+vec2 rojPlate(float s, float a, float wrapFootprint, float packing) {
+ float row = s * packing + .095*sin(s*.19+5.*a)+.073*sin(s*.373-3.*a);
+ float across = a * 5.411268 + .11*sin(s*.11-3.*a)+.052*sin(s*.43+7.*a);
+ float parity = mod(floor(row),2.);
+ vec2 cell = vec2(fract(across+.5*parity)-.5,fract(row)-.50);
+ float x=abs(cell.x);
+ float rim = x / (.50-.19*smoothstep(-.26,.50,cell.y));
+ float plate = 1.-smoothstep(.77,1.04,max(rim,abs(cell.y)*2.));
+ float overlap = plate*(.12+.88*smoothstep(-.44,.40,cell.y));
+ float aa=max(fwidth(row),wrapFootprint*5.411268);
+ float fade=1.-smoothstep(.15,.50,aa);
+ return vec2(mix(.67,plate,fade),overlap*fade);
+}
+`;
 /**
  * Separate R49 axial anatomy. Meter scale, +Y up, -Z down creature.
  * One continuous cervical/trunk/caudal skin; pinned skull interface, not an encounter controller.
@@ -6,17 +23,17 @@
 export const AXIAL_SAMPLES=48;
 export const AXIAL_SEAM=Object.freeze({center:[0,19,-87],radii:[34,19],samples:AXIAL_SAMPLES,zAxis:[0,0,-1]});
 export const AXIAL_BRIDGE=Object.freeze({center:[0,16,-108],radii:[32,20],samples:AXIAL_SAMPLES});
-const bridgeDistance=Math.hypot(21,3), total=1014, tau=Math.PI*2;
+const bridgeDistance=Math.hypot(21,3), total=1234, profileLength=1014, tau=Math.PI*2;
 const key=Object.freeze([
- // station, shear yaw, grade pitch, half width, half height
- [bridgeDistance, 0,-.1419,32,20],[45,.018,-.20,32.1,21.2],[72,.047,-.22,33.6,23.2],
- [108,.13,-.14,37,27.2],[151,.28,-.061,40.4,31.1],
- [215,.37,.04,43.2,33.2],[295,.28,.13,44.2,34.5],
- [375,.04,.118,42.6,32.7],[459,-.30,.018,38.8,29.6],
- [538,-.43,-.14,34.2,25.3],[631,-.39,-.17,29,21.2],
- [710,-.28,-.027,23,16.6],[784,-.19,.034,17.2,12.3],
- [846,-.12,.018,12.3,8.6],[908,.0,.031,8.1,5.7],
- [961,.092,-.018,4.6,3.08],[994,.175,-.035,2.15,1.24],[total,.23,-.063,.32,.21]
+ // Hold the two entrance rings, then shape the neck into a raised S and roll into the belly.
+ [bridgeDistance, 0,-.1419,32,20],[45,-.20,.04,36.0,24.7],[72,-.45,.29,39.6,27.4],
+ [108,-.61,.46,42.0,30.4],[151,-.66,.42,44.0,33.0],
+ [215,-.39,.26,43.8,34.5],[295,.11,-.07,44.0,34.1],
+ [375,.56,-.36,42.6,32.7],[459,.66,-.44,38.8,29.6],
+ [538,.37,-.18,35.2,26.1],[631,-.17,.17,30.5,22.8],
+ [710,-.63,.40,24.6,18.3],[784,-.72,.26,17.8,12.7],
+ [846,-.46,.031,12.3,8.6],[908,-.09,-.15,8.1,5.7],
+ [961,.28,-.12,4.6,3.08],[994,.48,-.03,2.15,1.24],[profileLength,.57,.02,.32,.21]
 ]);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const smooth=x=>{const q=clamp(x,0,1);return q*q*(3-2*q)};
@@ -30,6 +47,8 @@ const semanticRegions=Object.freeze([
 ]);
 const periodic=(time,rate)=>time*rate*tau;
 function param(s,out){
+ // Stretch the midbody and tail, preserving the neck interface and anterior stations.
+ if(s>151)s=151+(s-151)*(profileLength-151)/(total-151);
  let i=1;while(i<key.length-1&&s>key[i][0])i++;
  const a=key[i-1],b=key[i],pr=key[Math.max(0,i-2)],ne=key[Math.min(key.length-1,i+1)],len=b[0]-a[0],
  t=clamp((s-a[0])/len,0,1),t2=t*t,t3=t2*t;
@@ -44,15 +63,15 @@ const angleFrames=Array.from({length:AXIAL_SAMPLES},(_,j)=>[Math.cos(tau*j/AXIAL
 const xyz=x=>[x.x,x.y,x.z];
 const almostFinite=(x,f)=>typeof x==='number'&&Number.isFinite(x)?x:f;
 function palette(u,a,j,seed){
- const sin=Math.sin(a), belly=smooth((-sin-.15)/.68), dorsal=smooth((sin-.12)/.86);
+ const sin=Math.sin(a), belly=smooth((-sin-.13)/.66), dorsal=smooth((sin-.12)/.86);
  const flank=.57+.23*Math.sin(u*.051+3*a+seed*.0015)+.12*Math.cos(u*.098-4*a);
- const ribs=.91+.09*Math.sin(u*.49+Math.abs(Math.cos(a))*.9);
+ const ribs=.95+.05*Math.sin(u*.16+Math.abs(Math.cos(a))*.9);
  const freckle=.92+.16*noise(j+Math.round(u*7.3),seed);
  const vel=(.90+.15*flank)*ribs*freckle;
  return [
-  (.077+.057*dorsal+.2*belly)*vel,
-  (.209+.019*dorsal+.087*belly)*vel,
-  (.225+.035*dorsal+.015*belly)*vel
+  (.038+.025*dorsal+.31*belly)*vel,
+  (.104+.038*dorsal+.40*belly)*vel,
+  (.195+.134*dorsal+.45*belly)*vel
  ];
 }
 export function makeSerpentAxial(T, options={}){
@@ -66,7 +85,7 @@ export function makeSerpentAxial(T, options={}){
  for(let i=1;i<=nSteps;i++)ringDistances.push(bridgeDistance+i*step);
  const N=ringDistances.length, C=AXIAL_SAMPLES;
  const plateDefinitions=[];
- for(let s=76,j=0;s<931;j++){
+ for(let s=76,j=0;s<76;j++){
   const gap=20+17*noise(j+451,seed), height=(2.8+4.4*noise(j+124,seed))*Math.max(.18,1-s/1150);
   if(j%5!==3){
    const flared=Math.max(.11,1-s/total),len=(7.6+5*noise(j+112,seed))*(.73+.22*flared),wide=(2.9+2.0*noise(j+498,seed))*(.54+.46*flared),h=height*1.19,asym=(noise(j+72,seed)-.5)*.55;
@@ -115,30 +134,43 @@ export function makeSerpentAxial(T, options={}){
  const mat=options.material??new MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.66,metalness:.08});
  if(!options.material&&options.shader!==false){
   mat.onBeforeCompile=shader=>{
-   shader.vertexShader='attribute vec3 axialUv; varying vec3 serpentAxialUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nserpentAxialUv=axialUv;');
-   shader.fragmentShader='varying vec3 serpentAxialUv;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+   shader.vertexShader='attribute vec3 axialUv; varying vec3 serpentAxialUv; varying float realScale;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nserpentAxialUv=axialUv;realScale=length(modelMatrix[0].xyz);');
+   shader.fragmentShader=('varying vec3 serpentAxialUv; varying float realScale;\n'+plateGLSL)+'\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       float s=serpentAxialUv.x;
-      float a=atan(serpentAxialUv.z,serpentAxialUv.y);
-      a+=.085*sin(s*.036+3.*a)+.046*sin(s*.068-5.*a);
-      float side=sin(a);
-      float belly=smoothstep(.25,.84,-side);
-      float lengthwise=cos(s*.91+sin(a*16.)*.50);
-      float scales=cos(a*19.+lengthwise*1.25)*sin(s*.98+side)*(.52+.17*cos(a*33.));
-      float fold=pow(.5+.5*cos(s*1.13+abs(cos(a))*.72),5.)*belly;
-      diffuseColor.rgb*=.90+scales*.085+fold*.15;
+      float aa=atan(serpentAxialUv.z,serpentAxialUv.y);
+      float ventral=smoothstep(.38,.78,-sin(aa));
+      vec2 plate=rojPlate(s,aa,length(fwidth(serpentAxialUv.yz)),.24);
+      float plateS=.078*s+.000023*s*s+.075*sin(s*.074);
+      float rib=plateS+.49*pow(abs(cos(aa)),1.65)+.052*cos(aa)*sin(s*.041);
+      float pitch=fract(rib), ribBlur=smoothstep(.17,.48,fwidth(rib));
+      float lapped=smoothstep(.07,.29,pitch)*(1.-smoothstep(.79,1.,pitch));
+      float rim=smoothstep(.60,.83,pitch)*(1.-smoothstep(.84,.96,pitch));
+      float band=mix(lapped,.57,ribBlur);
+      float bodyRelief=mix(plate.y*.28,(lapped*.12+rim*.19)*(1.-ribBlur),ventral);
+      float fleck=.5+.5*sin(s*.081+sin(aa*7.))*cos(aa*5.-sin(s*.049));
+      diffuseColor.rgb *= mix(.85+.19*plate.x,.68+.37*band,ventral);
+      diffuseColor.rgb*=mix(vec3(.70,.94,1.16),vec3(1.),smoothstep(0.,225.,s));
+      diffuseColor.rgb *= mix(vec3(.59,.68,.66),vec3(.89,1.01,.91),fleck);
+      diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.60,.90,1.11),diffuseColor.rgb*vec3(.93,1.04,1.13),ventral*.70);
+   `).replace('#include <roughnessmap_fragment>',`
+      #include <roughnessmap_fragment>
+      float sheen=pow(max(0.,cos(aa+.63)),4.)*(.28+.50*fleck);
+      roughnessFactor=mix(.54+.23*(1.-plate.x)+fleck*.09,.61-.12*band,ventral)-.145*sheen;
    `).replace('#include <normal_fragment_maps>',`
       #include <normal_fragment_maps>
       vec3 p1=dFdx(-vViewPosition),p2=dFdy(-vViewPosition);
       vec3 x=cross(p2,normal),y=cross(normal,p1);
       float det=dot(p1,x);
-      float hh=scales*.22+fold*.35;
+      float freshwater=pow(max(0.,cos(aa+.63)),4.)*(.28+.50*fleck);
+      float hh=bodyRelief*realScale*mix(1.,.72,freshwater);
       normal=normalize(normal*max(abs(det),1e-7)-sign(det)*(dFdx(hh)*x+dFdy(hh)*y));
    `);
   };
-  mat.customProgramCacheKey=()=>'roj-causal-axial-weave-r49';
+  mat.customProgramCacheKey=()=>'roj-ice-serpent-axial-p16';
  }
- const mesh=new Mesh(geo,mat);mesh.name='World Serpent / cervical, trunk and caudal skin';mesh.castShadow=false;
+ const mesh=new Mesh(geo,mat);mesh.name='World Serpent / cervical, trunk and caudal skin';
+ const crest=makeDorsalCrestKit(T,{seed,length:total});mesh.add(crest.mesh);mesh.castShadow=false;
  // Bounds cover the tested deformation envelope; standalone call still works in a scaled parent.
  mesh.frustumCulled=false;mesh.userData.axialCervicalSocket=AXIAL_SEAM;
  const coords=new Float32Array(count*3);
@@ -163,7 +195,7 @@ export function makeSerpentAxial(T, options={}){
   const p=periodic(cfg.time-lag*.8,.085)-s*.0091+seed*.0008;
   out[0]+=(command*(.36*neck+.16*waveEnv)+cfg.drive*waveEnv*Math.sin(w)*(.17+.163*caudal))*pin;
   out[1]+=(cfg.drive*waveEnv*Math.sin(p)*(.127-.031*caudal)+command*neck*.050)*pin;
-  out[1]=clamp(out[1],-.41,.36);return out;
+  out[1]=clamp(out[1],-.51,.51);return out;
  }
  function withTangent(yaw,pitch,out){return out.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));}
  function interpolate(s,outCenter,outR,outU,outT){
@@ -204,8 +236,9 @@ export function makeSerpentAxial(T, options={}){
    const rim=span(f.s,bridgeDistance,84);
    for(let j=0;j<C;j++){
     const [cos,sin]=angleFrames[j],a=tau*j/C,surface=rim*(.020*Math.cos(4*a+.021*f.s)+.014*Math.sin(9*a-.026*f.s));
-    const belly=sin<0?(1-.09*rim*Math.pow(-sin,5)):1;
-    const x=cos*f.rx*(1+surface),y=sin*f.ry*(1+surface)*belly;
+    const belly=sin<0?(1-.15*rim*Math.pow(-sin,4)):1;
+    const fold=sin<0?1+.041*rim*Math.sin(-sin*Math.PI):1;
+    const x=cos*f.rx*(1+surface)*fold,y=sin*f.ry*(1+surface)*belly;
     setPoint(i*C+j,f.center.x+f.R.x*x+f.U.x*y,f.center.y+f.R.y*x+f.U.y*y,f.center.z+f.R.z*x+f.U.z*y);
    }
   }
@@ -219,6 +252,7 @@ export function makeSerpentAxial(T, options={}){
   }
   const q=frames.at(-1).center;setPoint(count-1,q.x,q.y,q.z);
   geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
+  crest.pose(interpolate,current);
   return mesh;
  }
  function inspect(){
@@ -247,7 +281,7 @@ export function makeSerpentAxial(T, options={}){
    ringDistances:[...ringDistances], chains, seam:AXIAL_SEAM, bridge:AXIAL_BRIDGE,
    sockets:{atlas:'CV00',trunk:'TR00',tail:'CA00',tip:'CA19'},
    triangles:geo.index.count/3, nearTriangles:near.length/3, farTriangles:far.length/3,
-   vertices:count, segments:C,length:total,scutes:plateDefinitions.length
+   vertices:count, segments:C,length:total,scutes:plateDefinitions.length,crest:crest.stats()
   };
  }
  pose({time:0,drive:0,bend:0});

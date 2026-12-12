@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "origin": [
+    -64.90000351615575,
+    -39.12445839591649,
+    -107.26564224906595
+  ],
+  "dims": [
+    47,
+    34,
+    55
+  ],
+  "step": 2.8789105622664755,
+  "signed": true,
+  "units": "input model units",
+  "format": "z-slices-r16-le",
+  "band": 17.27346337359885,
+  "zIndices": [
+    9,
+    16,
+    21,
+    28,
+    32,
+    37,
+    42,
+    46,
+    48
+  ],
+  "zPositions": [
+    -81.35544718866767,
+    -61.20307325280234,
+    -46.808520441469966,
+    -26.65614650560464,
+    -15.140504256538733,
+    -0.7459514452063587,
+    13.648601366126016,
+    25.16424361519192,
+    30.92206473972486
+  ],
+  "use": "mouth-local sign contour on selected horizontal water planes; not an exact 2D Euclidean distance outside that slice"
+}
