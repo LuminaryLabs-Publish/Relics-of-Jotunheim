@@ -19,7 +19,9 @@
   <script type="module">
 const routes={frost:'frost-march.html',sea:'sea/',match:'match/'};
 const mode=new URL(location.href).searchParams.get('start');
-if(Object.hasOwn(routes,mode)){
+if(new URL(location.href).searchParams.get('journey')==='setup'){
+  import('./assets/roj-runtime/assets/unified-relic-title.mjs');
+}else if(Object.hasOwn(routes,mode)){
   document.getElementById('app').hidden=true;
   const frame=document.createElement('iframe');
   frame.title={frost:'Frost March',sea:'World Serpent',match:'Multiplayer room'}[mode];
@@ -41,6 +43,7 @@ if(Object.hasOwn(routes,mode)){
    <h1>Relics of Jotunheim</h1>
    <p>Start in Hearthward. Ask Skadi by the campfire about the north trail, or speak to Ivar at the forge for an outing east.</p>
    <nav class="roj-boot-actions" aria-label="Start menu">
+    <a href="?journey=setup">Relic Expedition · Hearthward to the Serpent</a>
     <button type="button" data-boot-choice="intro" aria-pressed="false">Begin expedition</button>
     <button type="button" data-boot-choice="skip" aria-pressed="false">Continue without intro</button>
     <button type="button" data-boot-choice="creator" aria-pressed="false">Character Creator</button>
@@ -56,7 +59,7 @@ if(Object.hasOwn(routes,mode)){
 <script>
  (() => {
   const p=new URLSearchParams(location.search);
-  if(p.get('review')==='1'||['r7','r8','r9','r11','r12','r13','r14'].includes(p.get('capture'))||
+  if(p.get('journey')==='setup'||p.get('review')==='1'||['r7','r8','r9','r11','r12','r13','r14'].includes(p.get('capture'))||
     ['play','arena','expedition','fighter','legacy'].some(k=>p.has(k)))return;
   const shell=document.getElementById('roj-boot-title'),status=document.getElementById('roj-boot-status');
   shell.hidden=false;
