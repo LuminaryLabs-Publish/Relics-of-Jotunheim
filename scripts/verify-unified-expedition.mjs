@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {ATLAS} from '../public/assets/roj-runtime/assets/east-coast-road-atlas-r53.mjs';
-const base=process.env.BASE_URL,compact=process.env.ROJ_COMPACT==='1',dir='evidence/relief-pass04';
+const base=process.env.BASE_URL,draw=process.env.ROJ_CAPTURES!=='0',compact=process.env.ROJ_COMPACT==='1',dir='evidence/relief-pass04';
 await fs.mkdir(dir,{recursive:true});
 const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
 const p=await b.newPage({viewport:{width:1152,height:648},reducedMotion:'reduce'});
@@ -22,7 +22,7 @@ try{
  const q=()=>p.evaluate(()=>({position:rojReview({seconds:0}).position,time:rojReview({seconds:0}).time,journey:rojUnifiedJourney()}));
  const step=(seconds,look,render=false)=>p.evaluate(({seconds,look,render})=>rojReview({seconds,look,render}),{seconds,look,render});
  const key=async k=>{await p.keyboard.press(k);await step(.11)};
- const snap=async(name,look)=>{await step(.06,look,true);await p.screenshot({path:dir+'/'+name+'.jpg',quality:88,timeout:90000});};
+ const snap=async(name,look)=>{if(!draw||process.env.ROJ_CAPTURES==='summit'&&name!=='07-final-relic')return;await step(.06,look,true);await p.screenshot({path:dir+'/'+name+'.jpg',quality:88,timeout:90000});};
  const walk=async(x,z,{sprint=false,tolerance=.85,n=12}={})=>p.evaluate(({x,z,sprint,tolerance,n})=>{
   const evt=(type,key)=>window.dispatchEvent(new KeyboardEvent(type,{key,bubbles:true}));
   if(sprint)evt('keydown','Shift');evt('keydown','w');
@@ -126,10 +126,31 @@ try{
  await snap('06-same-landing',[-Math.PI/2,.19]);
  await walk(2013,board.z);const retreat=await road(final.x,-1);points.push(retreat);assert(retreat.position[0]-final.x<1.55);
  await walk(final.x,final.z-1.6,{tolerance:.63});await key('e');
- state=await q();assert(state.journey.state.won,JSON.stringify(state));
+ state=await q();assert.equal(state.journey.stage,'northern-ascent',JSON.stringify(state));
+ assert.equal(state.journey.state.won,false);
+ const climb=await p.evaluate(()=>{
+  const route=rojUnifiedJourney().northern.trail.slice(1),last=route.at(-1),prev=route.at(-2),d=Math.hypot(last[0]-prev[0],last[1]-prev[1]);
+  route[route.length-1]=last.map((v,i)=>v+(prev[i]-v)*3.1/d);
+  const fire=(type,key)=>window.dispatchEvent(new KeyboardEvent(type,{key,bubbles:true}));
+  fire('keydown','w');
+  try{
+   for(const [x,z] of route){
+    let pose,dist;
+    for(let j=0;j<150;j++){
+     pose=rojUnifiedJourney().northern.actor;dist=Math.hypot(x-pose[0],z-pose[2]);if(dist<.42)break;
+     rojNorthernAim(x,z);rojReview({seconds:Math.min(1.5,Math.max(.045,dist/6.1))});
+    }
+    if(dist>1.4)throw Error(JSON.stringify({pose,target:[x,z],dist}));
+   }
+  }finally{fire('keyup','w');}
+  return rojUnifiedJourney().northern;
+ });
+ assert(climb.ready&&climb.walked>2200,JSON.stringify(climb));
+ await key('e');state=await q();assert(state.journey.state.won,JSON.stringify(state));
  await snap('07-final-relic',[Math.PI,.14]);
  assert.deepEqual(await article(),initialDoc);
  assert.deepEqual(errors,[]);
- review={ok:true,initialDoc,route:points,worldDistance:board.x,rooms,dockDelta,final:state,errors,compact,controls:'Native keyboard input and existing fixed-step review clock; no teleport or state injection.'};
+ review={ok:true,initialDoc,route:points,worldDistance:board.x,rooms,dockDelta,climb,elapsedSeconds:state.journey.totalSeconds,final:state,errors,compact,controls:'Native keyboard input and existing fixed-step review clock; no teleport or state injection.'};
+ console.log('PASS',JSON.stringify({seconds:review.elapsedSeconds,rooms:rooms.map(a=>a.elapsed),walked:climb.walked,dockDelta}));
 } catch(e){review={ok:false,error:e.message,points,errors};throw e;}
 finally{await fs.writeFile(dir+'/unified-world-proof'+(compact?'-compact':'')+'.json',JSON.stringify(review,null,2));await b.close();}

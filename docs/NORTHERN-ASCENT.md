@@ -1,0 +1,6 @@
+# Northern Ascent, integrated expedition
+The original Pages root opens the existing game and links to the Relic Expedition menu. The expedition follows the original Hearthward, East Coast road, pier, sailing and four-room World Serpent quest. After recovering the Fang, a trailhead marker on the existing coastal-road shoulder leads to the seeded Northern Ascent. It is a linked region within the same running document and quest session, not an uninterrupted terrain seam or a replacement for Hearthward. Its playable bounds are 2 km by 4 km.
+
+The new region retains the procedural western escarpment, cave geometry, switchbacks and separate Northern Summit with ten terrain LODs. Its source kits are under `public/assets/roj-runtime/assets/northern-terrain`. The summit OBJ set and the editable Authoring mesh are checked in under `authoring/northern-ascent`; the ZIP is an editable reference for seed 90230, not the world loaded at runtime.
+
+The finish requires the Shrine Stone and the independently imbued Fang. The Prism amplifies the Stone, not the Fang. Roads, character presets, native coastal movement and separate standalone encounters are preserved. This is a solo expedition and uses linked scenes. It does not qualify a 2–32-player match, a full new town inside the northern terrain, or a 40-minute human playtest.

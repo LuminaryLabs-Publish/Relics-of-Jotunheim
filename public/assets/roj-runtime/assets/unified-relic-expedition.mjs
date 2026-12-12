@@ -1,3 +1,4 @@
+import {createNorthernAscent} from './northern-ascent.mjs';
 import {THREE as T,makeRelicKit,makePrismArtifact} from './relic-quest-kits.mjs';
 import {heroRecipe,makeHero} from './relic-quest-hero.mjs';
 import {newQuest,act} from './relic-quest-state.mjs';
@@ -43,7 +44,9 @@ export function mountUnifiedExpedition({scene,at,host,query,clearInput,getRecipe
  }
  const shrine=place('shrine',{...anchors.shrine,yaw:Math.PI});
  const stone=makeRelicKit('stone',seed);stone.position.y=1.15;shrine.add(stone);
- let final=place('final',{...anchors.final,yaw:-Math.PI/2});
+ const northernGate=new T.Group();northernGate.position.set(anchors.final.x,anchors.final.y,anchors.final.z);northernGate.name='Northern Ascent trailhead';layer.add(northernGate);
+ const gateMark=new T.Mesh(new T.TorusGeometry(.68,.055,8,24),new T.MeshStandardMaterial({color:0xd0a665,emissive:0x755224,emissiveIntensity:.95}));
+ gateMark.rotation.x=-Math.PI/2;gateMark.position.y=.13;northernGate.add(gateMark);
  const debris=new T.Group();debris.name='Shrine Stone trial · rubble';layer.add(debris);
  const ash=new T.MeshStandardMaterial({color:0x777069,roughness:.91});
  for(let i=0;i<6;i++){
@@ -75,7 +78,7 @@ export function mountUnifiedExpedition({scene,at,host,query,clearInput,getRecipe
   w.add(torso,cap,mark);wardenRoot.add(w);return w;
  });
  setMaterialShadows(wardenRoot);wardenRoot.visible=false;
- let stage='surface',enteredAt=null,returnedAt=null,interiorScene,interiorCamera,inside,hero,interiorRoot,wait=0,clock=0,wardensClose=0,interiorReceipt=null,switchInput=false,lastStrike=-10;
+ let stage='surface',enteredAt=null,returnedAt=null,interiorScene,interiorCamera,inside,hero,interiorRoot,wait=0,clock=0,wardensClose=0,interiorReceipt=null,ascent=null,switchInput=false,lastStrike=-10;
  let heroRig, sailCamera, vessel, sailingDistance=0, rudder=0, boardedHero;
  function escort(p,dt,held){
   wardens.forEach(w=>{
@@ -91,7 +94,7 @@ export function mountUnifiedExpedition({scene,at,host,query,clearInput,getRecipe
  function locateSurface(p){
   if(!state.stone&&dist(p,anchors.shrine)<2.2)return ['take','E · Take the Shrine Stone'];
   if(onPier(p)&&!state.prism)return ['board',state.stone?'E · Board the longship':'Take the Shrine Stone in Hearthward first'];
-  if(dist(p,anchors.final)<3.1&&!state.won)return ['final','E · Use the Final Relic'];
+  if(dist(p,anchors.final)<3.1&&!state.won)return ['north',state.fang?'E · Enter the Northern Pass':'Return with the World Serpent Fang to take the Northern Pass'];
   if(dist(p,anchors.beam)<2.1&&!state.moved.beam)return ['beam','E · Lift the fallen beam'];
   if(dist(p,anchors.rubble)<1.75&&!state.moved.rubble&&state.stone)return ['rubble','E · Shift the rubble'];
   return [null,null];
@@ -147,11 +150,24 @@ export function mountUnifiedExpedition({scene,at,host,query,clearInput,getRecipe
   interiorRoot.traverse(o=>{if(o.isMesh){geos.add(o.geometry);for(const m of [].concat(o.material))mats.add(m);}});
   for(const g of geos)g.dispose();for(const m of mats)m.dispose();
   inside=null;interiorScene=null;interiorRoot=null;
-  note('Back at the same landing with the Prism and Fang. R · Imbue Fang. The Final Relic is beside the road inland.');
+  note('Back at the same landing with the Prism and Fang. R · Imbue Fang. Follow the road inland to the Northern Pass.');
  }
+ function endAscent(){ascent?.dispose();ascent=null;stage='surface';switchInput=true;note('Back at the coastal trailhead.');}
+ function beginAscent(){
+  const id=query.get('hero')??'hearth-01';
+  const climber=makeHero(id,getRecipe()??heroRecipe(id).recipe,1.47);
+  ascent=createNorthernAscent({seed,hero:climber,review,action:()=>{note(act(state,'final'));return state.won;},
+    notice:prompt=>label(state.won?'Expedition complete':'Northern Ascent · Reach the Final Relic',prompt)});
+  stage='northern-ascent';switchInput=true;note('Follow the cairns up the switchbacks. W/A/S/D moves; arrows or drag look around.');
+ }
+ window.addEventListener('mousemove',event=>{if(stage==='northern-ascent'&&(document.pointerLockElement||event.buttons))ascent?.aim(event.movementX);});
  function tick({p,keys,held,dt,live}){
   clock+=dt;ui.hidden=false;
   if(switchInput){clearInput();switchInput=false;}
+  if(stage==='northern-ascent'){
+   if(keys.delete('r'))note(act(state,'imbue'));
+   ascent.tick(dt,held,keys,live,endAscent);return stage==='northern-ascent';
+  }
   if(stage==='sailing'){
    sail(dt,held);return true;
   }
@@ -185,17 +201,15 @@ export function mountUnifiedExpedition({scene,at,host,query,clearInput,getRecipe
    if(id==='beam'||id==='rubble')note(act(state,id));
    if(id==='take'){note(act(state,'shrine'));stone.visible=false;wardenRoot.visible=true;}
    if(id==='board'&&state.stone){launch(p);sail(0,held);return true;}
-   if(id==='final'){
-    note(act(state,'final'));
-    if(state.won){final.removeFromParent();final=place('final',{...anchors.final,yaw:-Math.PI/2},{active:true});}
-   }
+   if(id==='north'&&state.fang){beginAscent();return true;}
   }
   if(keys.has('r')&&state.stone){keys.delete('r');note(act(state,'imbue'));}
-  const step=state.won?'Expedition complete':state.prism?'Carry the relics back inland to the Final Relic':state.stone?'Follow East Coast signs to Longship Landing':'Find the Shrine Stone in Hearthward';
+  const step=state.won?'Expedition complete':state.prism?'Carry the relics back inland to the Northern Pass':state.stone?'Follow East Coast signs to Longship Landing':'Find the Shrine Stone in Hearthward';
   label(step,[actionLabel,state.imbued?'Fang imbued':state.fang?'R · Imbue Fang':null,p.x>25&&!state.prism?Math.ceil(dist(p,anchors.board))+' m to landing':null].filter(Boolean).join('   |   '));
   return false;
  }
  function render(renderer){
+  if(stage==='northern-ascent'&&ascent){ascent.render(renderer);return true;}
   if(stage==='sailing'&&sailCamera){
    const ar=innerWidth/innerHeight;if(ar!==sailCamera.aspect){sailCamera.aspect=ar;sailCamera.updateProjectionMatrix();}
    renderer.render(scene,sailCamera);return true;
@@ -204,5 +218,5 @@ export function mountUnifiedExpedition({scene,at,host,query,clearInput,getRecipe
   const ar=innerWidth/innerHeight;if(ar!==interiorCamera.aspect){interiorCamera.aspect=ar;interiorCamera.updateProjectionMatrix();}
   renderer.render(interiorScene,interiorCamera);return true;
  }
- return {tick,render,snapshot:()=>({stage,anchors,sailingDistance,state:structuredClone(state),enteredAt,returnedAt,wardensClose,interior:inside?.snapshot()??interiorReceipt,actor:hero?.root.position.toArray()??null})};
+ return {tick,render,aimAt:(x,z)=>ascent?.look(x,z),snapshot:()=>({stage,anchors,sailingDistance,state:structuredClone(state),enteredAt,returnedAt,wardensClose,interior:inside?.snapshot()??interiorReceipt,actor:hero?.root.position.toArray()??null,northern:ascent?.snapshot()??null,totalSeconds:clock})};
 }
